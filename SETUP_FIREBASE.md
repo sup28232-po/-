@@ -27,9 +27,9 @@ VITE_FIREBASE_MEASUREMENT_ID=你的_measurementId
 ## 步驟二：開啟 Google 帳號登入
 1. 在左側選單點擊 **建構 → Authentication**，點 **開始使用**。
 2. 切換到 **Sign-in method（登入方式）** 分頁，點選 **Google** → 開啟「啟用」開關 → 選擇專案支援電子郵件 → 點擊 **儲存**。
-3. **部署至 Cloudflare Pages 必做**：
+3. **部署至 Cloudflare 必做**：
    - 切換到 **Settings（設定）→ Authorized domains（已授權的網域）**。
-   - 點擊 **新增網域**，加入你的 Cloudflare Pages 網址（例如 `your-app.pages.dev` 或自訂網域）；`localhost` 預設已在清單中。
+   - 點擊 **新增網域**，加入你的 Cloudflare 網站網域（例如 `worker.你的帳號.workers.dev`、`your-app.pages.dev` 或自訂網域）；`localhost` 預設已在清單中。
 
 ---
 
@@ -51,14 +51,19 @@ service cloud.firestore {
 
 ---
 
-## 步驟四：部署至 Cloudflare Pages
+## 步驟四：部署至 Cloudflare（Workers Static Assets 或 Pages）
 1. 將專案推送至 GitHub（注意：`.env` 已在 `.gitignore` 內，不會被上傳）。
-2. 登入 [Cloudflare Dashboard](https://dash.cloudflare.com/) → **Workers & Pages → 建立 → Pages → 連接到 Git**。
-3. 建置設定填入：
-   - **架構預設**：`Vite`
-   - **建置命令**：`npm run build`
-   - **建置輸出目錄**：`dist`
-4. 在 **環境變數（Environment variables）** 中新增以下 7 組變數（Production 與 Preview 皆建議填入）：
+2. 登入 [Cloudflare Dashboard](https://dash.cloudflare.com/) → **Workers & Pages → 建立 → 連接到 Git**。
+3. 建置與部署設定：
+   - **若部署為 Cloudflare Workers（預設）**：
+     - 建置命令：`npm run build`
+     - 部署命令：`npx wrangler deploy`
+     - 專案根目錄已內建 `wrangler.jsonc`（含 `assets.not_found_handling = "single-page-application"`），**不需**也不應使用 `/* /index.html 200` 的 `_redirects` 檔（會觸發錯誤代碼 100324 無限迴圈）。
+   - **若部署為 Cloudflare Pages（靜態站）**：
+     - 建置命令：`npm run build`
+     - 建置輸出目錄：`dist`
+     - 無 `404.html` 時，Cloudflare Pages 會自動啟用 SPA 路由導回 `index.html`。
+4. 在 **建置變數與機密（Variables and Secrets / Environment variables）** 中新增以下 7 組變數（**建置時**需能讀取）：
    - `VITE_FIREBASE_API_KEY`
    - `VITE_FIREBASE_AUTH_DOMAIN`
    - `VITE_FIREBASE_PROJECT_ID`
@@ -66,4 +71,4 @@ service cloud.firestore {
    - `VITE_FIREBASE_MESSAGING_SENDER_ID`
    - `VITE_FIREBASE_APP_ID`
    - `VITE_FIREBASE_MEASUREMENT_ID`
-5. 點擊 **儲存並部署**！專案已內建 `public/_redirects`（`/* /index.html 200`），可避免重新整理時出現 404。
+5. 點擊 **儲存並部署**，完成後記得將產生的 `*.workers.dev` 或 `*.pages.dev` 網域加入 Firebase **Authentication → Settings → Authorized domains**！
