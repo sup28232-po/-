@@ -1,0 +1,7016 @@
+[
+  {
+    "word": "abandon",
+    "level": 4,
+    "phonetic": "/əˈbæn.dən/",
+    "pos": "v.",
+    "meaning": "放棄、遺棄、拋棄"
+  },
+  {
+    "word": "absolute",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "絕對的、完全的"
+  },
+  {
+    "word": "absorb",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "吸收、吸引、使全神貫注"
+  },
+  {
+    "word": "abstract",
+    "level": 4,
+    "phonetic": "/ˈæb.strækt/",
+    "pos": "adj.",
+    "meaning": "抽象的、理論上的"
+  },
+  {
+    "word": "academic",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "學術的、學院的"
+  },
+  {
+    "word": "accent",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "口音、腔調；重音"
+  },
+  {
+    "word": "acceptance",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "接受、接納、認可"
+  },
+  {
+    "word": "access",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "通道、使用權；存取、接近"
+  },
+  {
+    "word": "accidental",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "意外的、偶然的"
+  },
+  {
+    "word": "accompany",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "陪伴、陪同；伴奏"
+  },
+  {
+    "word": "accomplish(ment)",
+    "level": 4,
+    "phonetic": "/əˈkɑːm.plɪʃ/",
+    "pos": "v./(n.)",
+    "meaning": "完成、達成；成就"
+  },
+  {
+    "word": "accountant",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "會計師、會計人員"
+  },
+  {
+    "word": "accuracy",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "準確性、精確度"
+  },
+  {
+    "word": "accuse",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "控告、指責、譴責"
+  },
+  {
+    "word": "acid",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./adj.",
+    "meaning": "酸、酸性物質；酸的、尖酸的"
+  },
+  {
+    "word": "acquaintance",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "熟人、認識的人；了解"
+  },
+  {
+    "word": "acquire",
+    "level": 4,
+    "phonetic": "/əˈkwaɪr/",
+    "pos": "v.",
+    "meaning": "獲得、取得、學到"
+  },
+  {
+    "word": "adapt",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "適應、使適合；改編"
+  },
+  {
+    "word": "addict",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "上癮者；使沉迷、使上癮"
+  },
+  {
+    "word": "adequate",
+    "level": 4,
+    "phonetic": "/ˈæd.ə.kwət/",
+    "pos": "adj.",
+    "meaning": "足夠的、適當的、勝任的"
+  },
+  {
+    "word": "adjust(ment)",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v./(n.)",
+    "meaning": "調整、適應；調節"
+  },
+  {
+    "word": "admirable",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "令人欽佩的、值得讚賞的"
+  },
+  {
+    "word": "admiration",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "欽佩、讚賞、羨慕"
+  },
+  {
+    "word": "admission",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "准許進入、入學；承認"
+  },
+  {
+    "word": "adopt",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "採用、採納；領養"
+  },
+  {
+    "word": "agency",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "代理機構、仲介、局處"
+  },
+  {
+    "word": "agent",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "代理人、仲介；特務"
+  },
+  {
+    "word": "aggressive",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "好鬥的、侵略性的；積極進取的"
+  },
+  {
+    "word": "agreeable",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "令人愉快的、宜人的；同意的"
+  },
+  {
+    "word": "alcohol",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "酒精、酒類"
+  },
+  {
+    "word": "alert",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj./v./n.",
+    "meaning": "警覺的；向…報警；警戒、警報"
+  },
+  {
+    "word": "allowance",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "零用錢、津貼；容許量"
+  },
+  {
+    "word": "alternative",
+    "level": 4,
+    "phonetic": "/ɑːlˈtɜːr.nə.t̬ɪv/",
+    "pos": "adj./n.",
+    "meaning": "替代的、另類的；替代方案"
+  },
+  {
+    "word": "amateur",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj./n.",
+    "meaning": "業餘的；業餘愛好者"
+  },
+  {
+    "word": "ambiguous",
+    "level": 4,
+    "phonetic": "/æmˈbɪɡ.ju.əs/",
+    "pos": "adj.",
+    "meaning": "模稜兩可的、含糊不清的"
+  },
+  {
+    "word": "ambitious",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "有野心的、雄心勃勃的"
+  },
+  {
+    "word": "amuse(ment)",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v./(n.)",
+    "meaning": "逗樂、使消遣；娛樂"
+  },
+  {
+    "word": "analysis",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "分析、解析"
+  },
+  {
+    "word": "analyze",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "分析、剖析"
+  },
+  {
+    "word": "ancestor",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "祖先、先人"
+  },
+  {
+    "word": "anniversary",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "週年紀念日"
+  },
+  {
+    "word": "annoy",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "使惱怒、打擾、惹惱"
+  },
+  {
+    "word": "annual",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "每年的、年度的"
+  },
+  {
+    "word": "anxiety",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "焦慮、憂慮、渴望"
+  },
+  {
+    "word": "apology",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "道歉、致歉"
+  },
+  {
+    "word": "apparent",
+    "level": 4,
+    "phonetic": "/əˈper.ənt/",
+    "pos": "adj.",
+    "meaning": "明顯的、顯而易見的；表面上的"
+  },
+  {
+    "word": "applicant",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "申請人、應徵者"
+  },
+  {
+    "word": "application",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "申請、申請書；應用、應用程式"
+  },
+  {
+    "word": "appoint(ment)",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v./(n.)",
+    "meaning": "任命、指派；約會、預約"
+  },
+  {
+    "word": "appreciation",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "感激、欣賞；增值"
+  },
+  {
+    "word": "appropriate",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "適當的、合適的"
+  },
+  {
+    "word": "approval",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "同意、批准、讚許"
+  },
+  {
+    "word": "aquarium",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "水族館、水族箱"
+  },
+  {
+    "word": "arch",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "拱門、拱形；呈拱形彎曲"
+  },
+  {
+    "word": "arise",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "產生、出現；起身"
+  },
+  {
+    "word": "arms",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "武器、軍火"
+  },
+  {
+    "word": "artificial",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "人造的、人工的；虛偽的"
+  },
+  {
+    "word": "artistic",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "藝術的、有藝術天分的"
+  },
+  {
+    "word": "ashamed",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "羞愧的、慚愧的"
+  },
+  {
+    "word": "aspect",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "方面、層面；外觀"
+  },
+  {
+    "word": "aspirin",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "阿斯匹靈"
+  },
+  {
+    "word": "assemble",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "集合、聚集；組裝"
+  },
+  {
+    "word": "assembly",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "集會、議會；組裝"
+  },
+  {
+    "word": "assign(ment)",
+    "level": 4,
+    "phonetic": "/əˈsaɪn/",
+    "pos": "v./(n.)",
+    "meaning": "指派、分配；作業、任務"
+  },
+  {
+    "word": "assistance",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "協助、幫助、援助"
+  },
+  {
+    "word": "associate",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj./n./v.",
+    "meaning": "副的；同事、夥伴；聯想、結交"
+  },
+  {
+    "word": "association",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "協會、社團；聯想、關聯"
+  },
+  {
+    "word": "assurance",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "保證、確信；自信"
+  },
+  {
+    "word": "assure",
+    "level": 4,
+    "phonetic": "/əˈʃʊr/",
+    "pos": "v.",
+    "meaning": "向…保證、使確信"
+  },
+  {
+    "word": "athletic",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "運動的、健壯的"
+  },
+  {
+    "word": "atmosphere",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "大氣層；氣氛、氛圍"
+  },
+  {
+    "word": "atom",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "原子"
+  },
+  {
+    "word": "atomic",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "原子的、原子能的"
+  },
+  {
+    "word": "attach(ment)",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v./(n.)",
+    "meaning": "附上、繫上；附件、依戀"
+  },
+  {
+    "word": "attraction",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "吸引力；觀光景點"
+  },
+  {
+    "word": "audio",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "音訊的、聲音的"
+  },
+  {
+    "word": "authentic",
+    "level": 4,
+    "phonetic": "/ɑːˈθen.tɪk/",
+    "pos": "adj.",
+    "meaning": "真正的、道地的、可靠的"
+  },
+  {
+    "word": "authority",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "權威、權力；當局"
+  },
+  {
+    "word": "autobiography",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "自傳"
+  },
+  {
+    "word": "autograph",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "親筆簽名；為…簽名"
+  },
+  {
+    "word": "await",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "等候、等待"
+  },
+  {
+    "word": "bald",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "禿頭的、光禿禿的"
+  },
+  {
+    "word": "ballet",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "芭蕾舞"
+  },
+  {
+    "word": "bandage",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "繃帶；用繃帶包紮"
+  },
+  {
+    "word": "bankrupt",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj./v./n.",
+    "meaning": "破產的；使破產；破產者"
+  },
+  {
+    "word": "bargain",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "特價品、交易；議價、討價還價"
+  },
+  {
+    "word": "barrier",
+    "level": 4,
+    "phonetic": "/ˈber.i.ɚ/",
+    "pos": "n.",
+    "meaning": "障礙、屏障、隔閡"
+  },
+  {
+    "word": "basin",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "臉盆、水盆；盆地、流域"
+  },
+  {
+    "word": "battery",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "電池、電瓶"
+  },
+  {
+    "word": "beggar",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "乞丐"
+  },
+  {
+    "word": "behavior",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "行為、舉止、表現"
+  },
+  {
+    "word": "bin",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "垃圾桶、儲物箱"
+  },
+  {
+    "word": "biography",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "傳記"
+  },
+  {
+    "word": "biology",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "生物學"
+  },
+  {
+    "word": "blade",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "刀片、刀刃；葉片"
+  },
+  {
+    "word": "blend",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v./n.",
+    "meaning": "混合、融合；混合物"
+  },
+  {
+    "word": "blessing",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "祝福、恩賜、幸事"
+  },
+  {
+    "word": "blink",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v./n.",
+    "meaning": "眨眼、閃爍；眨眼瞬間"
+  },
+  {
+    "word": "bloom",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "花朵、開花期；開花、綻放"
+  },
+  {
+    "word": "blossom",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "花朵；開花、繁榮發展"
+  },
+  {
+    "word": "boast",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v./n.",
+    "meaning": "誇耀、自誇；引以為傲的事"
+  },
+  {
+    "word": "bond",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "紐帶、聯繫、債券；結合、建立關係"
+  },
+  {
+    "word": "bounce",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v./n.",
+    "meaning": "彈跳、反彈；彈跳力"
+  },
+  {
+    "word": "bracelet",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "手鐲、手鍊"
+  },
+  {
+    "word": "breed",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "品種、種類；繁殖、飼養"
+  },
+  {
+    "word": "bridegroom/groom",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "新郎"
+  },
+  {
+    "word": "broke",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "身無分文的、破產的"
+  },
+  {
+    "word": "broom",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "掃帚"
+  },
+  {
+    "word": "brutal",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "殘忍的、野蠻的、無情的"
+  },
+  {
+    "word": "bulletin",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "公告、簡報、快訊"
+  },
+  {
+    "word": "burglar",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "竊賊、闖空門的小偷"
+  },
+  {
+    "word": "cabinet",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "內閣；櫥櫃、儲藏櫃"
+  },
+  {
+    "word": "calculate",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "計算、估算、推測"
+  },
+  {
+    "word": "calculation",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "計算、估算、盤算"
+  },
+  {
+    "word": "calorie",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "卡路里、大卡"
+  },
+  {
+    "word": "campaign",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "運動、競選活動；發起運動"
+  },
+  {
+    "word": "candidate",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "候選人、應徵者"
+  },
+  {
+    "word": "cane",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "拐杖、手杖；甘蔗、藤條"
+  },
+  {
+    "word": "canoe",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "獨木舟；划獨木舟"
+  },
+  {
+    "word": "capacity",
+    "level": 4,
+    "phonetic": "/kəˈpæs.ə.t̬i/",
+    "pos": "n.",
+    "meaning": "容量、容積；能力、職位"
+  },
+  {
+    "word": "capital(ism)",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "首都、資本；資本主義"
+  },
+  {
+    "word": "capitalist",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "資本家"
+  },
+  {
+    "word": "cargo",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "貨物、船貨"
+  },
+  {
+    "word": "carrier",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "承運人、航空公司；航空母艦、帶原者"
+  },
+  {
+    "word": "carve",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "雕刻、切開"
+  },
+  {
+    "word": "catalogue",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "目錄、型錄；編入目錄"
+  },
+  {
+    "word": "category",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "類別、種類、範疇"
+  },
+  {
+    "word": "cease",
+    "level": 4,
+    "phonetic": "/siːs/",
+    "pos": "v./n.",
+    "meaning": "停止、終止；中止"
+  },
+  {
+    "word": "celebration",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "慶祝、慶典"
+  },
+  {
+    "word": "chamber",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "房間、密室；議院、商會"
+  },
+  {
+    "word": "championship",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "錦標賽、冠軍頭銜"
+  },
+  {
+    "word": "characteristic",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./adj.",
+    "meaning": "特徵、特性；特有的、典型的"
+  },
+  {
+    "word": "charity",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "慈善機構、慈善、施捨"
+  },
+  {
+    "word": "chemistry",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "化學"
+  },
+  {
+    "word": "cherish",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "珍惜、珍愛、懷抱"
+  },
+  {
+    "word": "chew",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v./n.",
+    "meaning": "咀嚼、細想；咀嚼"
+  },
+  {
+    "word": "choke",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v./n.",
+    "meaning": "噎住、窒息、阻塞；窒息感"
+  },
+  {
+    "word": "chorus",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "合唱團、副歌；齊聲說"
+  },
+  {
+    "word": "circular",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "圓形的、循環的"
+  },
+  {
+    "word": "circulate",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "循環、流通、流傳"
+  },
+  {
+    "word": "circulation",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "血液循環、流通、發行量"
+  },
+  {
+    "word": "circumstance",
+    "level": 4,
+    "phonetic": "/ˈsɜːr.kəm.stæns/",
+    "pos": "n.",
+    "meaning": "情況、環境、境遇"
+  },
+  {
+    "word": "civilian",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj./n.",
+    "meaning": "平民的、民用的；平民、百姓"
+  },
+  {
+    "word": "civilization",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "文明、文化"
+  },
+  {
+    "word": "clarify",
+    "level": 4,
+    "phonetic": "/ˈkler.ə.faɪ/",
+    "pos": "v.",
+    "meaning": "澄清、闡明、使明朗"
+  },
+  {
+    "word": "clash",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "衝突、碰撞聲；起衝突、不協調"
+  },
+  {
+    "word": "classification",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "分類、分級"
+  },
+  {
+    "word": "classify",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "將…分類、歸類"
+  },
+  {
+    "word": "claw",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "爪子、螯；抓、撕"
+  },
+  {
+    "word": "cliff",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "懸崖、峭壁"
+  },
+  {
+    "word": "clumsy",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "笨拙的、不靈活的"
+  },
+  {
+    "word": "coarse",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "粗糙的、粗俗的"
+  },
+  {
+    "word": "code",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "密碼、法規、程式碼；編碼"
+  },
+  {
+    "word": "collapse",
+    "level": 4,
+    "phonetic": "/kəˈlæps/",
+    "pos": "n./v.",
+    "meaning": "倒塌、崩潰、昏倒；坍塌、瓦解"
+  },
+  {
+    "word": "colleague",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "同事、同僚"
+  },
+  {
+    "word": "combination",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "結合、組合、聯合"
+  },
+  {
+    "word": "comedy",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "喜劇、喜劇片"
+  },
+  {
+    "word": "commander",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "指揮官、司令官"
+  },
+  {
+    "word": "comment",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "評論、意見；發表評論"
+  },
+  {
+    "word": "commerce",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "商業、貿易"
+  },
+  {
+    "word": "commit",
+    "level": 4,
+    "phonetic": "/kəˈmɪt/",
+    "pos": "v.",
+    "meaning": "犯下、承諾、致力於"
+  },
+  {
+    "word": "communication",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "溝通、通訊、交流"
+  },
+  {
+    "word": "community",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "社區、群體、社群"
+  },
+  {
+    "word": "companion",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "同伴、伴侶"
+  },
+  {
+    "word": "competition",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "競爭、比賽、競賽"
+  },
+  {
+    "word": "competitive",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "有競爭力的、好勝的"
+  },
+  {
+    "word": "competitor",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "競爭對手、參賽者"
+  },
+  {
+    "word": "complicate",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "使複雜化"
+  },
+  {
+    "word": "compose",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "組成、構成；作曲、創作"
+  },
+  {
+    "word": "composer",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "作曲家"
+  },
+  {
+    "word": "composition",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "作文、作品；組成、成分"
+  },
+  {
+    "word": "concentrate",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "專心、集中；濃縮"
+  },
+  {
+    "word": "concentration",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "專注、集中；濃度"
+  },
+  {
+    "word": "concept",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "概念、觀念"
+  },
+  {
+    "word": "concerning",
+    "level": 4,
+    "phonetic": "",
+    "pos": "prep.",
+    "meaning": "關於、涉及"
+  },
+  {
+    "word": "concrete",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj./n./v.",
+    "meaning": "具體的、混凝土的；混凝土；澆混凝土"
+  },
+  {
+    "word": "conductor",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "指揮家；售票員、列車長；導體"
+  },
+  {
+    "word": "conference",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "會議、研討會"
+  },
+  {
+    "word": "confess",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "坦白、承認、懺悔"
+  },
+  {
+    "word": "confidence",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "信心、自信；信任"
+  },
+  {
+    "word": "confusion",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "困惑、混亂、混淆"
+  },
+  {
+    "word": "congratulate",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "祝賀、恭賀"
+  },
+  {
+    "word": "congress",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "國會、代表大會"
+  },
+  {
+    "word": "conquer",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "征服、克服、戰勝"
+  },
+  {
+    "word": "conscience",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "良心、良知"
+  },
+  {
+    "word": "consequence",
+    "level": 4,
+    "phonetic": "/ˈkɑːn.sə.kwəns/",
+    "pos": "n.",
+    "meaning": "結果、後果；重要性"
+  },
+  {
+    "word": "consequent",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "隨之發生的、作為結果的"
+  },
+  {
+    "word": "conservative",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj./n.",
+    "meaning": "保守的；保守派人士"
+  },
+  {
+    "word": "consist",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "由…組成、在於"
+  },
+  {
+    "word": "consistent",
+    "level": 4,
+    "phonetic": "/kənˈsɪs.tənt/",
+    "pos": "adj.",
+    "meaning": "一致的、始終如一的、連貫的"
+  },
+  {
+    "word": "constitute",
+    "level": 4,
+    "phonetic": "/ˈkɑːn.stə.tuːt/",
+    "pos": "v.",
+    "meaning": "構成、組成、設立"
+  },
+  {
+    "word": "constitution",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "憲法；體質；構成"
+  },
+  {
+    "word": "construct",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "建造、構築、建構"
+  },
+  {
+    "word": "construction",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "建造、建築工程；結構"
+  },
+  {
+    "word": "constructive",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "有建設性的、有益的"
+  },
+  {
+    "word": "consult",
+    "level": 4,
+    "phonetic": "/kənˈsʌlt/",
+    "pos": "v.",
+    "meaning": "諮詢、請教、查閱"
+  },
+  {
+    "word": "consultant",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "顧問、諮詢師"
+  },
+  {
+    "word": "consume",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "消耗、消費；吃喝"
+  },
+  {
+    "word": "consumer",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "消費者"
+  },
+  {
+    "word": "container",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "容器、貨櫃"
+  },
+  {
+    "word": "content",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./adj.",
+    "meaning": "內容、目錄；滿足的"
+  },
+  {
+    "word": "content(ment)",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v./(n.)",
+    "meaning": "使滿足；滿足、滿意"
+  },
+  {
+    "word": "contest",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "比賽、競賽；爭奪、質疑"
+  },
+  {
+    "word": "context",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "上下文、脈絡、背景"
+  },
+  {
+    "word": "continual",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "頻繁的、反覆不斷的"
+  },
+  {
+    "word": "continuous",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "持續不斷的、連續的"
+  },
+  {
+    "word": "contrary",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./adj.",
+    "meaning": "相反的事物；相反的、對立的"
+  },
+  {
+    "word": "contrast",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "對比、反差；對照、形成對比"
+  },
+  {
+    "word": "contribute",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "貢獻、捐獻；投稿；促成"
+  },
+  {
+    "word": "contribution",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "貢獻、捐款、投稿"
+  },
+  {
+    "word": "convenience",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "便利、方便、便利設施"
+  },
+  {
+    "word": "convention",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "慣例、習俗；大會、公約"
+  },
+  {
+    "word": "conventional",
+    "level": 4,
+    "phonetic": "/kənˈven.ʃən.əl/",
+    "pos": "adj.",
+    "meaning": "傳統的、慣例的、常規的"
+  },
+  {
+    "word": "converse",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "交談、談話"
+  },
+  {
+    "word": "convey",
+    "level": 4,
+    "phonetic": "/kənˈveɪ/",
+    "pos": "v.",
+    "meaning": "傳達、表達；運送"
+  },
+  {
+    "word": "convince",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "使信服、說服"
+  },
+  {
+    "word": "cooperate",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "合作、配合"
+  },
+  {
+    "word": "cooperation",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "合作、協作"
+  },
+  {
+    "word": "cooperative",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj./n.",
+    "meaning": "合作的、配合的；合作社"
+  },
+  {
+    "word": "cope",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "應付、處理、妥善應對"
+  },
+  {
+    "word": "copper",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./adj.",
+    "meaning": "銅、銅幣；銅製的、銅色的"
+  },
+  {
+    "word": "cord",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "細繩、電線、線索"
+  },
+  {
+    "word": "correspond",
+    "level": 4,
+    "phonetic": "/ˌkɔːr.əˈspɑːnd/",
+    "pos": "v.",
+    "meaning": "符合、一致；通信"
+  },
+  {
+    "word": "costume",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "服裝、戲服、裝扮"
+  },
+  {
+    "word": "cottage",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "鄉村小屋、農舍"
+  },
+  {
+    "word": "council",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "議會、委員會"
+  },
+  {
+    "word": "counter",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v./adj./adv.",
+    "meaning": "櫃檯、計數器；反擊；相反的；反方向地"
+  },
+  {
+    "word": "courageous",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "勇敢的、有勇氣的"
+  },
+  {
+    "word": "courtesy",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "禮貌、謙恭、好意"
+  },
+  {
+    "word": "coward",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "懦夫、膽小鬼"
+  },
+  {
+    "word": "crack",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "裂縫、爆裂聲；裂開、破解"
+  },
+  {
+    "word": "craft",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "工藝、手藝、船隻"
+  },
+  {
+    "word": "creation",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "創造、創作、作品"
+  },
+  {
+    "word": "creativity",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "創造力、創意"
+  },
+  {
+    "word": "creep",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "爬行、躡手躡腳地走、蔓延"
+  },
+  {
+    "word": "critic",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "評論家、批評者"
+  },
+  {
+    "word": "critical",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "關鍵的、危急的；批判性的"
+  },
+  {
+    "word": "criticism",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "批評、評論"
+  },
+  {
+    "word": "criticize",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "批評、指責、評論"
+  },
+  {
+    "word": "cruelty",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "殘酷、殘忍的行為"
+  },
+  {
+    "word": "crunchy",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "酥脆的、爽脆的"
+  },
+  {
+    "word": "crush",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "迷戀、擁擠人群；壓碎、擊潰"
+  },
+  {
+    "word": "cube",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "立方體、方塊；切丁、求立方"
+  },
+  {
+    "word": "cue",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "提示、暗號；給…提示"
+  },
+  {
+    "word": "cunning",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj./n.",
+    "meaning": "狡猾的、精巧的；狡詐、機敏"
+  },
+  {
+    "word": "curiosity",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "好奇心、奇特之物"
+  },
+  {
+    "word": "curl",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "捲髮、捲曲物；捲曲、盤繞"
+  },
+  {
+    "word": "curse",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "詛咒、禍害；咒罵、詛咒"
+  },
+  {
+    "word": "curve",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "曲線、彎道；彎曲、呈弧形"
+  },
+  {
+    "word": "cushion",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "坐墊、靠墊；緩衝、減輕"
+  },
+  {
+    "word": "damp",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj./n./v.",
+    "meaning": "潮濕的；濕氣；弄濕、抑制"
+  },
+  {
+    "word": "deadline",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "截止期限"
+  },
+  {
+    "word": "declare",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "宣布、聲明；申報"
+  },
+  {
+    "word": "decoration",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "裝飾、裝潢、裝飾品"
+  },
+  {
+    "word": "defeat",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "失敗、戰敗；擊敗、戰勝"
+  },
+  {
+    "word": "defend",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "防禦、保衛；為…辯護"
+  },
+  {
+    "word": "defense",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "防禦、防衛；辯護"
+  },
+  {
+    "word": "defensible",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "可防禦的、站得住腳的"
+  },
+  {
+    "word": "defensive",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "防禦性的、有戒心的"
+  },
+  {
+    "word": "definite",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "明確的、確定的、肯定的"
+  },
+  {
+    "word": "delicate",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "精緻的、脆弱的、微妙的"
+  },
+  {
+    "word": "delight",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "喜悅、樂事；使高興、喜愛"
+  },
+  {
+    "word": "delightful",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "令人愉快的、討人喜歡的"
+  },
+  {
+    "word": "demand",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "需求、要求；強烈要求、需要"
+  },
+  {
+    "word": "demonstrate",
+    "level": 4,
+    "phonetic": "/ˈdem.ən.streɪt/",
+    "pos": "v.",
+    "meaning": "示範、證明；參加示威"
+  },
+  {
+    "word": "demonstration",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "示範、證明；示威遊行"
+  },
+  {
+    "word": "dense",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "濃密的、稠密的、密集的"
+  },
+  {
+    "word": "depart",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "離開、啟程、背離"
+  },
+  {
+    "word": "departure",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "離開、出發、離職"
+  },
+  {
+    "word": "dependent",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj./n.",
+    "meaning": "依賴的、取決於…的；受扶養者"
+  },
+  {
+    "word": "depression",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "憂鬱症、沮喪；經濟蕭條"
+  },
+  {
+    "word": "deserve",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "應得、值得"
+  },
+  {
+    "word": "desperate",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "絕望的、孤注一擲的、極度渴望的"
+  },
+  {
+    "word": "despite",
+    "level": 4,
+    "phonetic": "",
+    "pos": "prep.",
+    "meaning": "儘管、不管"
+  },
+  {
+    "word": "destruction",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "破壞、毀滅"
+  },
+  {
+    "word": "detective",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./adj.",
+    "meaning": "偵探；偵探的"
+  },
+  {
+    "word": "determination",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "決心、果斷；測定"
+  },
+  {
+    "word": "device",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "裝置、設備、儀器；計策"
+  },
+  {
+    "word": "devise",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "設計、想出、發明"
+  },
+  {
+    "word": "devote",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "奉獻、致力於、專心於"
+  },
+  {
+    "word": "dew",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "露水"
+  },
+  {
+    "word": "diagram",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "圖表、示意圖；繪製圖表"
+  },
+  {
+    "word": "differ",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "不同、有差異；意見分歧"
+  },
+  {
+    "word": "digest",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "摘要、文摘；消化、領會"
+  },
+  {
+    "word": "digital",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "數位的"
+  },
+  {
+    "word": "dignity",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "尊嚴、莊重、高貴"
+  },
+  {
+    "word": "diligence",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "勤勉、用功"
+  },
+  {
+    "word": "diligent",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "勤勉的、認真的"
+  },
+  {
+    "word": "diploma",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "畢業證書、文憑"
+  },
+  {
+    "word": "diplomat",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "外交官"
+  },
+  {
+    "word": "disability",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "身心障礙、無能"
+  },
+  {
+    "word": "disadvantage",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "缺點、劣勢、不利條件；使處於不利"
+  },
+  {
+    "word": "disappoint(ment)",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v./(n.)",
+    "meaning": "使失望；失望、掃興"
+  },
+  {
+    "word": "disaster",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "災難、禍患、徹底失敗"
+  },
+  {
+    "word": "discipline",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "紀律、學科；訓練、懲戒"
+  },
+  {
+    "word": "discourage(ment)",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v./(n.)",
+    "meaning": "使氣餒、勸阻；挫折"
+  },
+  {
+    "word": "disguise",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v./n.",
+    "meaning": "偽裝、掩飾；假裝、偽裝物"
+  },
+  {
+    "word": "disgust",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "厭惡、反感；使作嘔、使反感"
+  },
+  {
+    "word": "dismiss",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "解僱、解散；駁回、不予理會"
+  },
+  {
+    "word": "disorder",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "混亂、失調、疾病；使混亂"
+  },
+  {
+    "word": "dispute",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "爭論、糾紛；爭辯、質疑"
+  },
+  {
+    "word": "distinct",
+    "level": 4,
+    "phonetic": "/dɪˈstɪŋkt/",
+    "pos": "adj.",
+    "meaning": "明顯的、截然不同的、獨特的"
+  },
+  {
+    "word": "distinguish",
+    "level": 4,
+    "phonetic": "/dɪˈstɪŋ.ɡwɪʃ/",
+    "pos": "v.",
+    "meaning": "區分、辨別；使傑出"
+  },
+  {
+    "word": "distinguished",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "傑出的、卓越的、高貴的"
+  },
+  {
+    "word": "distribute",
+    "level": 4,
+    "phonetic": "/dɪˈstrɪb.juːt/",
+    "pos": "v.",
+    "meaning": "分配、分發、散布"
+  },
+  {
+    "word": "distribution",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "分配、分發、分布"
+  },
+  {
+    "word": "district",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "地區、行政區"
+  },
+  {
+    "word": "disturb",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "打擾、干擾、使不安"
+  },
+  {
+    "word": "diverse",
+    "level": 4,
+    "phonetic": "/dɪˈvɜːrs/",
+    "pos": "adj.",
+    "meaning": "多元的、各式各樣的"
+  },
+  {
+    "word": "diversity",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "多樣性、多元化"
+  },
+  {
+    "word": "divine",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "神聖的、天賜的、極好的"
+  },
+  {
+    "word": "divorce",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "離婚、分離；與…離婚"
+  },
+  {
+    "word": "dodge",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v./n.",
+    "meaning": "閃躲、迴避；閃避、詭計"
+  },
+  {
+    "word": "dominant",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "占主導地位的、顯性的"
+  },
+  {
+    "word": "dominate",
+    "level": 4,
+    "phonetic": "/ˈdɑː.mə.neɪt/",
+    "pos": "v.",
+    "meaning": "支配、控制、占優勢"
+  },
+  {
+    "word": "draft",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "草稿、匯票、徵兵；起草、徵召"
+  },
+  {
+    "word": "dread",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "恐懼、畏懼；非常害怕"
+  },
+  {
+    "word": "drift",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v./n.",
+    "meaning": "漂流、漂移；趨勢、漂流物"
+  },
+  {
+    "word": "drill",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "電鑽、反覆訓練；鑽孔、操練"
+  },
+  {
+    "word": "drowsy",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "昏昏欲睡的、睏倦的"
+  },
+  {
+    "word": "durable",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "耐用的、持久的"
+  },
+  {
+    "word": "dusty",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "積滿灰塵的、多塵的"
+  },
+  {
+    "word": "dye",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "染料；染、染色"
+  },
+  {
+    "word": "dynamic",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "有活力的、動態的、不斷變化的"
+  },
+  {
+    "word": "dynasty",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "朝代、王朝"
+  },
+  {
+    "word": "earnest",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj./n.",
+    "meaning": "認真的、誠摯的；認真"
+  },
+  {
+    "word": "earphone",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "耳機"
+  },
+  {
+    "word": "economic",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "經濟的、經濟學的"
+  },
+  {
+    "word": "economical",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "經濟實惠的、節儉的"
+  },
+  {
+    "word": "economics",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "經濟學"
+  },
+  {
+    "word": "economist",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "經濟學家"
+  },
+  {
+    "word": "economy",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "經濟、節約"
+  },
+  {
+    "word": "efficiency",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "效率、效能"
+  },
+  {
+    "word": "elastic",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj./n.",
+    "meaning": "有彈性的、靈活的；鬆緊帶"
+  },
+  {
+    "word": "electronics",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "電子學、電子設備"
+  },
+  {
+    "word": "elegant",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "優雅的、高雅的"
+  },
+  {
+    "word": "elementary",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "基本的、初級的、小學的"
+  },
+  {
+    "word": "eliminate",
+    "level": 4,
+    "phonetic": "/ɪˈlɪm.ə.neɪt/",
+    "pos": "v.",
+    "meaning": "消除、排除、淘汰"
+  },
+  {
+    "word": "elsewhere",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adv.",
+    "meaning": "在別處、到別處"
+  },
+  {
+    "word": "embarrass(ment)",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v./(n.)",
+    "meaning": "使尷尬、使難堪；窘迫"
+  },
+  {
+    "word": "embassy",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "大使館"
+  },
+  {
+    "word": "emerge",
+    "level": 4,
+    "phonetic": "/ɪˈmɜːrdʒ/",
+    "pos": "v.",
+    "meaning": "出現、浮現、顯露"
+  },
+  {
+    "word": "emphasis",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "強調、重點、重視"
+  },
+  {
+    "word": "empire",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "帝國、大企業王國"
+  },
+  {
+    "word": "enclose",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "圍住、附上、隨信附寄"
+  },
+  {
+    "word": "encounter",
+    "level": 4,
+    "phonetic": "/ɪnˈkaʊn.t̬ɚ/",
+    "pos": "n./v.",
+    "meaning": "遭遇、邂逅；遇見、面臨"
+  },
+  {
+    "word": "endanger",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "危及、使處於危險"
+  },
+  {
+    "word": "endure",
+    "level": 4,
+    "phonetic": "/ɪnˈdʊr/",
+    "pos": "v.",
+    "meaning": "忍受、忍耐、持久"
+  },
+  {
+    "word": "enforce(ment)",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v./(n.)",
+    "meaning": "強制執行、實施；執法"
+  },
+  {
+    "word": "engineering",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "工程學、工程設計"
+  },
+  {
+    "word": "enlarge(ment)",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v./(n.)",
+    "meaning": "擴大、放大；擴增"
+  },
+  {
+    "word": "enormous",
+    "level": 4,
+    "phonetic": "/əˈnɔːr.məs/",
+    "pos": "adj.",
+    "meaning": "龐大的、巨大的"
+  },
+  {
+    "word": "ensure",
+    "level": 4,
+    "phonetic": "/ɪnˈʃʊr/",
+    "pos": "v.",
+    "meaning": "確保、保證"
+  },
+  {
+    "word": "entertain(ment)",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v./(n.)",
+    "meaning": "款待、使娛樂；消遣、娛樂"
+  },
+  {
+    "word": "enthusiasm",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "熱情、熱忱"
+  },
+  {
+    "word": "equality",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "平等、均等"
+  },
+  {
+    "word": "equip(ment)",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v./(n.)",
+    "meaning": "配備、裝備；設備、器材"
+  },
+  {
+    "word": "era",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "時代、紀元"
+  },
+  {
+    "word": "essential",
+    "level": 4,
+    "phonetic": "/əˈsen.ʃəl/",
+    "pos": "adj./n.",
+    "meaning": "必要的、本質的；必需品、要素"
+  },
+  {
+    "word": "establish(ment)",
+    "level": 4,
+    "phonetic": "/əˈstæb.lɪʃ/",
+    "pos": "v./(n.)",
+    "meaning": "建立、設立；機構"
+  },
+  {
+    "word": "estimate",
+    "level": 4,
+    "phonetic": "/ˈes.tə.meɪt/",
+    "pos": "n./v.",
+    "meaning": "估計、估價；估算、評估"
+  },
+  {
+    "word": "ethnic",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj./n.",
+    "meaning": "種族的、民族的；少數族群成員"
+  },
+  {
+    "word": "evaluate",
+    "level": 4,
+    "phonetic": "/ɪˈvæl.ju.eɪt/",
+    "pos": "v.",
+    "meaning": "評估、評價"
+  },
+  {
+    "word": "evaluation",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "評估、評鑑"
+  },
+  {
+    "word": "eventual",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "最終的、最後的"
+  },
+  {
+    "word": "evidence",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "證據、跡象；證明、顯示"
+  },
+  {
+    "word": "evident",
+    "level": 4,
+    "phonetic": "/ˈev.ə.dənt/",
+    "pos": "adj.",
+    "meaning": "明顯的、顯然的"
+  },
+  {
+    "word": "exaggerate",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "誇張、誇大"
+  },
+  {
+    "word": "exception",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "例外、除外"
+  },
+  {
+    "word": "exhaust",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "廢氣、排氣管；使精疲力竭、耗盡"
+  },
+  {
+    "word": "exhibit",
+    "level": 4,
+    "phonetic": "/ɪɡˈzɪb.ɪt/",
+    "pos": "n./v.",
+    "meaning": "展覽品；展示、展覽、表現出"
+  },
+  {
+    "word": "expand",
+    "level": 4,
+    "phonetic": "/ɪkˈspænd/",
+    "pos": "v.",
+    "meaning": "擴大、擴張、膨脹"
+  },
+  {
+    "word": "expansion",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "擴張、擴大、膨脹"
+  },
+  {
+    "word": "experimental",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "實驗性的、試驗的"
+  },
+  {
+    "word": "explanation",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "解釋、說明"
+  },
+  {
+    "word": "explosion",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "爆炸、爆發、激增"
+  },
+  {
+    "word": "explosive",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj./n.",
+    "meaning": "爆炸性的、易怒的；炸藥"
+  },
+  {
+    "word": "expose",
+    "level": 4,
+    "phonetic": "/ɪkˈspoʊz/",
+    "pos": "v.",
+    "meaning": "暴露、揭露、使接觸"
+  },
+  {
+    "word": "exposure",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "暴露、曝光、揭露"
+  },
+  {
+    "word": "extend",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "延伸、延長、擴大"
+  },
+  {
+    "word": "extent",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "程度、範圍、廣度"
+  },
+  {
+    "word": "facial",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "臉部的、面部的"
+  },
+  {
+    "word": "facility",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "設施、設備、場所"
+  },
+  {
+    "word": "faithful",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "忠誠的、忠實的、如實的"
+  },
+  {
+    "word": "fame",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "名聲、名望"
+  },
+  {
+    "word": "fantastic",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "極好的、奇異的、異想天開的"
+  },
+  {
+    "word": "fantasy",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "幻想、奇幻作品"
+  },
+  {
+    "word": "farewell",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "告別、歡送會"
+  },
+  {
+    "word": "fasten",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "繫緊、扣牢、固定"
+  },
+  {
+    "word": "fatal",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "致命的、毀滅性的"
+  },
+  {
+    "word": "favorable",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "有利的、贊同的、討人喜歡的"
+  },
+  {
+    "word": "fax",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "傳真、傳真機；發傳真"
+  },
+  {
+    "word": "feast",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "盛宴、佳餚；盡情享用"
+  },
+  {
+    "word": "feedback",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "回饋、意見反應"
+  },
+  {
+    "word": "ferry",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "渡輪；擺渡、接送"
+  },
+  {
+    "word": "fertile",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "肥沃的、多產的、豐富的"
+  },
+  {
+    "word": "fetch",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v./n.",
+    "meaning": "去拿來、取回；取得、賣得"
+  },
+  {
+    "word": "fiction",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "小說、虛構的事"
+  },
+  {
+    "word": "fierce",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "兇猛的、激烈的、狂暴的"
+  },
+  {
+    "word": "finance",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "財政、金融、資金；資助、融資"
+  },
+  {
+    "word": "financial",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "金融的、財政的、財務的"
+  },
+  {
+    "word": "fireplace",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "壁爐"
+  },
+  {
+    "word": "flatter",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "奉承、阿諛、使感到榮幸"
+  },
+  {
+    "word": "flea",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "跳蚤"
+  },
+  {
+    "word": "flee",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "逃跑、逃離"
+  },
+  {
+    "word": "flexible",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "有彈性的、靈活的、可變通的"
+  },
+  {
+    "word": "fluent",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "流利的、流暢的"
+  },
+  {
+    "word": "flush",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v./n.",
+    "meaning": "臉紅、沖水；潮紅、沖洗"
+  },
+  {
+    "word": "foam",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "泡沫、海綿；起泡沫"
+  },
+  {
+    "word": "forbid",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "禁止、不許"
+  },
+  {
+    "word": "forecast",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "預測、預報；預言、預報"
+  },
+  {
+    "word": "formation",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "形成、結構、隊形"
+  },
+  {
+    "word": "formula",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "公式、配方、準則"
+  },
+  {
+    "word": "fort",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "堡壘、要塞"
+  },
+  {
+    "word": "fortunate",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "幸運的、吉利的"
+  },
+  {
+    "word": "fossil",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./adj.",
+    "meaning": "化石；化石的、老古董的"
+  },
+  {
+    "word": "foundation",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "基礎、地基；基金會；創立"
+  },
+  {
+    "word": "founder",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "創辦人、創立者"
+  },
+  {
+    "word": "fragile",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "易碎的、脆弱的"
+  },
+  {
+    "word": "frame",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "框架、相框、體格；裝框、誣陷"
+  },
+  {
+    "word": "frequency",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "頻率、頻繁度"
+  },
+  {
+    "word": "freshman",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "大一新生、高一新生"
+  },
+  {
+    "word": "frost",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "霜、嚴寒；結霜、撒糖霜"
+  },
+  {
+    "word": "frown",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "皺眉；皺眉頭、不贊成"
+  },
+  {
+    "word": "frustrate",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "使挫折、使沮喪、阻撓"
+  },
+  {
+    "word": "frustration",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "挫折、沮喪"
+  },
+  {
+    "word": "fulfill(ment)",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v./(n.)",
+    "meaning": "實現、履行；成就感"
+  },
+  {
+    "word": "functional",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "實用的、有功能的、運作中的"
+  },
+  {
+    "word": "fundamental",
+    "level": 4,
+    "phonetic": "/ˌfʌn.dəˈmen.təl/",
+    "pos": "adj./n.",
+    "meaning": "基本的、根本的；基本原則"
+  },
+  {
+    "word": "funeral",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "葬禮、喪禮"
+  },
+  {
+    "word": "furious",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "狂怒的、激烈的"
+  },
+  {
+    "word": "furnish",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "配備家具、提供、供應"
+  },
+  {
+    "word": "furthermore",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adv.",
+    "meaning": "此外、而且"
+  },
+  {
+    "word": "gallery",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "畫廊、美術館、走廊"
+  },
+  {
+    "word": "gaze",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "凝視、注視；盯著看"
+  },
+  {
+    "word": "gear",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "齒輪、排檔、裝備；調整、使適合"
+  },
+  {
+    "word": "gender",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "性別"
+  },
+  {
+    "word": "gene",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "基因"
+  },
+  {
+    "word": "generation",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "世代、一代人；產生"
+  },
+  {
+    "word": "generosity",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "慷慨、大方"
+  },
+  {
+    "word": "genius",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "天才、天賦"
+  },
+  {
+    "word": "genuine",
+    "level": 4,
+    "phonetic": "/ˈdʒen.ju.ɪn/",
+    "pos": "adj.",
+    "meaning": "真正的、真誠的、名副其實的"
+  },
+  {
+    "word": "germ",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "細菌、病菌；萌芽"
+  },
+  {
+    "word": "gifted",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "有天賦的、資優的"
+  },
+  {
+    "word": "gigantic",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "巨大的、龐大的"
+  },
+  {
+    "word": "giggle",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "咯咯笑、傻笑；竊笑"
+  },
+  {
+    "word": "ginger",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "薑、生薑"
+  },
+  {
+    "word": "glimpse",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "一瞥、短暫印象；瞥見"
+  },
+  {
+    "word": "globe",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "地球、地球儀、球體"
+  },
+  {
+    "word": "glorious",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "光榮的、輝煌的、極美的"
+  },
+  {
+    "word": "goods",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "商品、貨物"
+  },
+  {
+    "word": "gown",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "長袍、禮服"
+  },
+  {
+    "word": "grace",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "優雅、恩典；使增光、裝點"
+  },
+  {
+    "word": "graceful",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "優雅的、優美的"
+  },
+  {
+    "word": "gracious",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "親切的、有禮的、慈悲的"
+  },
+  {
+    "word": "graduation",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "畢業、畢業典禮"
+  },
+  {
+    "word": "grammar",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "文法"
+  },
+  {
+    "word": "grammatical",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "文法的、符合文法的"
+  },
+  {
+    "word": "graph",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "圖表、曲線圖；用圖表表示"
+  },
+  {
+    "word": "grateful",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "感激的、感謝的"
+  },
+  {
+    "word": "gratitude",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "感激、謝意"
+  },
+  {
+    "word": "grave",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./adj.",
+    "meaning": "墳墓；嚴重的、莊重的"
+  },
+  {
+    "word": "greasy",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "油膩的、滿是油污的"
+  },
+  {
+    "word": "greeting(s)",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "問候、致意；賀詞"
+  },
+  {
+    "word": "grief",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "悲痛、哀傷"
+  },
+  {
+    "word": "grind",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v./n.",
+    "meaning": "磨碎、研磨；苦差事"
+  },
+  {
+    "word": "guarantee",
+    "level": 4,
+    "phonetic": "/ˌɡer.ənˈtiː/",
+    "pos": "v./n.",
+    "meaning": "保證、擔保；保證書、保固"
+  },
+  {
+    "word": "guardian",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "監護人、守護者"
+  },
+  {
+    "word": "guilt",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "內疚、罪惡感、有罪"
+  },
+  {
+    "word": "guilty",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "內疚的、有罪的"
+  },
+  {
+    "word": "gulf",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "海灣；鴻溝、隔閡"
+  },
+  {
+    "word": "habitual",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "習慣性的、慣常的"
+  },
+  {
+    "word": "halt",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "停止、暫停；停下、中止"
+  },
+  {
+    "word": "handwriting",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "筆跡、書法"
+  },
+  {
+    "word": "hardship",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "艱難、困苦"
+  },
+  {
+    "word": "hardware",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "硬體；五金器具"
+  },
+  {
+    "word": "harmony",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "和諧、融洽、和聲"
+  },
+  {
+    "word": "harsh",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "嚴厲的、刺耳的、惡劣的"
+  },
+  {
+    "word": "haste",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "匆忙、急促"
+  },
+  {
+    "word": "hasten",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "加快、催促、趕緊"
+  },
+  {
+    "word": "hatred",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "仇恨、憎惡"
+  },
+  {
+    "word": "hawk",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "老鷹、隼"
+  },
+  {
+    "word": "helicopter",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "直升機"
+  },
+  {
+    "word": "herd",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "獸群、牧群；放牧、聚集"
+  },
+  {
+    "word": "hesitation",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "猶豫、遲疑"
+  },
+  {
+    "word": "hive",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "蜂巢、蜂箱"
+  },
+  {
+    "word": "homeland",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "祖國、家鄉"
+  },
+  {
+    "word": "honeymoon",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "蜜月；度蜜月"
+  },
+  {
+    "word": "hook",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "掛鉤、魚鉤；鉤住、使著迷"
+  },
+  {
+    "word": "horizon",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "地平線；眼界、視野"
+  },
+  {
+    "word": "horrify",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "使驚駭、使恐懼"
+  },
+  {
+    "word": "hose",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "軟管、水管；用水管沖洗"
+  },
+  {
+    "word": "household",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "家庭、一家人、家戶"
+  },
+  {
+    "word": "housework",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "家事、家務"
+  },
+  {
+    "word": "humanity",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "人類、人性、仁慈"
+  },
+  {
+    "word": "humidity",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "濕度、潮濕"
+  },
+  {
+    "word": "hurricane",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "颶風"
+  },
+  {
+    "word": "hush",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "寂靜、安靜；使安靜、平息"
+  },
+  {
+    "word": "hydrogen",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "氫、氫氣"
+  },
+  {
+    "word": "identical",
+    "level": 4,
+    "phonetic": "/aɪˈden.t̬ə.kəl/",
+    "pos": "adj.",
+    "meaning": "完全相同的、一模一樣的"
+  },
+  {
+    "word": "identification",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "身分證明、辨識、認同"
+  },
+  {
+    "word": "identify",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "辨認、識別；認同"
+  },
+  {
+    "word": "idiom",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "成語、慣用語"
+  },
+  {
+    "word": "idle",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj./v.",
+    "meaning": "閒置的、懶散的；虛度、空轉"
+  },
+  {
+    "word": "idol",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "偶像；神像"
+  },
+  {
+    "word": "ignorance",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "無知、愚昧"
+  },
+  {
+    "word": "ignorant",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "無知的、不知道的"
+  },
+  {
+    "word": "illustrate",
+    "level": 4,
+    "phonetic": "/ˈɪl.ə.streɪt/",
+    "pos": "v.",
+    "meaning": "闡明、舉例說明；配插圖"
+  },
+  {
+    "word": "illustration",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "插圖、圖解；例證"
+  },
+  {
+    "word": "imaginary",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "虛構的、想像中的"
+  },
+  {
+    "word": "imaginative",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "富有想像力的"
+  },
+  {
+    "word": "imitate",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "模仿、仿效"
+  },
+  {
+    "word": "imitation",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "模仿；仿製品"
+  },
+  {
+    "word": "immigrant",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "外來移民"
+  },
+  {
+    "word": "immigrate",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "移入、移居入境"
+  },
+  {
+    "word": "immigration",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "移民入境；移民局"
+  },
+  {
+    "word": "impact",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "衝擊、影響；撞擊"
+  },
+  {
+    "word": "imply",
+    "level": 4,
+    "phonetic": "/ɪmˈplaɪ/",
+    "pos": "v.",
+    "meaning": "暗示、意指"
+  },
+  {
+    "word": "impose",
+    "level": 4,
+    "phonetic": "/ɪmˈpoʊz/",
+    "pos": "v.",
+    "meaning": "強加、推行；徵收"
+  },
+  {
+    "word": "impression",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "印象、感想"
+  },
+  {
+    "word": "incident",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "事件、插曲"
+  },
+  {
+    "word": "including",
+    "level": 4,
+    "phonetic": "",
+    "pos": "prep.",
+    "meaning": "包括、包含"
+  },
+  {
+    "word": "incredible",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "難以置信的、極好的"
+  },
+  {
+    "word": "indication",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "跡象、顯示、指示"
+  },
+  {
+    "word": "infant",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "嬰兒、幼兒"
+  },
+  {
+    "word": "infection",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "感染、傳染病"
+  },
+  {
+    "word": "inflation",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "通貨膨脹；膨脹"
+  },
+  {
+    "word": "influential",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "有影響力的"
+  },
+  {
+    "word": "informative",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "提供豐富資訊的、增長見聞的"
+  },
+  {
+    "word": "ingredient",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "成分、原料、食材"
+  },
+  {
+    "word": "initial",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj./n./v.",
+    "meaning": "最初的；首字母；簽名首字母"
+  },
+  {
+    "word": "injure",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "傷害、使受傷"
+  },
+  {
+    "word": "innocence",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "清白、無辜；天真"
+  },
+  {
+    "word": "input",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "投入、輸入；輸入資料"
+  },
+  {
+    "word": "insert",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v./n.",
+    "meaning": "插入、嵌入；插頁"
+  },
+  {
+    "word": "inspection",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "檢查、視察、檢驗"
+  },
+  {
+    "word": "inspiration",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "靈感；鼓舞人心的人事物"
+  },
+  {
+    "word": "inspire",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "激勵、鼓舞；激發靈感"
+  },
+  {
+    "word": "install",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "安裝、設置"
+  },
+  {
+    "word": "instinct",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "本能、直覺"
+  },
+  {
+    "word": "instruct",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "指導、教授；指示"
+  },
+  {
+    "word": "instructor",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "講師、指導員、教練"
+  },
+  {
+    "word": "insult",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "侮辱、冒犯"
+  },
+  {
+    "word": "insurance",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "保險、保險金"
+  },
+  {
+    "word": "intellectual",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj./n.",
+    "meaning": "智力的、知性的；知識分子"
+  },
+  {
+    "word": "intelligence",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "智力、聰明；情報"
+  },
+  {
+    "word": "intend",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "打算、意圖"
+  },
+  {
+    "word": "intense",
+    "level": 4,
+    "phonetic": "/ɪnˈtens/",
+    "pos": "adj.",
+    "meaning": "強烈的、劇烈的；專注的"
+  },
+  {
+    "word": "intensity",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "強度、劇烈程度"
+  },
+  {
+    "word": "intensive",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "密集的、強化的、深入的"
+  },
+  {
+    "word": "intention",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "意圖、目的、打算"
+  },
+  {
+    "word": "interact",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "互動、交流、相互作用"
+  },
+  {
+    "word": "interaction",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "互動、相互作用"
+  },
+  {
+    "word": "interfere",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "干涉、干預、妨礙"
+  },
+  {
+    "word": "intermediate",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj./n./v.",
+    "meaning": "中級的、中間的；中級者；調解"
+  },
+  {
+    "word": "interpret",
+    "level": 4,
+    "phonetic": "/ɪnˈtɜːr.prɪt/",
+    "pos": "v.",
+    "meaning": "詮釋、解釋；口譯"
+  },
+  {
+    "word": "interruption",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "中斷、打斷、干擾"
+  },
+  {
+    "word": "intimate",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj./n.",
+    "meaning": "親密的、私人的；密友"
+  },
+  {
+    "word": "intuition",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "直覺"
+  },
+  {
+    "word": "invade",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "入侵、侵略、侵入"
+  },
+  {
+    "word": "invasion",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "入侵、侵略"
+  },
+  {
+    "word": "invention",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "發明、發明物；虛構"
+  },
+  {
+    "word": "invest(ment)",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v./(n.)",
+    "meaning": "投資；投入"
+  },
+  {
+    "word": "investigation",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "調查、研究"
+  },
+  {
+    "word": "involve(ment)",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v./(n.)",
+    "meaning": "涉及、包含；參與"
+  },
+  {
+    "word": "isolate",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "使孤立、隔離"
+  },
+  {
+    "word": "isolation",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "孤立、隔離"
+  },
+  {
+    "word": "issue",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "議題、問題；發行、發布"
+  },
+  {
+    "word": "jealousy",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "嫉妒、忌妒"
+  },
+  {
+    "word": "keen",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "敏銳的、熱衷的、渴望的"
+  },
+  {
+    "word": "kettle",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "水壺、茶壺"
+  },
+  {
+    "word": "kneel",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "跪、跪下"
+  },
+  {
+    "word": "knob",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "球形把手、旋鈕"
+  },
+  {
+    "word": "labor",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "勞動、勞工；努力工作"
+  },
+  {
+    "word": "laboratory/lab",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "實驗室"
+  },
+  {
+    "word": "lag",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "落後、延遲；滯後"
+  },
+  {
+    "word": "landmark",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "地標；里程碑"
+  },
+  {
+    "word": "landscape",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "風景、景觀；美化景觀"
+  },
+  {
+    "word": "largely",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adv.",
+    "meaning": "主要地、大致上"
+  },
+  {
+    "word": "launch",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v./n.",
+    "meaning": "發射、發起、推出；上市"
+  },
+  {
+    "word": "lawful",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "合法的、法定的"
+  },
+  {
+    "word": "lean",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v./adj.",
+    "meaning": "傾斜、倚靠；瘦的、精簡的"
+  },
+  {
+    "word": "learned",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "博學的、有學問的"
+  },
+  {
+    "word": "lecture",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "演講、講課；訓斥"
+  },
+  {
+    "word": "lecturer",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "講師、演講者"
+  },
+  {
+    "word": "legend",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "傳說、傳奇人物"
+  },
+  {
+    "word": "leisurely",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj./adv.",
+    "meaning": "悠閒的、從容的；悠閒地"
+  },
+  {
+    "word": "lengthen",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "延長、變長"
+  },
+  {
+    "word": "liar",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "說謊者、騙子"
+  },
+  {
+    "word": "librarian",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "圖書館員"
+  },
+  {
+    "word": "license",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "執照、許可證；授權、核發執照"
+  },
+  {
+    "word": "lifeguard",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "救生員"
+  },
+  {
+    "word": "limitation",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "限制、局限性"
+  },
+  {
+    "word": "linen",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "亞麻布、亞麻製品"
+  },
+  {
+    "word": "lipstick",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "口紅、唇膏"
+  },
+  {
+    "word": "liquor",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "烈酒、含酒精飲料"
+  },
+  {
+    "word": "literary",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "文學的、書面的"
+  },
+  {
+    "word": "literature",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "文學、文獻"
+  },
+  {
+    "word": "loan",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "貸款、借出物；借出"
+  },
+  {
+    "word": "lobster",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "龍蝦"
+  },
+  {
+    "word": "logic",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "邏輯、推理方式"
+  },
+  {
+    "word": "logical",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "合乎邏輯的、合理的"
+  },
+  {
+    "word": "loosen",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "放鬆、解開、鬆動"
+  },
+  {
+    "word": "lousy",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "糟糕的、劣質的"
+  },
+  {
+    "word": "loyal",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "忠誠的、忠實的"
+  },
+  {
+    "word": "loyalty",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "忠誠、忠心"
+  },
+  {
+    "word": "luxurious",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "奢華的、豪華的"
+  },
+  {
+    "word": "luxury",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "奢華、奢侈品"
+  },
+  {
+    "word": "machinery",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "機械、機器總稱；機構"
+  },
+  {
+    "word": "magnetic",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "有磁性的；有吸引力的"
+  },
+  {
+    "word": "magnificent",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "壯麗的、宏偉的、極佳的"
+  },
+  {
+    "word": "makeup",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "化妝品、妝容；組成"
+  },
+  {
+    "word": "manual",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./adj.",
+    "meaning": "手冊、指南；手工的、手動的"
+  },
+  {
+    "word": "manufacture",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "製造、生產；製造業"
+  },
+  {
+    "word": "manufacturer",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "製造商、廠商"
+  },
+  {
+    "word": "marathon",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "馬拉松、耐力考驗"
+  },
+  {
+    "word": "margin",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "頁邊空白；邊緣；利潤空間"
+  },
+  {
+    "word": "maturity",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "成熟、到期"
+  },
+  {
+    "word": "maximum",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj./n.",
+    "meaning": "最大的、最高的；最大值"
+  },
+  {
+    "word": "measurable",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "可測量的、顯著的"
+  },
+  {
+    "word": "measure(s)",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "措施、辦法；尺度"
+  },
+  {
+    "word": "mechanic",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "技工、機械師"
+  },
+  {
+    "word": "mechanical",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "機械的、呆板的"
+  },
+  {
+    "word": "memorable",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "難忘的、值得紀念的"
+  },
+  {
+    "word": "memorial",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj./n.",
+    "meaning": "紀念的；紀念碑、紀念館"
+  },
+  {
+    "word": "memorize",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "背誦、熟記"
+  },
+  {
+    "word": "merchant",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "商人、貿易商"
+  },
+  {
+    "word": "mercy",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "仁慈、憐憫、寬容"
+  },
+  {
+    "word": "mere",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "僅僅的、只不過的"
+  },
+  {
+    "word": "merit",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "優點、功績、價值"
+  },
+  {
+    "word": "messenger",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "信差、傳訊者"
+  },
+  {
+    "word": "messy",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "凌亂的、棘手的"
+  },
+  {
+    "word": "microscope",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "顯微鏡"
+  },
+  {
+    "word": "mild",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "溫和的、輕微的"
+  },
+  {
+    "word": "mill",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "磨坊、工廠；研磨"
+  },
+  {
+    "word": "millionaire",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "百萬富翁、富豪"
+  },
+  {
+    "word": "miner",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "礦工"
+  },
+  {
+    "word": "mineral",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "礦物、礦物質"
+  },
+  {
+    "word": "minimum",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj./n.",
+    "meaning": "最小的、最低的；最小值"
+  },
+  {
+    "word": "minister",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "部長、大臣；牧師"
+  },
+  {
+    "word": "ministry",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "部會、內閣部門"
+  },
+  {
+    "word": "mischief",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "惡作劇、調皮、危害"
+  },
+  {
+    "word": "miserable",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "悲慘的、痛苦的"
+  },
+  {
+    "word": "misfortune",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "不幸、厄運"
+  },
+  {
+    "word": "mislead",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "誤導、使誤解"
+  },
+  {
+    "word": "misunderstand",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "誤解、誤會"
+  },
+  {
+    "word": "moderate",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "適度的、溫和的、中等的"
+  },
+  {
+    "word": "modest",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "謙虛的、適度的、樸素的"
+  },
+  {
+    "word": "modesty",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "謙虛、端莊"
+  },
+  {
+    "word": "monitor",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "螢幕、監視器、班長；監控"
+  },
+  {
+    "word": "monument",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "紀念碑、歷史遺跡"
+  },
+  {
+    "word": "moreover",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adv.",
+    "meaning": "此外、而且"
+  },
+  {
+    "word": "motivate",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "激勵、激發動機"
+  },
+  {
+    "word": "motivation",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "動機、動力、積極性"
+  },
+  {
+    "word": "mountainous",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "多山的、山區般的"
+  },
+  {
+    "word": "muddy",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "泥濘的、渾濁的"
+  },
+  {
+    "word": "mule",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "騾子；固執的人"
+  },
+  {
+    "word": "multiple",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "多重的、多樣的"
+  },
+  {
+    "word": "murderer",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "殺人犯、兇手"
+  },
+  {
+    "word": "murmur",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "低語、喃喃自語；抱怨聲"
+  },
+  {
+    "word": "mutual",
+    "level": 4,
+    "phonetic": "/ˈmjuː.tʃu.əl/",
+    "pos": "adj.",
+    "meaning": "相互的、共同的"
+  },
+  {
+    "word": "mysterious",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "神秘的、難以理解的"
+  },
+  {
+    "word": "namely",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adv.",
+    "meaning": "也就是說、即"
+  },
+  {
+    "word": "nationality",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "國籍、民族"
+  },
+  {
+    "word": "needy",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "貧困的、生活困難的"
+  },
+  {
+    "word": "neglect",
+    "level": 4,
+    "phonetic": "/nɪˈɡlekt/",
+    "pos": "n./v.",
+    "meaning": "忽視、疏忽、忽略"
+  },
+  {
+    "word": "negotiate",
+    "level": 4,
+    "phonetic": "/nəˈɡoʊ.ʃi.eɪt/",
+    "pos": "v.",
+    "meaning": "協商、談判"
+  },
+  {
+    "word": "nevertheless",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adv.",
+    "meaning": "然而、儘管如此"
+  },
+  {
+    "word": "nightmare",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "惡夢、可怕的經歷"
+  },
+  {
+    "word": "noble",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj./n.",
+    "meaning": "高貴的、崇高的；貴族"
+  },
+  {
+    "word": "nonsense",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "胡說、廢話"
+  },
+  {
+    "word": "nowadays",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adv.",
+    "meaning": "現今、如今"
+  },
+  {
+    "word": "nuclear",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "核能的、原子核的"
+  },
+  {
+    "word": "numerous",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "許多的、大量的"
+  },
+  {
+    "word": "nursery",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "托兒所、育嬰室；苗圃"
+  },
+  {
+    "word": "nutritious",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "有營養的、滋養的"
+  },
+  {
+    "word": "obedience",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "服從、順從"
+  },
+  {
+    "word": "obedient",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "服從的、聽話的"
+  },
+  {
+    "word": "objection",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "反對、異議"
+  },
+  {
+    "word": "objective",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./adj.",
+    "meaning": "目標、目的；客觀的"
+  },
+  {
+    "word": "observation",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "觀察、觀測；評論"
+  },
+  {
+    "word": "obstacle",
+    "level": 4,
+    "phonetic": "/ˈɑːb.stə.kəl/",
+    "pos": "n.",
+    "meaning": "障礙、阻礙"
+  },
+  {
+    "word": "obtain",
+    "level": 4,
+    "phonetic": "/əbˈteɪn/",
+    "pos": "v.",
+    "meaning": "獲得、取得"
+  },
+  {
+    "word": "occasional",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "偶爾的、不定期的"
+  },
+  {
+    "word": "occupation",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "職業；佔領、佔用"
+  },
+  {
+    "word": "occupy",
+    "level": 4,
+    "phonetic": "/ˈɑːk.jə.paɪ/",
+    "pos": "v.",
+    "meaning": "佔用、佔領；使忙碌"
+  },
+  {
+    "word": "offend",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "冒犯、得罪；違法"
+  },
+  {
+    "word": "offense",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "冒犯、罪行；進攻"
+  },
+  {
+    "word": "offensive",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "冒犯的、令人不快的；攻擊性的"
+  },
+  {
+    "word": "opera",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "歌劇、歌劇院"
+  },
+  {
+    "word": "oppose",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "反對、反抗"
+  },
+  {
+    "word": "option",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "選擇、選項"
+  },
+  {
+    "word": "orbit",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "軌道；繞軌道運行"
+  },
+  {
+    "word": "orchestra",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "管弦樂團"
+  },
+  {
+    "word": "orientation",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "方向、取向；新生訓練、職前輔導"
+  },
+  {
+    "word": "orphan",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "孤兒；使成為孤兒"
+  },
+  {
+    "word": "otherwise",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adv.",
+    "meaning": "否則、不然；在其他方面"
+  },
+  {
+    "word": "outcome",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "結果、後果"
+  },
+  {
+    "word": "outstanding",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "傑出的、顯著的；未付清的"
+  },
+  {
+    "word": "oval",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj./n.",
+    "meaning": "橢圓形的；橢圓形"
+  },
+  {
+    "word": "overcoat",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "大衣、外套"
+  },
+  {
+    "word": "overcome",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "克服、戰勝"
+  },
+  {
+    "word": "overlook",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "忽略、俯瞰；寬容"
+  },
+  {
+    "word": "overnight",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adv./adj.",
+    "meaning": "整夜地、突然間；過夜的"
+  },
+  {
+    "word": "overthrow",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "推翻、顛覆"
+  },
+  {
+    "word": "oxygen",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "氧氣"
+  },
+  {
+    "word": "pace",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "步調、速度；踱步"
+  },
+  {
+    "word": "panel",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "嵌板、儀表板；專家小組"
+  },
+  {
+    "word": "parachute",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "降落傘；跳傘、空投"
+  },
+  {
+    "word": "paragraph",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "段落"
+  },
+  {
+    "word": "partial",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "部分的；偏心的、偏愛的"
+  },
+  {
+    "word": "participation",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "參與、參加"
+  },
+  {
+    "word": "partnership",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "合夥關係、合作夥伴關係"
+  },
+  {
+    "word": "passive",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "被動的、消極的"
+  },
+  {
+    "word": "pasta",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "義大利麵"
+  },
+  {
+    "word": "paw",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "爪子；用爪抓、輕拍"
+  },
+  {
+    "word": "peculiar",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "奇特的、獨特的、特有的"
+  },
+  {
+    "word": "peep",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "窺視、偷看；微弱的叫聲"
+  },
+  {
+    "word": "peer",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "同儕、同輩；凝視、仔細看"
+  },
+  {
+    "word": "penalty",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "懲罰、罰款；罰球"
+  },
+  {
+    "word": "percent",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "百分比、百分之…"
+  },
+  {
+    "word": "percentage",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "百分比、比率"
+  },
+  {
+    "word": "perfection",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "完美、完善"
+  },
+  {
+    "word": "perfume",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "香水、香氣；使充滿香氣"
+  },
+  {
+    "word": "permanent",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "永久的、長久的"
+  },
+  {
+    "word": "persuasion",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "說服、勸說；信念"
+  },
+  {
+    "word": "persuasive",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "有說服力的"
+  },
+  {
+    "word": "pessimistic",
+    "level": 4,
+    "phonetic": "/ˌpes.əˈmɪs.tɪk/",
+    "pos": "adj.",
+    "meaning": "悲觀的"
+  },
+  {
+    "word": "pest",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "害蟲；討厭的人"
+  },
+  {
+    "word": "phenomenon",
+    "level": 4,
+    "phonetic": "/fəˈnɑː.mə.nɑːn/",
+    "pos": "n.",
+    "meaning": "現象、奇觀"
+  },
+  {
+    "word": "philosopher",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "哲學家"
+  },
+  {
+    "word": "philosophical",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "哲學的、達觀的"
+  },
+  {
+    "word": "philosophy",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "哲學、人生觀"
+  },
+  {
+    "word": "photography",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "攝影、攝影術"
+  },
+  {
+    "word": "physical",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "身體的、物質的、物理的"
+  },
+  {
+    "word": "physician",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "內科醫師、醫生"
+  },
+  {
+    "word": "physicist",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "物理學家"
+  },
+  {
+    "word": "physics",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "物理學"
+  },
+  {
+    "word": "pickle",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "醃菜、酸黃瓜；困境"
+  },
+  {
+    "word": "pioneer",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "先驅、開拓者；開創"
+  },
+  {
+    "word": "plentiful",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "豐富的、充裕的"
+  },
+  {
+    "word": "plot",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "情節、陰謀、小塊地；密謀、繪製"
+  },
+  {
+    "word": "plum",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "李子、梅子"
+  },
+  {
+    "word": "plumber",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "水電工、水管工"
+  },
+  {
+    "word": "poisonous",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "有毒的、惡毒的"
+  },
+  {
+    "word": "polish",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "擦亮、潤飾；拋光劑"
+  },
+  {
+    "word": "popularity",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "受歡迎程度、普及"
+  },
+  {
+    "word": "portable",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "可攜式的、輕便的"
+  },
+  {
+    "word": "portray",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "描繪、刻畫、飾演"
+  },
+  {
+    "word": "possess",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "擁有、具備；支配"
+  },
+  {
+    "word": "possession",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "擁有、財產、所有物"
+  },
+  {
+    "word": "postage",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "郵資、郵費"
+  },
+  {
+    "word": "potential",
+    "level": 4,
+    "phonetic": "/pəˈten.ʃəl/",
+    "pos": "adj./n.",
+    "meaning": "潛在的、可能的；潛力、潛能"
+  },
+  {
+    "word": "precise",
+    "level": 4,
+    "phonetic": "/prəˈsaɪs/",
+    "pos": "adj.",
+    "meaning": "精確的、準確的"
+  },
+  {
+    "word": "predict",
+    "level": 4,
+    "phonetic": "/prɪˈdɪkt/",
+    "pos": "v.",
+    "meaning": "預測、預言"
+  },
+  {
+    "word": "prediction",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "預測、預言"
+  },
+  {
+    "word": "pregnancy",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "懷孕、妊娠期"
+  },
+  {
+    "word": "pregnant",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "懷孕的"
+  },
+  {
+    "word": "presentation",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "簡報、發表、呈現"
+  },
+  {
+    "word": "preservation",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "保存、維護、保育"
+  },
+  {
+    "word": "preserve",
+    "level": 4,
+    "phonetic": "/prɪˈzɜːrv/",
+    "pos": "v.",
+    "meaning": "保存、保護、維持"
+  },
+  {
+    "word": "prevention",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "預防、防止"
+  },
+  {
+    "word": "prime",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj./n.",
+    "meaning": "首要的、最佳的；全盛時期"
+  },
+  {
+    "word": "primitive",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "原始的、簡陋的"
+  },
+  {
+    "word": "priority",
+    "level": 4,
+    "phonetic": "/praɪˈɔːr.ə.t̬i/",
+    "pos": "n.",
+    "meaning": "優先權、優先事項"
+  },
+  {
+    "word": "privacy",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "隱私、私密"
+  },
+  {
+    "word": "privilege",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "特權、榮幸；給予特權"
+  },
+  {
+    "word": "procedure",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "程序、步驟、手續"
+  },
+  {
+    "word": "proceed",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "繼續進行、前進"
+  },
+  {
+    "word": "productive",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "有生產力的、富有成效的"
+  },
+  {
+    "word": "profession",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "專業、職業"
+  },
+  {
+    "word": "professional",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj./n.",
+    "meaning": "專業的、職業的；專業人士"
+  },
+  {
+    "word": "profitable",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "有利可圖的、有益的"
+  },
+  {
+    "word": "prominent",
+    "level": 4,
+    "phonetic": "/ˈprɑː.mə.nənt/",
+    "pos": "adj.",
+    "meaning": "顯著的、傑出的、著名的"
+  },
+  {
+    "word": "promising",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "有前途的、有希望的"
+  },
+  {
+    "word": "promotion",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "升遷、促銷、推廣"
+  },
+  {
+    "word": "prompt",
+    "level": 4,
+    "phonetic": "/prɑːmpt/",
+    "pos": "v./adj./n.",
+    "meaning": "促使、提示；迅速的；提示詞"
+  },
+  {
+    "word": "pronunciation",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "發音、讀音"
+  },
+  {
+    "word": "proposal",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "提案、建議；求婚"
+  },
+  {
+    "word": "prosper",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "繁榮、興旺、成功"
+  },
+  {
+    "word": "prosperity",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "繁榮、興盛"
+  },
+  {
+    "word": "prosperous",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "繁榮的、富裕的"
+  },
+  {
+    "word": "protein",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "蛋白質"
+  },
+  {
+    "word": "protest",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "抗議、反對；抗議活動"
+  },
+  {
+    "word": "psychological",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "心理的、心理學的"
+  },
+  {
+    "word": "psychologist",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "心理學家"
+  },
+  {
+    "word": "psychology",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "心理學、心理狀態"
+  },
+  {
+    "word": "publication",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "出版、出版物、刊物"
+  },
+  {
+    "word": "publicity",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "宣傳、曝光度、公眾關注"
+  },
+  {
+    "word": "publish",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "出版、發行、發表"
+  },
+  {
+    "word": "publisher",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "出版商、出版社"
+  },
+  {
+    "word": "pursue",
+    "level": 4,
+    "phonetic": "/pɚˈsuː/",
+    "pos": "v.",
+    "meaning": "追求、追趕、從事"
+  },
+  {
+    "word": "pursuit",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "追求、追捕、消遣"
+  },
+  {
+    "word": "quarrel",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "爭吵、口角"
+  },
+  {
+    "word": "quilt",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "棉被、被子；縫製棉被"
+  },
+  {
+    "word": "quotation",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "引文、語錄；報價"
+  },
+  {
+    "word": "radar",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "雷達"
+  },
+  {
+    "word": "rage",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "狂怒、盛怒；肆虐、發怒"
+  },
+  {
+    "word": "rainfall",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "降雨量、降雨"
+  },
+  {
+    "word": "raisin",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "葡萄乾"
+  },
+  {
+    "word": "realistic",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "寫實的、切合實際的"
+  },
+  {
+    "word": "rebel",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "反叛者、叛徒；反抗、叛亂"
+  },
+  {
+    "word": "recall",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v./n.",
+    "meaning": "回想、召回；回憶、召回令"
+  },
+  {
+    "word": "reception",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "接待、招待會、接待處；收訊"
+  },
+  {
+    "word": "recipe",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "食譜；訣竅"
+  },
+  {
+    "word": "recognition",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "認出、認可、表揚"
+  },
+  {
+    "word": "recovery",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "康復、復甦、找回"
+  },
+  {
+    "word": "recreation",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "娛樂、消遣、休閒活動"
+  },
+  {
+    "word": "recycle",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "回收再利用"
+  },
+  {
+    "word": "reduction",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "減少、縮減、降價"
+  },
+  {
+    "word": "refer",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "提及、參考、轉介"
+  },
+  {
+    "word": "reference",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "參考、提及、推薦信"
+  },
+  {
+    "word": "reflect",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "反射、反映、深思"
+  },
+  {
+    "word": "reflection",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "倒影、反射、反映、省思"
+  },
+  {
+    "word": "reform",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "改革、改良"
+  },
+  {
+    "word": "refugee",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "難民"
+  },
+  {
+    "word": "refund",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "退款、退費"
+  },
+  {
+    "word": "refusal",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "拒絕、回絕"
+  },
+  {
+    "word": "regarding",
+    "level": 4,
+    "phonetic": "",
+    "pos": "prep.",
+    "meaning": "關於、至於"
+  },
+  {
+    "word": "register",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v./n.",
+    "meaning": "登記、註冊、顯示；名冊、收銀機"
+  },
+  {
+    "word": "registration",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "登記、註冊、掛號"
+  },
+  {
+    "word": "regulate",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "規範、管理、調節"
+  },
+  {
+    "word": "regulation",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "規定、法規、管制"
+  },
+  {
+    "word": "rejection",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "拒絕、駁回、排斥"
+  },
+  {
+    "word": "relaxation",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "放鬆、消遣、緩和"
+  },
+  {
+    "word": "relevant",
+    "level": 4,
+    "phonetic": "/ˈrel.ə.vənt/",
+    "pos": "adj.",
+    "meaning": "相關的、切題的"
+  },
+  {
+    "word": "relieve",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "減輕、緩解、使放心"
+  },
+  {
+    "word": "reluctant",
+    "level": 4,
+    "phonetic": "/rɪˈlʌk.tənt/",
+    "pos": "adj.",
+    "meaning": "不情願的、勉強的"
+  },
+  {
+    "word": "remark",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "評論、言論；評論、談到"
+  },
+  {
+    "word": "remarkable",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "非凡的、顯著的、引人注目的"
+  },
+  {
+    "word": "remedy",
+    "level": 4,
+    "phonetic": "/ˈrem.ə.di/",
+    "pos": "n./v.",
+    "meaning": "療法、補救辦法；治療、補救"
+  },
+  {
+    "word": "renew",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "更新、續約、重新開始"
+  },
+  {
+    "word": "repetition",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "重複、反覆"
+  },
+  {
+    "word": "representation",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "代表、描繪、表現"
+  },
+  {
+    "word": "reputation",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "名聲、聲譽"
+  },
+  {
+    "word": "rescue",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "營救、救援"
+  },
+  {
+    "word": "research",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "研究、調查"
+  },
+  {
+    "word": "researcher",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "研究人員、學者"
+  },
+  {
+    "word": "resemble",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "像、類似於"
+  },
+  {
+    "word": "reservation",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "預約、預訂；保留意見；保護區"
+  },
+  {
+    "word": "resign",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "辭職、放棄；順從"
+  },
+  {
+    "word": "resignation",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "辭職、辭呈；順從"
+  },
+  {
+    "word": "resistance",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "抵抗、反抗；阻力、抵抗力"
+  },
+  {
+    "word": "resolution",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "決心、決議、解決；解析度"
+  },
+  {
+    "word": "resolve",
+    "level": 4,
+    "phonetic": "/rɪˈzɑːlv/",
+    "pos": "v./n.",
+    "meaning": "解決、決心；堅定信念"
+  },
+  {
+    "word": "respectable",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "值得尊敬的、體面的"
+  },
+  {
+    "word": "respectful",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "恭敬的、有禮貌的"
+  },
+  {
+    "word": "restore",
+    "level": 4,
+    "phonetic": "/rɪˈstɔːr/",
+    "pos": "v.",
+    "meaning": "恢復、修復、歸還"
+  },
+  {
+    "word": "restriction",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "限制、約束"
+  },
+  {
+    "word": "retain",
+    "level": 4,
+    "phonetic": "/rɪˈteɪn/",
+    "pos": "v.",
+    "meaning": "保留、維持、記住"
+  },
+  {
+    "word": "retire(ment)",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v./(n.)",
+    "meaning": "退休、引退"
+  },
+  {
+    "word": "retreat",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "撤退、退縮；靜修處"
+  },
+  {
+    "word": "reunion",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "重逢、團聚、同學會"
+  },
+  {
+    "word": "revenge",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "報復、復仇"
+  },
+  {
+    "word": "revise",
+    "level": 4,
+    "phonetic": "/rɪˈvaɪz/",
+    "pos": "v.",
+    "meaning": "修訂、修改、複習"
+  },
+  {
+    "word": "revision",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "修訂、修改版本、複習"
+  },
+  {
+    "word": "revolution",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "革命、巨變、公轉"
+  },
+  {
+    "word": "revolutionary",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj./n.",
+    "meaning": "革命性的、革命的；革命者"
+  },
+  {
+    "word": "reward",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "獎賞、報酬；獎勵、回報"
+  },
+  {
+    "word": "rhyme",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "押韻、韻腳"
+  },
+  {
+    "word": "rhythm",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "節奏、韻律"
+  },
+  {
+    "word": "riddle",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "謎語、難解之謎"
+  },
+  {
+    "word": "robber",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "搶匪、強盜"
+  },
+  {
+    "word": "romance",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "浪漫、戀情、愛情故事"
+  },
+  {
+    "word": "route",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "路線、途徑；安排路線"
+  },
+  {
+    "word": "ruin",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v./n.",
+    "meaning": "毀壞、破壞；廢墟、毀滅"
+  },
+  {
+    "word": "rural",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "鄉村的、農村的"
+  },
+  {
+    "word": "rusty",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "生鏽的、生疏的"
+  },
+  {
+    "word": "sacrifice",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "犧牲、奉獻；祭品"
+  },
+  {
+    "word": "satellite",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "人造衛星、衛星"
+  },
+  {
+    "word": "satisfaction",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "滿意、滿足"
+  },
+  {
+    "word": "scarcely",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adv.",
+    "meaning": "幾乎不、簡直不"
+  },
+  {
+    "word": "scenery",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "風景、景色；佈景"
+  },
+  {
+    "word": "scold",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v./n.",
+    "meaning": "責罵、訓斥"
+  },
+  {
+    "word": "scoop",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "勺子、一杓、獨家新聞；舀取"
+  },
+  {
+    "word": "scratch",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "抓、刮傷；刮痕、起跑線"
+  },
+  {
+    "word": "sculpture",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "雕塑、雕像；雕刻"
+  },
+  {
+    "word": "secure",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v./adj.",
+    "meaning": "安全的、穩固的；保護、取得"
+  },
+  {
+    "word": "seize",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "抓住、奪取、把握"
+  },
+  {
+    "word": "settler",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "拓荒者、定居者"
+  },
+  {
+    "word": "severe",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "嚴重的、嚴厲的、劇烈的"
+  },
+  {
+    "word": "sew",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "縫紉、縫補"
+  },
+  {
+    "word": "shade",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "陰涼處、色調、遮光物；遮蔽"
+  },
+  {
+    "word": "shady",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "陰涼的；可疑的、不正當的"
+  },
+  {
+    "word": "shameful",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "可恥的、丟臉的"
+  },
+  {
+    "word": "shave",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v./n.",
+    "meaning": "刮鬍子、剃毛；刮臉"
+  },
+  {
+    "word": "shelter",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "庇護所、遮蔽處；庇護、躲避"
+  },
+  {
+    "word": "shift",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "轉移、變換；輪班、轉變"
+  },
+  {
+    "word": "sightseeing",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "觀光、遊覽"
+  },
+  {
+    "word": "signature",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./adj.",
+    "meaning": "簽名、署名；招牌的、標誌性的"
+  },
+  {
+    "word": "significance",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "重要性、意義"
+  },
+  {
+    "word": "sincerity",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "真誠、誠意"
+  },
+  {
+    "word": "singular",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj./n.",
+    "meaning": "單數的、非凡的；單數"
+  },
+  {
+    "word": "site",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "地點、場所、網站；選址"
+  },
+  {
+    "word": "sketch",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "素描、草圖、簡述；畫草圖"
+  },
+  {
+    "word": "skyscraper",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "摩天大樓"
+  },
+  {
+    "word": "slight",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj./n./v.",
+    "meaning": "輕微的、纖細的；輕視、怠慢"
+  },
+  {
+    "word": "slogan",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "口號、標語"
+  },
+  {
+    "word": "socket",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "插座、插孔、眼窩"
+  },
+  {
+    "word": "software",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "軟體"
+  },
+  {
+    "word": "solar",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "太陽的、太陽能的"
+  },
+  {
+    "word": "spade",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "鏟子、黑桃"
+  },
+  {
+    "word": "spare",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj./v./n.",
+    "meaning": "備用的、多餘的；抽出、饒恕；備用品"
+  },
+  {
+    "word": "spark",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "火花、火星；引發、激發"
+  },
+  {
+    "word": "spear",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "長矛、標槍；刺穿"
+  },
+  {
+    "word": "species",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "物種、種類"
+  },
+  {
+    "word": "spiritual",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "精神的、心靈的、宗教的"
+  },
+  {
+    "word": "splendid",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "極佳的、壯麗的、輝煌的"
+  },
+  {
+    "word": "split",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v./n.",
+    "meaning": "分裂、劈開、分攤；裂縫"
+  },
+  {
+    "word": "sprinkle",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v./n.",
+    "meaning": "灑、撒、下毛毛雨；少量"
+  },
+  {
+    "word": "stab",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "刺、戳；刺傷、嘗試"
+  },
+  {
+    "word": "statistic(s)",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "統計數據；統計學"
+  },
+  {
+    "word": "status",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "地位、身分、狀態"
+  },
+  {
+    "word": "stem",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "莖、幹；源於、遏止"
+  },
+  {
+    "word": "stereo",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "立體聲、立體聲音響"
+  },
+  {
+    "word": "stingy",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "吝嗇的、小氣的"
+  },
+  {
+    "word": "stocking(s)",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "長筒襪、絲襪"
+  },
+  {
+    "word": "strengthen",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "加強、增強、鞏固"
+  },
+  {
+    "word": "stripe",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "條紋、斑紋"
+  },
+  {
+    "word": "strive",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "努力、奮鬥、力求"
+  },
+  {
+    "word": "stroke",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "中風、一擊、筆畫；輕撫"
+  },
+  {
+    "word": "submarine",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./adj.",
+    "meaning": "潛水艇；海底的"
+  },
+  {
+    "word": "sue",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "控告、提起訴訟"
+  },
+  {
+    "word": "suggestion",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "建議、提議；跡象"
+  },
+  {
+    "word": "summarize",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "總結、摘要、概述"
+  },
+  {
+    "word": "surgeon",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "外科醫師"
+  },
+  {
+    "word": "surgery",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "外科手術、外科"
+  },
+  {
+    "word": "surrender",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v./n.",
+    "meaning": "投降、放棄、交出"
+  },
+  {
+    "word": "surroundings",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "周圍環境"
+  },
+  {
+    "word": "suspicious",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "可疑的、懷疑的"
+  },
+  {
+    "word": "sway",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "搖擺、動搖、影響；支配力"
+  },
+  {
+    "word": "syllable",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "音節"
+  },
+  {
+    "word": "sympathetic",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "有同情心的、贊同的"
+  },
+  {
+    "word": "sympathy",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "同情、同情心、贊同"
+  },
+  {
+    "word": "systematic",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "有系統的、有條理的"
+  },
+  {
+    "word": "technician",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "技師、技術人員"
+  },
+  {
+    "word": "technological",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "科技的、技術的"
+  },
+  {
+    "word": "telegraph",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "電報；拍電報"
+  },
+  {
+    "word": "telescope",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "望遠鏡"
+  },
+  {
+    "word": "tendency",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "傾向、趨勢"
+  },
+  {
+    "word": "tense",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj./v.",
+    "meaning": "緊張的、緊繃的；使緊繃"
+  },
+  {
+    "word": "tension",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "緊張局勢、張力、焦慮"
+  },
+  {
+    "word": "terror",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "恐懼、恐怖事件"
+  },
+  {
+    "word": "theme",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "主題、題目"
+  },
+  {
+    "word": "thorough",
+    "level": 4,
+    "phonetic": "/ˈθɜːr.oʊ/",
+    "pos": "adj.",
+    "meaning": "徹底的、詳盡的、細心的"
+  },
+  {
+    "word": "thoughtful",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "體貼的、深思熟慮的"
+  },
+  {
+    "word": "tickle",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v./n.",
+    "meaning": "搔癢、逗樂；癢感"
+  },
+  {
+    "word": "timetable",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "時間表、時刻表、課表"
+  },
+  {
+    "word": "timid",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "膽小的、羞怯的"
+  },
+  {
+    "word": "tolerable",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "可容忍的、尚可的"
+  },
+  {
+    "word": "tolerance",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "容忍、寬容、耐受度"
+  },
+  {
+    "word": "tolerant",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "寬容的、容忍的"
+  },
+  {
+    "word": "tolerate",
+    "level": 4,
+    "phonetic": "/ˈtɑː.lə.reɪt/",
+    "pos": "v.",
+    "meaning": "容忍、忍受"
+  },
+  {
+    "word": "tomb",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "墳墓、陵墓"
+  },
+  {
+    "word": "tortoise",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "陸龜、烏龜"
+  },
+  {
+    "word": "torture",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "折磨、酷刑、拷問"
+  },
+  {
+    "word": "tragedy",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "悲劇、慘劇"
+  },
+  {
+    "word": "tragic",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "悲劇的、悲慘的"
+  },
+  {
+    "word": "transfer",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "轉移、轉學、轉帳、轉乘"
+  },
+  {
+    "word": "transform",
+    "level": 4,
+    "phonetic": "/trænsˈfɔːrm/",
+    "pos": "v.",
+    "meaning": "轉變、改造、使變形"
+  },
+  {
+    "word": "translate",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "翻譯、轉化"
+  },
+  {
+    "word": "translation",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "翻譯、譯文"
+  },
+  {
+    "word": "translator",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "譯者、翻譯員"
+  },
+  {
+    "word": "transportation",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "交通運輸、運輸工具"
+  },
+  {
+    "word": "tremble",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v./n.",
+    "meaning": "顫抖、發抖；震動"
+  },
+  {
+    "word": "tremendous",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "巨大的、極大的、極好的"
+  },
+  {
+    "word": "tribal",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "部落的、部族的"
+  },
+  {
+    "word": "triumph",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "勝利、凱旋；獲勝"
+  },
+  {
+    "word": "troublesome",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "麻煩的、令人煩惱的"
+  },
+  {
+    "word": "tumble",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v./n.",
+    "meaning": "跌倒、翻滾、暴跌"
+  },
+  {
+    "word": "twig",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "細枝、小樹枝"
+  },
+  {
+    "word": "universal",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj./n.",
+    "meaning": "普遍的、全世界的、通用的；普遍事物"
+  },
+  {
+    "word": "urge",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "敦促、強烈要求；強烈衝動"
+  },
+  {
+    "word": "urgent",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "緊急的、迫切的"
+  },
+  {
+    "word": "usage",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "用法、慣用法、使用量"
+  },
+  {
+    "word": "vacancy",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "空缺、空房、空虛"
+  },
+  {
+    "word": "vain",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "徒勞的、虛榮的"
+  },
+  {
+    "word": "vast",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "廣闊的、龐大的"
+  },
+  {
+    "word": "vegetarian",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "素食者"
+  },
+  {
+    "word": "vessel",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "船隻、容器、血管"
+  },
+  {
+    "word": "violate",
+    "level": 4,
+    "phonetic": "/ˈvaɪ.ə.leɪt/",
+    "pos": "v.",
+    "meaning": "違反、侵犯、褻瀆"
+  },
+  {
+    "word": "violation",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "違反、侵犯、違規行為"
+  },
+  {
+    "word": "virtue",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "美德、德行、優點"
+  },
+  {
+    "word": "virus",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "病毒"
+  },
+  {
+    "word": "visual",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "視覺的、看得見的"
+  },
+  {
+    "word": "vital",
+    "level": 4,
+    "phonetic": "/ˈvaɪ.t̬əl/",
+    "pos": "adj.",
+    "meaning": "至關重要的、生命的、充滿活力的"
+  },
+  {
+    "word": "voluntary",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "自願的、志願的"
+  },
+  {
+    "word": "volunteer",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "志工、志願者；自願做"
+  },
+  {
+    "word": "voyage",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "航行、航海、旅程"
+  },
+  {
+    "word": "waken",
+    "level": 4,
+    "phonetic": "",
+    "pos": "v.",
+    "meaning": "醒來、喚醒"
+  },
+  {
+    "word": "website",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "網站"
+  },
+  {
+    "word": "welfare",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "福利、福祉、社會救濟"
+  },
+  {
+    "word": "wink",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "眨眼、使眼色；一瞬間"
+  },
+  {
+    "word": "wit",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "機智、風趣、才智"
+  },
+  {
+    "word": "witch/wizard",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "女巫／男巫、巫師"
+  },
+  {
+    "word": "withdraw",
+    "level": 4,
+    "phonetic": "/wɪðˈdrɑː/",
+    "pos": "v.",
+    "meaning": "撤回、退出、提款"
+  },
+  {
+    "word": "witness",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "目擊者、證人；目擊、見證"
+  },
+  {
+    "word": "workout",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "健身、體能鍛鍊"
+  },
+  {
+    "word": "workplace",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n.",
+    "meaning": "工作場所、職場"
+  },
+  {
+    "word": "wreck",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "殘骸、失事船隻；毀壞、失事"
+  },
+  {
+    "word": "yawn",
+    "level": 4,
+    "phonetic": "",
+    "pos": "n./v.",
+    "meaning": "打哈欠；哈欠"
+  },
+  {
+    "word": "youthful",
+    "level": 4,
+    "phonetic": "",
+    "pos": "adj.",
+    "meaning": "年輕的、朝氣蓬勃的"
+  }
+]

@@ -35,6 +35,7 @@ export const Vocab7000Page: React.FC = () => {
   const [levelFilter, setLevelFilter] = useState<'all' | 5 | 6>('all');
   const [masteryFilter, setMasteryFilter] = useState<'all' | MasteryLevel>('all');
   const [query, setQuery] = useState('');
+  const [visibleLimit, setVisibleLimit] = useState(60);
   const [importOpen, setImportOpen] = useState(false);
   const [jsonInput, setJsonInput] = useState('');
   const [importFeedback, setImportFeedback] = useState<string | null>(null);
@@ -118,7 +119,7 @@ export const Vocab7000Page: React.FC = () => {
             高中英文 7000 單進階專區
           </h1>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-            目前詞庫共 <strong className="text-slate-800 dark:text-slate-200">{vocab7000Words.length}</strong> 字（Level 5：{l5Count} 字 · Level 6：{l6Count} 字），支援隨時匯入擴充至完整 2,000+ 字名單且保留原有進度。
+            已完整收錄大考中心 111 學年度起適用詞表共 <strong className="text-slate-800 dark:text-slate-200">{vocab7000Words.length}</strong> 字（Level 5：{l5Count} 字 · Level 6：{l6Count} 字），並支援匯入補充詞庫且保留既有進度。
           </p>
         </div>
 
@@ -154,7 +155,10 @@ export const Vocab7000Page: React.FC = () => {
                 <button
                   key={String(tab.id)}
                   type="button"
-                  onClick={() => setLevelFilter(tab.id)}
+                  onClick={() => {
+                    setLevelFilter(tab.id);
+                    setVisibleLimit(60);
+                  }}
                   className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
                     levelFilter === tab.id
                       ? 'bg-white text-sky-700 shadow-xs dark:bg-slate-700 dark:text-sky-300'
@@ -212,7 +216,10 @@ export const Vocab7000Page: React.FC = () => {
             <input
               type="text"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setVisibleLimit(60);
+              }}
               placeholder="搜尋英文單字、中文釋義或例句..."
               className="w-full rounded-xl border border-slate-200 bg-slate-50/70 py-2 pr-4 pl-10 text-sm text-slate-900 outline-none transition focus:border-sky-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800/70 dark:text-white dark:focus:border-sky-400 dark:focus:bg-slate-800"
             />
@@ -230,9 +237,9 @@ export const Vocab7000Page: React.FC = () => {
           </select>
         </div>
 
-        {/* Word Grid */}
+        {/* Word Grid (Paginated for smooth 2000+ word browsing) */}
         <div className="mt-4 grid gap-3 md:grid-cols-2">
-          {filteredWords.map((w) => {
+          {filteredWords.slice(0, visibleLimit).map((w) => {
             const prog = data.progress[w.id];
             return (
               <div
@@ -288,6 +295,21 @@ export const Vocab7000Page: React.FC = () => {
             );
           })}
         </div>
+
+        {filteredWords.length > visibleLimit && (
+          <div className="mt-5 flex flex-col items-center gap-2">
+            <p className="text-xs text-slate-400">
+              目前顯示 {Math.min(visibleLimit, filteredWords.length)} / {filteredWords.length} 字
+            </p>
+            <button
+              type="button"
+              onClick={() => setVisibleLimit((prev) => prev + 80)}
+              className="rounded-xl border border-sky-200 bg-sky-50 px-5 py-2 text-xs font-bold text-sky-700 transition hover:bg-sky-100 dark:border-sky-800 dark:bg-sky-950/60 dark:text-sky-300"
+            >
+              載入更多單字 (+80)
+            </button>
+          </div>
+        )}
 
         {filteredWords.length === 0 && (
           <p className="py-10 text-center text-sm text-slate-500 dark:text-slate-400">

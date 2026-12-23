@@ -77,6 +77,16 @@ export function createDefaultAppData(): AppData {
       autoSpeak: false,
       weeklyPreference: 'mixed',
     },
+    rankProfile: {
+      rp: 0,
+      wins: 0,
+      losses: 0,
+      matchesPlayed: 0,
+      bestCombo: 0,
+      highestMatchDamage: 0,
+      totalBattleCorrect: 0,
+      history: [],
+    },
   };
 }
 
@@ -111,6 +121,27 @@ export function normalizeAppData(raw: Partial<AppData> | null | undefined): AppD
         raw.settings?.weeklyPreference === 'mixed'
           ? raw.settings.weeklyPreference
           : 'mixed',
+    },
+    rankProfile: {
+      rp: typeof raw.rankProfile?.rp === 'number' ? Math.max(0, raw.rankProfile.rp) : 0,
+      wins: typeof raw.rankProfile?.wins === 'number' ? raw.rankProfile.wins : 0,
+      losses: typeof raw.rankProfile?.losses === 'number' ? raw.rankProfile.losses : 0,
+      matchesPlayed:
+        typeof raw.rankProfile?.matchesPlayed === 'number' ? raw.rankProfile.matchesPlayed : 0,
+      bestCombo: typeof raw.rankProfile?.bestCombo === 'number' ? raw.rankProfile.bestCombo : 0,
+      highestMatchDamage:
+        typeof raw.rankProfile?.highestMatchDamage === 'number'
+          ? raw.rankProfile.highestMatchDamage
+          : 0,
+      totalBattleCorrect:
+        typeof raw.rankProfile?.totalBattleCorrect === 'number'
+          ? raw.rankProfile.totalBattleCorrect
+          : 0,
+      displayName:
+        typeof raw.rankProfile?.displayName === 'string' ? raw.rankProfile.displayName : undefined,
+      avatarId:
+        typeof raw.rankProfile?.avatarId === 'string' ? raw.rankProfile.avatarId : 'blade',
+      history: Array.isArray(raw.rankProfile?.history) ? raw.rankProfile.history.slice(0, 25) : [],
     },
   };
 }

@@ -13,6 +13,7 @@ export default defineConfig({
           firebase: ['firebase/app', 'firebase/auth', 'firebase/firestore'],
           react: ['react', 'react-dom'],
           icons: ['lucide-react'],
+          'vocab-data': ['./src/data/vocabL5L6.json', './src/data/vocabBattleL4.json'],
         },
       },
     },

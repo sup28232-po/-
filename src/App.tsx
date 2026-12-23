@@ -1,5 +1,6 @@
 import React from 'react';
 import { AppProvider, useApp } from './context/AppContext';
+import { ArenaPage } from './components/arena/ArenaPage';
 import { DashboardPage } from './components/dashboard/DashboardPage';
 import { Layout } from './components/layout/Layout';
 import { MistakeBookPage } from './components/mistakes/MistakeBookPage';
@@ -17,6 +18,7 @@ const AppContent: React.FC = () => {
       {activeTab === 'study' && <StudyHubPage />}
       {activeTab === 'mistakes' && <MistakeBookPage />}
       {activeTab === 'vocab7000' && <Vocab7000Page />}
+      {activeTab === 'arena' && <ArenaPage />}
     </Layout>
   );
 };

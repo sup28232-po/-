@@ -72,15 +72,30 @@ export const TypingClozeMode: React.FC<TypingClozeModeProps> = ({
     e.preventDefault();
     if (!currentWord || submitted) return;
 
-    // Allow either exact inflected form in cloze OR base word form to be accepted
-    const baseComparison = compareSpelling(input, currentWord.word);
-    const clozeComparison = compareSpelling(input, expectedAnswer);
-    const isCorrect = clozeComparison.isCorrect || baseComparison.isCorrect;
-    const chosenComparison = isCorrect
-      ? clozeComparison.isCorrect
-        ? clozeComparison
-        : baseComparison
-      : clozeComparison;
+    // Allow exact form, primary stem before "/", or base/expanded form for entries like "acknowledge(ment)"
+    const candidateAnswers = new Set<string>([
+      expectedAnswer,
+      currentWord.word,
+      currentWord.word.replace(/\([^)]*\)/g, '').trim(),
+      currentWord.word.replace(/[()]/g, '').trim(),
+      ...currentWord.word.split('/').map((part) => part.replace(/\([^)]*\)/g, '').trim()),
+    ]);
+
+    let matchedComparison: ReturnType<typeof compareSpelling> | null = null;
+    for (const cand of candidateAnswers) {
+      if (!cand) continue;
+      const cmp = compareSpelling(input, cand);
+      if (cmp.isCorrect) {
+        matchedComparison = cmp;
+        break;
+      }
+    }
+    const fallbackComparison = compareSpelling(
+      input,
+      expectedAnswer.split('/')[0].replace(/\([^)]*\)/g, '').trim() || expectedAnswer
+    );
+    const isCorrect = Boolean(matchedComparison);
+    const chosenComparison = matchedComparison ?? fallbackComparison;
 
     const { graduatedCandidate, weeklyJustCompleted } = recordAnswer(currentWord.id, isCorrect);
 

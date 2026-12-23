@@ -14,6 +14,7 @@ import {
   Settings,
   Sparkles,
   Sun,
+  Swords,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import type { AppTab } from '../../types';
@@ -25,11 +26,12 @@ interface LayoutProps {
 }
 
 const NAV_ITEMS: { id: AppTab; label: string; shortLabel: string; icon: React.ComponentType<{ className?: string }> }[] = [
-  { id: 'dashboard', label: '學習總覽', shortLabel: '總覽', icon: LayoutDashboard },
-  { id: 'notes', label: '智慧筆記庫', shortLabel: '筆記', icon: NotebookPen },
-  { id: 'study', label: '背誦與測驗', shortLabel: '測驗', icon: Sparkles },
-  { id: 'mistakes', label: '錯題斬詞本', shortLabel: '錯題', icon: AlertCircle },
-  { id: 'vocab7000', label: '7000 單 L5/L6', shortLabel: '7000單', icon: GraduationCap },
+  { id: 'dashboard', label: '總覽', shortLabel: '總覽', icon: LayoutDashboard },
+  { id: 'notes', label: '筆記庫', shortLabel: '筆記', icon: NotebookPen },
+  { id: 'study', label: '背誦測驗', shortLabel: '測驗', icon: Sparkles },
+  { id: 'mistakes', label: '錯題本', shortLabel: '錯題', icon: AlertCircle },
+  { id: 'vocab7000', label: '7000 單', shortLabel: '7000單', icon: GraduationCap },
+  { id: 'arena', label: '對戰排位', shortLabel: '對戰', icon: Swords },
 ];
 
 export const Layout: React.FC<LayoutProps> = ({ children }) => {
@@ -229,7 +231,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
 
       {/* Mobile / Tablet Bottom Navigation */}
       <nav className="fixed right-0 bottom-0 left-0 z-30 border-t border-slate-200/80 bg-white/95 px-2 py-1.5 backdrop-blur-md dark:border-slate-800 dark:bg-[#0F1C30]/95 lg:hidden">
-        <div className="mx-auto grid max-w-lg grid-cols-5 gap-1">
+        <div className="mx-auto grid max-w-xl grid-cols-6 gap-1">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const isActive = activeTab === item.id;

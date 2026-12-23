@@ -16,9 +16,11 @@ import {
   saveCloudAppData,
   saveLocalAppData,
 } from '../services/storage';
+import { upsertLeaderboardEntry } from '../services/battleService';
 import type {
   AppData,
   AppTab,
+  BattleModeType,
   Deck,
   RawVocabL5L6,
   StudyMode,
@@ -30,19 +32,20 @@ import type {
   WeeklyPreference,
   WordProgress,
 } from '../types';
+import { calculateRankRpDelta, getRankTier } from '../utils/battleEngine';
 import { formatLocalDate, getWeekInfo } from '../utils/date';
 import { getMasteryLevel } from '../utils/mastery';
 import type { ParsedImportWord } from '../utils/importParser';
 import { shuffleArray } from '../utils/quizHelpers';
 
 const BUILTIN_VOCAB_7000: VocabWord[] = (rawVocabL5L6 as RawVocabL5L6[]).map((item, idx) => ({
-  id: `v7000-l${item.level}-${item.word.toLowerCase().replace(/[^a-z0-9]/g, '')}`,
+  id: `v7000-l${item.level}-${item.word.toLowerCase().replace(/[^a-z0-9]/g, '')}-${idx}`,
   word: item.word,
-  phonetic: item.phonetic,
+  phonetic: item.phonetic ?? '',
   pos: item.pos,
   meaning: item.meaning,
-  example: item.example,
-  exampleZh: item.exampleZh,
+  example: item.example ?? '',
+  exampleZh: item.exampleZh ?? '',
   note: item.note ?? '',
   source: 'vocab7000',
   level: item.level,
@@ -101,6 +104,20 @@ interface AppContextValue {
   currentWeek: WeeklyChallengeRecord;
   swapWeeklyWord: (wordId: string) => boolean;
   updateWeeklyPreference: (pref: WeeklyPreference, regenerate?: boolean) => void;
+  // Battle & Ranked
+  recordBattleResult: (params: {
+    mode: BattleModeType;
+    result: 'win' | 'loss' | 'completed';
+    totalDamage: number;
+    correctCount: number;
+    wrongCount: number;
+    maxCombo: number;
+    opponentName?: string;
+    placement?: number;
+    playerCount?: number;
+  }) => { rpDelta: number; newRp: number; promotedTierName?: string };
+  updateBattleDisplayName: (name: string) => void;
+  updateBattleAvatar: (avatarId: string) => void;
   // Settings & Backup
   updateSettings: (patch: Partial<UserSettings>) => void;
   toggleTheme: () => void;
@@ -842,6 +859,155 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }));
   }, []);
 
+  const syncUserLeaderboard = useCallback(
+    (nextRank: AppData['rankProfile']) => {
+      if (!isFirebaseReady || !user) return;
+      const tier = getRankTier(nextRank.rp).current;
+      const displayName =
+        nextRank.displayName?.trim() ||
+        user.displayName?.trim() ||
+        user.email?.split('@')[0] ||
+        '匿名挑戰者';
+      void upsertLeaderboardEntry({
+        uid: user.uid,
+        displayName,
+        photoURL: user.photoURL || undefined,
+        rp: nextRank.rp,
+        tierId: tier.id,
+        wins: nextRank.wins,
+        matchesPlayed: nextRank.matchesPlayed,
+        bestCombo: nextRank.bestCombo,
+        highestMatchDamage: nextRank.highestMatchDamage,
+        updatedAt: Date.now(),
+      }).catch((err) => {
+        console.warn('[Leaderboard] 同步排行榜失敗（可能尚未更新 Firestore 規則）:', err);
+      });
+    },
+    [user]
+  );
+
+  // Sync leaderboard once when user signs in and has rank profile
+  useEffect(() => {
+    if (user && isFirebaseReady && data.rankProfile.matchesPlayed > 0) {
+      syncUserLeaderboard(data.rankProfile);
+    }
+  }, [user, syncUserLeaderboard, data.rankProfile]);
+
+  const recordBattleResult = useCallback(
+    (params: {
+      mode: BattleModeType;
+      result: 'win' | 'loss' | 'completed';
+      totalDamage: number;
+      correctCount: number;
+      wrongCount: number;
+      maxCombo: number;
+      opponentName?: string;
+      placement?: number;
+      playerCount?: number;
+    }) => {
+      const now = Date.now();
+      const todayKey = formatLocalDate(new Date());
+      const prevRank = dataRef.current.rankProfile;
+      const prevTier = getRankTier(prevRank.rp).current;
+
+      const rpDelta = calculateRankRpDelta({
+        mode: params.mode,
+        result: params.result,
+        currentRp: prevRank.rp,
+        correctCount: params.correctCount,
+        maxCombo: params.maxCombo,
+        totalDamage: params.totalDamage,
+        placement: params.placement,
+        playerCount: params.playerCount,
+      });
+
+      const newRp = Math.max(0, prevRank.rp + rpDelta);
+      const nextTier = getRankTier(newRp).current;
+      const promotedTierName =
+        nextTier.minRp > prevTier.minRp ? nextTier.name : undefined;
+
+      const matchRecord = {
+        id: `match-${now}-${Math.random().toString(36).slice(2, 6)}`,
+        mode: params.mode,
+        result: params.result,
+        rpDelta,
+        totalDamage: params.totalDamage,
+        correctCount: params.correctCount,
+        wrongCount: params.wrongCount,
+        maxCombo: params.maxCombo,
+        opponentName: params.opponentName,
+        playedAt: now,
+      };
+
+      const nextRank: AppData['rankProfile'] = {
+        ...prevRank,
+        rp: newRp,
+        wins: prevRank.wins + (params.result === 'win' ? 1 : 0),
+        losses: prevRank.losses + (params.result === 'loss' ? 1 : 0),
+        matchesPlayed: prevRank.matchesPlayed + 1,
+        bestCombo: Math.max(prevRank.bestCombo, params.maxCombo),
+        highestMatchDamage: Math.max(prevRank.highestMatchDamage, params.totalDamage),
+        totalBattleCorrect: prevRank.totalBattleCorrect + params.correctCount,
+        history: [matchRecord, ...prevRank.history].slice(0, 25),
+      };
+
+      setData((prev) => {
+        const curDay = prev.dailyActivity[todayKey] ?? {
+          date: todayKey,
+          reviewedCount: 0,
+          correctCount: 0,
+          wrongCount: 0,
+        };
+        return {
+          ...prev,
+          updatedAt: now,
+          rankProfile: nextRank,
+          dailyActivity: {
+            ...prev.dailyActivity,
+            [todayKey]: {
+              date: todayKey,
+              reviewedCount: curDay.reviewedCount + params.correctCount + params.wrongCount,
+              correctCount: curDay.correctCount + params.correctCount,
+              wrongCount: curDay.wrongCount + params.wrongCount,
+            },
+          },
+        };
+      });
+
+      syncUserLeaderboard(nextRank);
+      return { rpDelta, newRp, promotedTierName };
+    },
+    [syncUserLeaderboard]
+  );
+
+  const updateBattleDisplayName = useCallback(
+    (name: string) => {
+      const cleaned = name.trim().slice(0, 20);
+      const nextRank = {
+        ...dataRef.current.rankProfile,
+        displayName: cleaned || undefined,
+      };
+      setData((prev) => ({
+        ...prev,
+        updatedAt: Date.now(),
+        rankProfile: nextRank,
+      }));
+      syncUserLeaderboard(nextRank);
+    },
+    [syncUserLeaderboard]
+  );
+
+  const updateBattleAvatar = useCallback((avatarId: string) => {
+    setData((prev) => ({
+      ...prev,
+      updatedAt: Date.now(),
+      rankProfile: {
+        ...prev.rankProfile,
+        avatarId,
+      },
+    }));
+  }, []);
+
   const exportBackup = useCallback(() => {
     return exportAppDataToJson(dataRef.current);
   }, []);
@@ -891,6 +1057,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     currentWeek,
     swapWeeklyWord,
     updateWeeklyPreference,
+    recordBattleResult,
+    updateBattleDisplayName,
+    updateBattleAvatar,
     updateSettings,
     toggleTheme,
     exportBackup,

@@ -2,11 +2,21 @@ export function isSpeechSupported(): boolean {
   return typeof window !== 'undefined' && 'speechSynthesis' in window;
 }
 
+function cleanSpeechWord(raw: string): string {
+  const trimmed = raw.trim();
+  // For dictionary entries like "acknowledge(ment)" or "bridegroom/groom", speak the primary form naturally
+  if (!trimmed.includes(' ')) {
+    const primary = trimmed.split('/')[0];
+    return primary.replace(/\([^)]*\)/g, '').trim() || trimmed;
+  }
+  return trimmed;
+}
+
 export function speakText(text: string, accent: 'en-US' | 'en-GB' = 'en-US', rate = 0.94): void {
   if (!isSpeechSupported() || !text.trim()) return;
   try {
     window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text.trim());
+    const utterance = new SpeechSynthesisUtterance(cleanSpeechWord(text));
     utterance.lang = accent;
     utterance.rate = rate;
 

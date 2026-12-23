@@ -36,7 +36,7 @@ VITE_FIREBASE_MEASUREMENT_ID=你的_measurementId
 ## 步驟三：建立 Cloud Firestore 資料庫與安全規則
 1. 在左側選單點擊 **建構 → Firestore Database**，點 **建立資料庫**。
 2. 位置可選鄰近台灣的 `asia-east1 (Taiwan)`，模式選擇「以正式版模式啟動」即可。
-3. 建立完成後，切換到 **規則（Rules）** 分頁，貼上以下安全規則並點擊 **發佈**（確保每位使用者只能讀寫自己的學習資料）：
+3. 建立完成後，切換到 **規則（Rules）** 分頁，貼上以下安全規則並點擊 **發佈**（保護個人資料僅限本人讀寫，同時開放全站排位排行榜與好友多人連線對戰房間）：
 
 ```javascript
 rules_version = '2';
@@ -44,6 +44,13 @@ service cloud.firestore {
   match /databases/{database}/documents {
     match /users/{userId}/{document=**} {
       allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    match /leaderboard/{userId} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+    match /battleRooms/{roomId} {
+      allow read, write: if request.auth != null;
     }
   }
 }
