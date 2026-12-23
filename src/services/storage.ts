@@ -1,0 +1,186 @@
+import { doc, getDoc, setDoc } from 'firebase/firestore';
+import { db, isFirebaseReady } from './firebase';
+import type { AppData } from '../types';
+
+const LOCAL_STORAGE_KEY = 'tw_hs_vocab_app_data_v1';
+
+export function createDefaultAppData(): AppData {
+  const prefersDark =
+    typeof window !== 'undefined' &&
+    window.matchMedia?.('(prefers-color-scheme: dark)').matches;
+
+  const now = Date.now();
+  const sampleDeckId = 'deck-sample-exam';
+
+  return {
+    version: 1,
+    updatedAt: now,
+    decks: [
+      {
+        id: sampleDeckId,
+        name: '段考錯題筆記（範例）',
+        description: '試著點進來翻卡，或用右上角「匯入筆記」貼上你的 AI 整理清單！',
+        color: 'indigo',
+        createdAt: now,
+        updatedAt: now,
+      },
+    ],
+    customWords: [
+      {
+        id: 'custom-sample-1',
+        word: 'ubiquitous',
+        phonetic: '/juːˈbɪk.wɪ.təs/',
+        pos: 'adj.',
+        meaning: '無所不在的、隨處可見的',
+        example: 'Smartphones have become ubiquitous in modern high school life.',
+        exampleZh: '智慧型手機在現代高中生活中已變得無所不在。',
+        note: '學測閱測高頻字；同義詞 omnipresent',
+        source: 'custom',
+        deckId: sampleDeckId,
+        createdAt: now,
+      },
+      {
+        id: 'custom-sample-2',
+        word: 'mitigate',
+        phonetic: '/ˈmɪt.ɪ.ɡeɪt/',
+        pos: 'v.',
+        meaning: '減輕、緩和',
+        example: 'Planting more trees helps mitigate the urban heat island effect.',
+        exampleZh: '種植更多樹木有助於減緩都市熱島效應。',
+        note: '常見搭配：mitigate risks / climate change',
+        source: 'custom',
+        deckId: sampleDeckId,
+        createdAt: now,
+      },
+      {
+        id: 'custom-sample-3',
+        word: 'resilient',
+        phonetic: '/rɪˈzɪl.jənt/',
+        pos: 'adj.',
+        meaning: '有韌性的、能迅速復原的',
+        example: 'Resilient students treat mock exam setbacks as stepping stones.',
+        exampleZh: '有韌性的學生會將模考挫敗視為墊腳石。',
+        note: '名詞形 resilience（韌性、恢復力）',
+        source: 'custom',
+        deckId: sampleDeckId,
+        createdAt: now,
+      },
+    ],
+    extraVocab7000: [],
+    progress: {},
+    mistakes: {},
+    weeklyChallenges: {},
+    dailyActivity: {},
+    settings: {
+      theme: prefersDark ? 'dark' : 'light',
+      accent: 'en-US',
+      autoSpeak: false,
+      weeklyPreference: 'mixed',
+    },
+  };
+}
+
+export function normalizeAppData(raw: Partial<AppData> | null | undefined): AppData {
+  const defaults = createDefaultAppData();
+  if (!raw || typeof raw !== 'object') {
+    return defaults;
+  }
+  return {
+    version: typeof raw.version === 'number' ? raw.version : 1,
+    updatedAt: typeof raw.updatedAt === 'number' ? raw.updatedAt : Date.now(),
+    decks: Array.isArray(raw.decks) ? raw.decks : defaults.decks,
+    customWords: Array.isArray(raw.customWords) ? raw.customWords : defaults.customWords,
+    extraVocab7000: Array.isArray(raw.extraVocab7000) ? raw.extraVocab7000 : [],
+    progress: raw.progress && typeof raw.progress === 'object' ? raw.progress : {},
+    mistakes: raw.mistakes && typeof raw.mistakes === 'object' ? raw.mistakes : {},
+    weeklyChallenges:
+      raw.weeklyChallenges && typeof raw.weeklyChallenges === 'object'
+        ? raw.weeklyChallenges
+        : {},
+    dailyActivity:
+      raw.dailyActivity && typeof raw.dailyActivity === 'object' ? raw.dailyActivity : {},
+    settings: {
+      theme: raw.settings?.theme === 'dark' || raw.settings?.theme === 'light'
+        ? raw.settings.theme
+        : defaults.settings.theme,
+      accent: raw.settings?.accent === 'en-GB' ? 'en-GB' : 'en-US',
+      autoSpeak: Boolean(raw.settings?.autoSpeak),
+      weeklyPreference:
+        raw.settings?.weeklyPreference === 'level5' ||
+        raw.settings?.weeklyPreference === 'level6' ||
+        raw.settings?.weeklyPreference === 'mixed'
+          ? raw.settings.weeklyPreference
+          : 'mixed',
+    },
+  };
+}
+
+export function loadLocalAppData(): AppData {
+  try {
+    const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+    if (!raw) return createDefaultAppData();
+    const parsed = JSON.parse(raw) as Partial<AppData>;
+    return normalizeAppData(parsed);
+  } catch (err) {
+    console.warn('[Storage] 無法讀取本機資料，將重設為預設值:', err);
+    return createDefaultAppData();
+  }
+}
+
+export function saveLocalAppData(data: AppData): void {
+  try {
+    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(data));
+  } catch (err) {
+    console.warn('[Storage] 寫入 localStorage 失敗:', err);
+  }
+}
+
+/**
+ * Strip undefined values recursively before writing to Firestore,
+ * because Firestore rejects fields with value `undefined`.
+ */
+function stripUndefined<T>(obj: T): T {
+  return JSON.parse(JSON.stringify(obj)) as T;
+}
+
+export async function loadCloudAppData(uid: string): Promise<AppData | null> {
+  if (!isFirebaseReady || !db) return null;
+  const docRef = doc(db, 'users', uid, 'appData', 'main');
+  const snap = await getDoc(docRef);
+  if (!snap.exists()) return null;
+  return normalizeAppData(snap.data() as Partial<AppData>);
+}
+
+export async function saveCloudAppData(uid: string, data: AppData): Promise<void> {
+  if (!isFirebaseReady || !db) return;
+  const docRef = doc(db, 'users', uid, 'appData', 'main');
+  await setDoc(docRef, stripUndefined(data), { merge: false });
+}
+
+export function exportAppDataToJson(data: AppData): string {
+  return JSON.stringify(
+    {
+      app: 'taiwan-hs-vocab-app',
+      exportedAt: new Date().toISOString(),
+      data,
+    },
+    null,
+    2
+  );
+}
+
+export function parseBackupJson(text: string): AppData {
+  const cleaned = text.trim();
+  const parsed = JSON.parse(cleaned) as { data?: Partial<AppData> } & Partial<AppData>;
+  const candidate = parsed.data && typeof parsed.data === 'object' ? parsed.data : parsed;
+  if (!candidate || typeof candidate !== 'object') {
+    throw new Error('備份檔格式不正確，請確認為本系統匯出的 JSON 檔案。');
+  }
+  if (!Array.isArray(candidate.decks) && !Array.isArray(candidate.customWords) && !candidate.progress) {
+    throw new Error('找不到有效的學習資料欄位，請確認 JSON 檔案內容。');
+  }
+  return normalizeAppData({
+    ...candidate,
+    updatedAt: Date.now(),
+  });
+}

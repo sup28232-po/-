@@ -1,0 +1,1082 @@
+[
+  {
+    "word": "abolish",
+    "level": 5,
+    "phonetic": "/əˈbɑː.lɪʃ/",
+    "pos": "v.",
+    "meaning": "廢除、廢止（制度、法律或習俗）",
+    "example": "Many countries have campaigned to abolish unfair labor practices.",
+    "exampleZh": "許多國家皆已發起運動，致力於廢除不公平的勞動制度。"
+  },
+  {
+    "word": "abrupt",
+    "level": 5,
+    "phonetic": "/əˈbrʌpt/",
+    "pos": "adj.",
+    "meaning": "突然的、唐突的、生硬的",
+    "example": "The lecture came to an abrupt end when the power went out.",
+    "exampleZh": "停電時，這場演講突然被迫中斷。"
+  },
+  {
+    "word": "absurd",
+    "level": 5,
+    "phonetic": "/əbˈsɜːrd/",
+    "pos": "adj.",
+    "meaning": "荒謬的、荒唐可笑的",
+    "example": "It seems absurd to blame the weather for our lack of preparation.",
+    "exampleZh": "把我們準備不足歸咎於天氣，聽起來相當荒謬。"
+  },
+  {
+    "word": "accommodate",
+    "level": 5,
+    "phonetic": "/əˈkɑː.mə.deɪt/",
+    "pos": "v.",
+    "meaning": "容納、提供住宿、順應配合",
+    "example": "The newly built auditorium can accommodate over a thousand students.",
+    "exampleZh": "新建的禮堂可以容納超過一千名學生。"
+  },
+  {
+    "word": "accumulate",
+    "level": 5,
+    "phonetic": "/əˈkjuː.mjə.leɪt/",
+    "pos": "v.",
+    "meaning": "累積、積聚",
+    "example": "If you review ten words a day, you will accumulate a rich vocabulary.",
+    "exampleZh": "如果你每天複習十個單字，就能累積豐富的字彙量。"
+  },
+  {
+    "word": "acute",
+    "level": 5,
+    "phonetic": "/əˈkjuːt/",
+    "pos": "adj.",
+    "meaning": "敏銳的、急性的、嚴重的",
+    "example": "The region is facing an acute shortage of clean drinking water.",
+    "exampleZh": "該地區正面臨乾淨飲用水嚴重短缺的問題。"
+  },
+  {
+    "word": "adjacent",
+    "level": 5,
+    "phonetic": "/əˈdʒeɪ.sənt/",
+    "pos": "adj.",
+    "meaning": "鄰近的、毗連的",
+    "example": "The chemistry lab is located adjacent to the school library.",
+    "exampleZh": "化學實驗室就位在學校圖書館旁邊。"
+  },
+  {
+    "word": "adolescent",
+    "level": 5,
+    "phonetic": "/ˌæd.əˈles.ənt/",
+    "pos": "n./adj.",
+    "meaning": "青少年；青春期的",
+    "example": "Adequate sleep is vital for adolescent brain development.",
+    "exampleZh": "充足的睡眠對青少年的大腦發育至關重要。"
+  },
+  {
+    "word": "advocate",
+    "level": 5,
+    "phonetic": "/ˈæd.və.keɪt/",
+    "pos": "v./n.",
+    "meaning": "提倡、擁護；倡導者",
+    "example": "Environmental groups advocate reducing single-use plastics.",
+    "exampleZh": "環保團體大力提倡減少一次性塑膠製品。"
+  },
+  {
+    "word": "aesthetic",
+    "level": 5,
+    "phonetic": "/esˈθet.ɪk/",
+    "pos": "adj.",
+    "meaning": "美學的、審美的、富有美感的",
+    "example": "The museum blends practical design with remarkable aesthetic appeal.",
+    "exampleZh": "這座博物館將實用設計與非凡的審美魅力融為一體。"
+  },
+  {
+    "word": "aggravate",
+    "level": 5,
+    "phonetic": "/ˈæɡ.rə.veɪt/",
+    "pos": "v.",
+    "meaning": "使惡化、加劇、激怒",
+    "example": "Staying up all night before an exam will only aggravate your anxiety.",
+    "exampleZh": "考前通宵熬夜只會讓你的焦慮更加惡化。"
+  },
+  {
+    "word": "agile",
+    "level": 5,
+    "phonetic": "/ˈædʒ.əl/",
+    "pos": "adj.",
+    "meaning": "敏捷的、靈活的、思維迅速的",
+    "example": "An agile mind helps you adapt quickly to unfamiliar reading passages.",
+    "exampleZh": "敏捷的思維有助於你快速適應陌生的閱讀文章。"
+  },
+  {
+    "word": "alienate",
+    "level": 5,
+    "phonetic": "/ˈeɪ.li.ə.neɪt/",
+    "pos": "v.",
+    "meaning": "使疏遠、離間",
+    "example": "His harsh remarks began to alienate even his closest teammates.",
+    "exampleZh": "他尖酸刻薄的言論開始讓最親近的隊友也逐漸疏遠他。"
+  },
+  {
+    "word": "allege",
+    "level": 5,
+    "phonetic": "/əˈledʒ/",
+    "pos": "v.",
+    "meaning": "宣稱、聲稱、指控（尚未證實）",
+    "example": "The report alleges that the company concealed safety test results.",
+    "exampleZh": "這份報告指控該公司隱匿了安全測試結果。"
+  },
+  {
+    "word": "alleviate",
+    "level": 5,
+    "phonetic": "/əˈliː.vi.eɪt/",
+    "pos": "v.",
+    "meaning": "減輕、緩和（痛苦或壓力）",
+    "example": "Light stretching and deep breathing can alleviate exam stress.",
+    "exampleZh": "適度伸展與深呼吸有助於緩解考試壓力。"
+  },
+  {
+    "word": "allocate",
+    "level": 5,
+    "phonetic": "/ˈæl.ə.keɪt/",
+    "pos": "v.",
+    "meaning": "分配、撥出（時間、資金或資源）",
+    "example": "She decided to allocate thirty minutes every evening to vocabulary review.",
+    "exampleZh": "她決定每天晚上撥出三十分鐘複習英文單字。"
+  },
+  {
+    "word": "ambiguous",
+    "level": 5,
+    "phonetic": "/æmˈbɪɡ.ju.əs/",
+    "pos": "adj.",
+    "meaning": "模稜兩可的、含糊不清的",
+    "example": "The wording of the question was so ambiguous that many students misread it.",
+    "exampleZh": "這題的措辭太過模稜兩可，導致許多學生誤解題意。"
+  },
+  {
+    "word": "amend",
+    "level": 5,
+    "phonetic": "/əˈmend/",
+    "pos": "v.",
+    "meaning": "修訂、修正（法律、條文或文件）",
+    "example": "Lawmakers voted to amend the traffic safety act this spring.",
+    "exampleZh": "立法委員在今年春季表決通過修訂交通安全法案。"
+  },
+  {
+    "word": "ample",
+    "level": 5,
+    "phonetic": "/ˈæm.pəl/",
+    "pos": "adj.",
+    "meaning": "充足的、寬敞的、豐富的",
+    "example": "Starting your study plan early leaves ample time for practice tests.",
+    "exampleZh": "提早開始讀書計畫，能為模擬測驗留出充足的時間。"
+  },
+  {
+    "word": "amplify",
+    "level": 5,
+    "phonetic": "/ˈæm.plə.faɪ/",
+    "pos": "v.",
+    "meaning": "放大、增強、進一步闡述",
+    "example": "Social media algorithms often amplify emotional headlines.",
+    "exampleZh": "社群媒體演算法經常會放大具情緒煽動性的標題。"
+  },
+  {
+    "word": "analogy",
+    "level": 5,
+    "phonetic": "/əˈnæl.ə.dʒi/",
+    "pos": "n.",
+    "meaning": "類比、比擬",
+    "example": "The physics teacher used a water-pipe analogy to explain electric current.",
+    "exampleZh": "物理老師以水管作類比來解釋電流的概念。"
+  },
+  {
+    "word": "anecdote",
+    "level": 5,
+    "phonetic": "/ˈæn.ɪk.doʊt/",
+    "pos": "n.",
+    "meaning": "軼事、趣聞、小故事",
+    "example": "The speaker opened her talk with a humorous anecdote from high school.",
+    "exampleZh": "講者以一則高中時期的幽默軼事為演講揭開序幕。"
+  },
+  {
+    "word": "anonymous",
+    "level": 5,
+    "phonetic": "/əˈnɑː.nə.məs/",
+    "pos": "adj.",
+    "meaning": "匿名的、不知名的",
+    "example": "An anonymous donor funded new scholarships for rural students.",
+    "exampleZh": "一位匿名捐助者為偏鄉學生設立了新的獎學金。"
+  },
+  {
+    "word": "apparatus",
+    "level": 5,
+    "phonetic": "/ˌæp.əˈræt.əs/",
+    "pos": "n.",
+    "meaning": "儀器、設備、組織機構",
+    "example": "Students must handle the laboratory apparatus with extreme care.",
+    "exampleZh": "學生必須格外小心地操作實驗室儀器。"
+  },
+  {
+    "word": "apprehensive",
+    "level": 5,
+    "phonetic": "/ˌæp.rɪˈhen.sɪv/",
+    "pos": "adj.",
+    "meaning": "憂慮的、擔心的、不安的",
+    "example": "Many seniors feel apprehensive before college interview day.",
+    "exampleZh": "許多高三生在大學面試前夕會感到忐忑不安。"
+  },
+  {
+    "word": "arbitrary",
+    "level": 5,
+    "phonetic": "/ˈɑːr.bə.trer.i/",
+    "pos": "adj.",
+    "meaning": "任意的、武斷的、專斷的",
+    "example": "Grading rubrics prevent teachers from making arbitrary decisions.",
+    "exampleZh": "評分標準能避免老師做出武斷的判斷。"
+  },
+  {
+    "word": "arrogant",
+    "level": 5,
+    "phonetic": "/ˈer.ə.ɡənt/",
+    "pos": "adj.",
+    "meaning": "傲慢的、自大的",
+    "example": "Despite winning first place, she remained humble rather than arrogant.",
+    "exampleZh": "儘管拿下第一名，她依然保持謙遜而非傲慢自大。"
+  },
+  {
+    "word": "articulate",
+    "level": 5,
+    "phonetic": "/ɑːrˈtɪk.jə.lət/",
+    "pos": "adj./v.",
+    "meaning": "表達清晰的、善於言辭的；清楚闡述",
+    "example": "He was able to articulate his essay thesis in just two clear sentences.",
+    "exampleZh": "他只用兩句清楚的話就闡明了整篇作文的核心論點。"
+  },
+  {
+    "word": "ascertain",
+    "level": 5,
+    "phonetic": "/ˌæs.ɚˈteɪn/",
+    "pos": "v.",
+    "meaning": "查明、確定、弄清楚",
+    "example": "Scientists conducted extra trials to ascertain the exact cause of the reaction.",
+    "exampleZh": "科學家進行了額外實驗，以查明該反應的確切原因。"
+  },
+  {
+    "word": "aspire",
+    "level": 5,
+    "phonetic": "/əˈspaɪr/",
+    "pos": "v.",
+    "meaning": "渴望、立志、追求",
+    "example": "She aspires to become a biomedical researcher after university.",
+    "exampleZh": "她立志大學畢業後成為一名生醫研究人員。"
+  },
+  {
+    "word": "assimilate",
+    "level": 5,
+    "phonetic": "/əˈsɪm.ə.leɪt/",
+    "pos": "v.",
+    "meaning": "吸收消化（知識）、同化、融入",
+    "example": "It takes repeated practice to assimilate complex grammar structures.",
+    "exampleZh": "需要反覆練習才能真正吸收消化複雜的文法結構。"
+  },
+  {
+    "word": "atrocity",
+    "level": 5,
+    "phonetic": "/əˈtrɑː.sə.t̬i/",
+    "pos": "n.",
+    "meaning": "暴行、殘忍的行為",
+    "example": "History textbooks document wartime atrocities so future generations remember.",
+    "exampleZh": "歷史課本記錄戰時暴行，讓後代得以銘記教訓。"
+  },
+  {
+    "word": "authentic",
+    "level": 5,
+    "phonetic": "/ɑːˈθen.tɪk/",
+    "pos": "adj.",
+    "meaning": "真實的、道地的、可靠的",
+    "example": "Reading authentic news articles strengthens your real-world English skills.",
+    "exampleZh": "閱讀原汁原味的新聞文章能強化真實情境的英文能力。"
+  },
+  {
+    "word": "autonomous",
+    "level": 5,
+    "phonetic": "/ɑːˈtɑː.nə.məs/",
+    "pos": "adj.",
+    "meaning": "自主的、自治的、自動運作的",
+    "example": "Autonomous vehicles rely on sensors and AI to navigate city streets.",
+    "exampleZh": "自駕車仰賴感測器與人工智慧在城市街道中行駛。"
+  },
+  {
+    "word": "avert",
+    "level": 5,
+    "phonetic": "/əˈvɜːrt/",
+    "pos": "v.",
+    "meaning": "避免、防止、轉移（視線）",
+    "example": "Prompt emergency measures helped avert a major environmental disaster.",
+    "exampleZh": "迅速的應變措施成功避免了一場重大環境災難。"
+  },
+  {
+    "word": "baffle",
+    "level": 5,
+    "phonetic": "/ˈbæf.əl/",
+    "pos": "v.",
+    "meaning": "使困惑、難倒",
+    "example": "The sudden disappearance of the ancient settlement still baffles archaeologists.",
+    "exampleZh": "這座古代聚落的突然消失至今仍令考古學家百思不解。"
+  },
+  {
+    "word": "barren",
+    "level": 5,
+    "phonetic": "/ˈber.ən/",
+    "pos": "adj.",
+    "meaning": "貧瘠的、不毛的、無結果的",
+    "example": "Decades of overgrazing turned the once fertile valley into barren land.",
+    "exampleZh": "數十年的過度放牧使這片曾肥沃的山谷變成貧瘠之地。"
+  },
+  {
+    "word": "bizarre",
+    "level": 5,
+    "phonetic": "/bɪˈzɑːr/",
+    "pos": "adj.",
+    "meaning": "奇異的、古怪的、離奇的",
+    "example": "Deep-sea explorers discovered several bizarre creatures glowing in the dark.",
+    "exampleZh": "深海探險家發現了數種在黑暗中發光的奇異生物。"
+  },
+  {
+    "word": "blatant",
+    "level": 5,
+    "phonetic": "/ˈbleɪ.tənt/",
+    "pos": "adj.",
+    "meaning": "公然的、明目張膽的、露骨的",
+    "example": "Copying an entire paragraph without citation is a blatant form of plagiarism.",
+    "exampleZh": "未經引用就抄襲整段文字是明目張膽的剽竊行為。"
+  },
+  {
+    "word": "bolster",
+    "level": 5,
+    "phonetic": "/ˈboʊl.stɚ/",
+    "pos": "v.",
+    "meaning": "支持、鞏固、增強（信心或論點）",
+    "example": "Concrete statistics will bolster the central argument of your essay.",
+    "exampleZh": "具體的統計數據能夠強化你作文中的核心論點。"
+  },
+  {
+    "word": "breach",
+    "level": 5,
+    "phonetic": "/briːtʃ/",
+    "pos": "n./v.",
+    "meaning": "違反、漏洞、缺口；破壞、攻破",
+    "example": "The tech firm apologized after a severe data breach exposed user emails.",
+    "exampleZh": "在嚴重的資料外洩事件曝光用戶信箱後，該科技公司公開致歉。"
+  },
+  {
+    "word": "brittle",
+    "level": 5,
+    "phonetic": "/ˈbrɪt.əl/",
+    "pos": "adj.",
+    "meaning": "易碎的、脆弱的",
+    "example": "Old manuscript pages become brittle when exposed to direct sunlight.",
+    "exampleZh": "古老手稿的紙頁若直接曝曬在陽光下會變得十分脆弱。"
+  },
+  {
+    "word": "bureaucracy",
+    "level": 5,
+    "phonetic": "/bjʊˈrɑː.krə.si/",
+    "pos": "n.",
+    "meaning": "官僚體制、繁瑣的行政程序",
+    "example": "Digital forms were introduced to cut down unnecessary bureaucracy.",
+    "exampleZh": "導入數位表單是為了減少不必要的繁瑣行政程序。"
+  },
+  {
+    "word": "calamity",
+    "level": 5,
+    "phonetic": "/kəˈlæm.ə.t̬i/",
+    "pos": "n.",
+    "meaning": "災難、浩劫、不幸事件",
+    "example": "Early warning systems play a key role in reducing the impact of natural calamities.",
+    "exampleZh": "預警系統在降低天然災害衝擊上扮演關鍵角色。"
+  },
+  {
+    "word": "candid",
+    "level": 5,
+    "phonetic": "/ˈkæn.dɪd/",
+    "pos": "adj.",
+    "meaning": "坦率的、直白的、不加修飾的",
+    "example": "I appreciate your candid feedback on my English presentation.",
+    "exampleZh": "我很感謝你對我的英文簡報提出坦率的建議。"
+  },
+  {
+    "word": "chronic",
+    "level": 5,
+    "phonetic": "/ˈkrɑː.nɪk/",
+    "pos": "adj.",
+    "meaning": "慢性的、長期的、痼疾的",
+    "example": "Chronic sleep deprivation weakens both memory and concentration.",
+    "exampleZh": "長期睡眠不足會同時削弱記憶力與專注力。"
+  },
+  {
+    "word": "cohesive",
+    "level": 5,
+    "phonetic": "/koʊˈhiː.sɪv/",
+    "pos": "adj.",
+    "meaning": "有凝聚力的、緊密連貫的",
+    "example": "Transition words help turn separate ideas into a cohesive paragraph.",
+    "exampleZh": "轉折詞能幫助將零散的想法串聯成結構緊密的段落。"
+  },
+  {
+    "word": "commemorate",
+    "level": 5,
+    "phonetic": "/kəˈmem.ə.reɪt/",
+    "pos": "v.",
+    "meaning": "紀念、慶祝（重大事件或人物）",
+    "example": "A special exhibition was held to commemorate the school's centennial.",
+    "exampleZh": "學校舉辦了一場特展，以紀念建校一百週年。"
+  },
+  {
+    "word": "commence",
+    "level": 5,
+    "phonetic": "/kəˈmens/",
+    "pos": "v.",
+    "meaning": "開始、著手（正式用語）",
+    "example": "The national entrance examination will commence promptly at nine o'clock.",
+    "exampleZh": "全國入學考試將於九點整準時開始。"
+  },
+  {
+    "word": "compatible",
+    "level": 5,
+    "phonetic": "/kəmˈpæt.ə.bəl/",
+    "pos": "adj.",
+    "meaning": "相容的、能共存的、合得來的",
+    "example": "Economic development should be compatible with ecological conservation.",
+    "exampleZh": "經濟發展應當與生態保育並行不悖。"
+  },
+  {
+    "word": "compile",
+    "level": 5,
+    "phonetic": "/kəmˈpaɪl/",
+    "pos": "v.",
+    "meaning": "編纂、彙編、收集整理",
+    "example": "She compiled all her mock exam errors into a digital flashcard deck.",
+    "exampleZh": "她將所有模考錯題彙整成一份數位翻卡卡組。"
+  },
+  {
+    "word": "complacent",
+    "level": 5,
+    "phonetic": "/kəmˈpleɪ.sənt/",
+    "pos": "adj.",
+    "meaning": "自滿的、沾沾自喜的、鬆懈的",
+    "example": "Never become complacent after one high score; steady effort matters most.",
+    "exampleZh": "切勿因為一次高分就沾沾自喜，持之以恆才最重要。"
+  },
+  {
+    "word": "comply",
+    "level": 5,
+    "phonetic": "/kəmˈplaɪ/",
+    "pos": "v.",
+    "meaning": "遵守、遵從、依從（規定或要求）",
+    "example": "All laboratories must comply with strict chemical disposal regulations.",
+    "exampleZh": "所有實驗室都必須嚴格遵守化學廢棄物處理規範。"
+  },
+  {
+    "word": "concise",
+    "level": 5,
+    "phonetic": "/kənˈsaɪs/",
+    "pos": "adj.",
+    "meaning": "簡潔的、精練的、言簡意賅的",
+    "example": "A concise summary highlights the main ideas without unnecessary detail.",
+    "exampleZh": "精練的摘要能點出核心重點，而不陷入冗長細節。"
+  },
+  {
+    "word": "conducive",
+    "level": 5,
+    "phonetic": "/kənˈduː.sɪv/",
+    "pos": "adj.",
+    "meaning": "有助於…的、有益於…的（常接 to）",
+    "example": "A quiet, well-lit desk is conducive to deep reading and retention.",
+    "exampleZh": "安靜且光線充足的書桌有助於深度閱讀與記憶。"
+  },
+  {
+    "word": "conscientious",
+    "level": 5,
+    "phonetic": "/ˌkɑːn.ʃiˈen.ʃəs/",
+    "pos": "adj.",
+    "meaning": "盡責的、認真的、一絲不苟的",
+    "example": "Conscientious students double-check their answer sheets before time is up.",
+    "exampleZh": "認真的學生會在時間結束前再次檢查答案卡。"
+  },
+  {
+    "word": "consensus",
+    "level": 5,
+    "phonetic": "/kənˈsen.səs/",
+    "pos": "n.",
+    "meaning": "共識、一致的意見",
+    "example": "After two hours of debate, the committee finally reached a consensus.",
+    "exampleZh": "經過兩小時的討論後，委員會終於達成了共識。"
+  },
+  {
+    "word": "consolidate",
+    "level": 5,
+    "phonetic": "/kənˈsɑː.lə.deɪt/",
+    "pos": "v.",
+    "meaning": "鞏固、強化、合併整合",
+    "example": "Weekly review sessions help consolidate newly learned vocabulary in long-term memory.",
+    "exampleZh": "每週定期複習有助於將新學單字鞏固至長期記憶中。"
+  },
+  {
+    "word": "conspicuous",
+    "level": 5,
+    "phonetic": "/kənˈspɪk.ju.əs/",
+    "pos": "adj.",
+    "meaning": "顯眼的、引人注目的、顯而易見的",
+    "example": "The neon warning sign was conspicuous even through the heavy fog.",
+    "exampleZh": "即使在濃霧之中，那塊霓虹警示牌依然相當顯眼。"
+  },
+  {
+    "word": "cynical",
+    "level": 5,
+    "phonetic": "/ˈsɪn.ɪ.kəl/",
+    "pos": "adj.",
+    "meaning": "憤世嫉俗的、懷疑人性動機的、冷嘲熱諷的",
+    "example": "Repeated broken promises made voters increasingly cynical about politics.",
+    "exampleZh": "一再跳票的承諾讓選民對政治變得愈發憤世嫉俗。"
+  },
+  {
+    "word": "abstain",
+    "level": 6,
+    "phonetic": "/æbˈsteɪn/",
+    "pos": "v.",
+    "meaning": "戒除、克制、棄權（投票）",
+    "example": "Three council members chose to abstain from voting on the controversial bill.",
+    "exampleZh": "三名議員在該爭議法案表決時選擇棄權。"
+  },
+  {
+    "word": "acclaim",
+    "level": 6,
+    "phonetic": "/əˈkleɪm/",
+    "pos": "v./n.",
+    "meaning": "公開稱讚、喝采；高度讚譽",
+    "example": "The Taiwanese director's documentary won international critical acclaim.",
+    "exampleZh": "這位台灣導演的紀錄片贏得了國際影評界的高度讚譽。"
+  },
+  {
+    "word": "acquiesce",
+    "level": 6,
+    "phonetic": "/ˌæk.wiˈes/",
+    "pos": "v.",
+    "meaning": "默許、勉強同意、默然接受",
+    "example": "Although reluctant at first, he eventually acquiesced in the team's revised plan.",
+    "exampleZh": "儘管起初不太情願，他最終還是默許了團隊修改後的計畫。"
+  },
+  {
+    "word": "adamant",
+    "level": 6,
+    "phonetic": "/ˈæd.ə.mənt/",
+    "pos": "adj.",
+    "meaning": "堅決的、毫不動搖的、固執的",
+    "example": "She was adamant that the research findings must remain completely transparent.",
+    "exampleZh": "她堅決主張研究結果必須保持完全公開透明。"
+  },
+  {
+    "word": "adept",
+    "level": 6,
+    "phonetic": "/əˈdept/",
+    "pos": "adj.",
+    "meaning": "熟練的、擅長的、內行的",
+    "example": "Through daily reading, he became adept at inferring meaning from context.",
+    "exampleZh": "透過每日閱讀，他變得相當擅長從上下文推敲字義。"
+  },
+  {
+    "word": "admonish",
+    "level": 6,
+    "phonetic": "/ədˈmɑː.nɪʃ/",
+    "pos": "v.",
+    "meaning": "告誡、勸戒、溫和斥責",
+    "example": "The coach admonished the players not to underestimate their opponents.",
+    "exampleZh": "教練告誡球員們切勿輕敵。"
+  },
+  {
+    "word": "adverse",
+    "level": 6,
+    "phonetic": "/ædˈvɜːrs/",
+    "pos": "adj.",
+    "meaning": "不利的、有害的、逆境的",
+    "example": "Outdoor flights were canceled due to adverse weather conditions.",
+    "exampleZh": "由於天候條件惡劣，所有戶外航班皆已取消。"
+  },
+  {
+    "word": "affluent",
+    "level": 6,
+    "phonetic": "/ˈæf.lu.ənt/",
+    "pos": "adj.",
+    "meaning": "富裕的、富饒的",
+    "example": "Educational gaps often widen between affluent cities and remote villages.",
+    "exampleZh": "富裕都市與偏遠鄉鎮之間的教育落差往往會逐漸擴大。"
+  },
+  {
+    "word": "allude",
+    "level": 6,
+    "phonetic": "/əˈluːd/",
+    "pos": "v.",
+    "meaning": "暗指、間接提及（常接 to）",
+    "example": "The novelist frequently alludes to Greek mythology throughout the book.",
+    "exampleZh": "這位小說家在全書中多次間接引用希臘神話典故。"
+  },
+  {
+    "word": "altruistic",
+    "level": 6,
+    "phonetic": "/ˌæl.truˈɪs.tɪk/",
+    "pos": "adj.",
+    "meaning": "利他的、無私奉獻的",
+    "example": "Volunteering at the community shelter reflects a genuinely altruistic spirit.",
+    "exampleZh": "在社區收容所擔任志工體現了真誠無私的利他精神。"
+  },
+  {
+    "word": "ameliorate",
+    "level": 6,
+    "phonetic": "/əˈmiː.li.ə.reɪt/",
+    "pos": "v.",
+    "meaning": "改善、改進（惡劣或不理想的情況）",
+    "example": "Targeted subsidies were introduced to ameliorate housing affordability.",
+    "exampleZh": "政府推出精準補貼措施，以改善居住負擔問題。"
+  },
+  {
+    "word": "amnesty",
+    "level": 6,
+    "phonetic": "/ˈæm.nə.sti/",
+    "pos": "n.",
+    "meaning": "大赦、特赦",
+    "example": "The library declared a fine amnesty week to encourage returning overdue books.",
+    "exampleZh": "圖書館宣布一週逾期罰款特赦期，鼓勵讀者歸還過期書籍。"
+  },
+  {
+    "word": "animosity",
+    "level": 6,
+    "phonetic": "/ˌæn.əˈmɑː.sə.t̬i/",
+    "pos": "n.",
+    "meaning": "敵意、仇恨、憎惡",
+    "example": "Open dialogue helped dissolve years of animosity between the two rivals.",
+    "exampleZh": "坦誠的對話化解了兩位對手之間多年的敵意。"
+  },
+  {
+    "word": "anomaly",
+    "level": 6,
+    "phonetic": "/əˈnɑː.mə.li/",
+    "pos": "n.",
+    "meaning": "異常現象、反常事物、例外",
+    "example": "Meteorologists investigated the sudden winter heatwave as a climate anomaly.",
+    "exampleZh": "氣象學家將突如其來的冬季熱浪視為氣候異常現象進行調查。"
+  },
+  {
+    "word": "apathy",
+    "level": 6,
+    "phonetic": "/ˈæp.ə.θi/",
+    "pos": "n.",
+    "meaning": "冷漠、漠不關心、無動於衷",
+    "example": "Civic education aims to replace public apathy with active participation.",
+    "exampleZh": "公民教育旨在以積極參與取代公眾的冷漠態度。"
+  },
+  {
+    "word": "arduous",
+    "level": 6,
+    "phonetic": "/ˈɑːr.dʒu.əs/",
+    "pos": "adj.",
+    "meaning": "艱鉅的、費力的、吃力的",
+    "example": "Preparing for medical school requires months of arduous study.",
+    "exampleZh": "準備醫學系入學考試需要數個月艱鉅的苦讀。"
+  },
+  {
+    "word": "ascribe",
+    "level": 6,
+    "phonetic": "/əˈskraɪb/",
+    "pos": "v.",
+    "meaning": "將…歸因於、把…歸屬於（常接 to）",
+    "example": "Critics ascribe the film's success to its nuanced screenplay.",
+    "exampleZh": "影評人將這部電影的成功歸因於其細膩的劇本。"
+  },
+  {
+    "word": "assuage",
+    "level": 6,
+    "phonetic": "/əˈsweɪdʒ/",
+    "pos": "v.",
+    "meaning": "緩和、安撫、減輕（恐懼、憤怒或痛苦）",
+    "example": "Clear communication from officials helped assuage residents' fears.",
+    "exampleZh": "官方清楚透明的說明有助於安撫居民的恐慌情緒。"
+  },
+  {
+    "word": "astute",
+    "level": 6,
+    "phonetic": "/əˈstuːt/",
+    "pos": "adj.",
+    "meaning": "精明的、敏銳的、有洞察力的",
+    "example": "Her astute observations quickly uncovered the logical flaw in the passage.",
+    "exampleZh": "她敏銳的觀察力迅速揪出了文章中的邏輯漏洞。"
+  },
+  {
+    "word": "audacious",
+    "level": 6,
+    "phonetic": "/ɑːˈdeɪ.ʃəs/",
+    "pos": "adj.",
+    "meaning": "大膽的、無畏的、敢於冒險的",
+    "example": "Launching a student-run satellite was an audacious engineering goal.",
+    "exampleZh": "發射一顆由學生團隊打造的衛星是一項極具膽識的工程目標。"
+  },
+  {
+    "word": "augment",
+    "level": 6,
+    "phonetic": "/ɑːɡˈment/",
+    "pos": "v.",
+    "meaning": "增加、擴充、強化",
+    "example": "Digital flashcards augment traditional textbooks rather than replace them.",
+    "exampleZh": "數位單字卡能強化傳統課本的學習效果，而非單純取代它。"
+  },
+  {
+    "word": "auspicious",
+    "level": 6,
+    "phonetic": "/ɑːˈspɪʃ.əs/",
+    "pos": "adj.",
+    "meaning": "吉祥的、有利的、預示好兆頭的",
+    "example": "Clear skies and strong attendance made for an auspicious start to the festival.",
+    "exampleZh": "晴朗的天氣與踴躍的人潮為這場慶典帶來了好兆頭。"
+  },
+  {
+    "word": "austere",
+    "level": 6,
+    "phonetic": "/ɑːˈstɪr/",
+    "pos": "adj.",
+    "meaning": "簡樸的、樸素的、嚴肅嚴厲的",
+    "example": "The minimalist study room featured austere furniture with zero distractions.",
+    "exampleZh": "這間極簡書房陳設樸素，完全沒有任何分心干擾。"
+  },
+  {
+    "word": "banal",
+    "level": 6,
+    "phonetic": "/bəˈnɑːl/",
+    "pos": "adj.",
+    "meaning": "陳腐的、平庸無奇的、老套的",
+    "example": "Try to avoid banal clichés when writing your English composition.",
+    "exampleZh": "撰寫英文作文時，盡量避免使用陳腔濫調。"
+  },
+  {
+    "word": "belligerent",
+    "level": 6,
+    "phonetic": "/bəˈlɪdʒ.ɚ.ənt/",
+    "pos": "adj.",
+    "meaning": "好戰的、具侵略性的、充滿敵意的",
+    "example": "Diplomatic negotiations stalled after one side adopted a belligerent tone.",
+    "exampleZh": "在其中一方採取挑釁強硬的口吻後，外交談判陷入僵局。"
+  },
+  {
+    "word": "benevolent",
+    "level": 6,
+    "phonetic": "/bəˈnev.ə.lənt/",
+    "pos": "adj.",
+    "meaning": "仁慈的、善良的、慈善的",
+    "example": "The benevolent philanthropist endowed free clinics across underserved areas.",
+    "exampleZh": "這位仁慈的慈善家在醫療匱乏地區資助設立了免費診所。"
+  },
+  {
+    "word": "benign",
+    "level": 6,
+    "phonetic": "/bɪˈnaɪn/",
+    "pos": "adj.",
+    "meaning": "良性的、無害的、和藹的",
+    "example": "The family felt immense relief when the biopsy showed the tumor was benign.",
+    "exampleZh": "當切片檢查顯示腫瘤為良性時，全家人如釋重負。"
+  },
+  {
+    "word": "boisterous",
+    "level": 6,
+    "phonetic": "/ˈbɔɪ.stɚ.əs/",
+    "pos": "adj.",
+    "meaning": "喧鬧的、活潑吵鬧的、狂風大作的",
+    "example": "A boisterous crowd cheered enthusiastically as the runners crossed the finish line.",
+    "exampleZh": "當跑者衝過終點線時，熱鬧喧騰的人群熱情歡呼。"
+  },
+  {
+    "word": "burgeon",
+    "level": 6,
+    "phonetic": "/ˈbɜːr.dʒən/",
+    "pos": "v.",
+    "meaning": "迅速增長、蓬勃發展、發芽",
+    "example": "The renewable energy industry has begun to burgeon across East Asia.",
+    "exampleZh": "再生能源產業已開始在東亞地區蓬勃發展。"
+  },
+  {
+    "word": "callous",
+    "level": 6,
+    "phonetic": "/ˈkæl.əs/",
+    "pos": "adj.",
+    "meaning": "冷酷無情的、麻木不仁的",
+    "example": "Public outrage grew over the official's callous indifference to flood victims.",
+    "exampleZh": "該名官員對水災災民的冷漠無情引發了強烈的公眾憤怒。"
+  },
+  {
+    "word": "capricious",
+    "level": 6,
+    "phonetic": "/kəˈprɪʃ.əs/",
+    "pos": "adj.",
+    "meaning": "反覆無常的、善變的、任性的",
+    "example": "Mountain weather in Taiwan can be capricious, shifting from sun to rain in minutes.",
+    "exampleZh": "台灣山區的天氣變化無常，短短幾分鐘內就可能由晴轉雨。"
+  },
+  {
+    "word": "catalyst",
+    "level": 6,
+    "phonetic": "/ˈkæt̬.əl.ɪst/",
+    "pos": "n.",
+    "meaning": "催化劑、促成重大轉變的因素",
+    "example": "The invention of the printing press served as a catalyst for mass literacy.",
+    "exampleZh": "印刷術的發明成為推動大眾識字率普及的重要催化劑。"
+  },
+  {
+    "word": "censure",
+    "level": 6,
+    "phonetic": "/ˈsen.ʃɚ/",
+    "pos": "v./n.",
+    "meaning": "嚴厲譴責、指責；責難",
+    "example": "The ethics board issued a formal censure against the researcher for fabricating data.",
+    "exampleZh": "倫理委員會對該名捏造數據的研究員發出正式譴責。"
+  },
+  {
+    "word": "circumvent",
+    "level": 6,
+    "phonetic": "/ˌsɜːr.kəmˈvent/",
+    "pos": "v.",
+    "meaning": "規避、繞過、巧妙避開（規則或障礙）",
+    "example": "Stricter auditing rules were enacted to stop firms from circumventing tax laws.",
+    "exampleZh": "當局制定了更嚴格的稽核規範，以防止企業規避稅法。"
+  },
+  {
+    "word": "clandestine",
+    "level": 6,
+    "phonetic": "/klænˈdes.tɪn/",
+    "pos": "adj.",
+    "meaning": "秘密的、暗中進行的、見不得光的",
+    "example": "The novel chronicles a clandestine network of journalists during wartime.",
+    "exampleZh": "這部小說記錄了戰時一個暗中運作的記者聯絡網。"
+  },
+  {
+    "word": "coerce",
+    "level": 6,
+    "phonetic": "/koʊˈɜːrs/",
+    "pos": "v.",
+    "meaning": "強迫、脅迫、威逼",
+    "example": "Consumers must never be coerced into signing contracts they do not understand.",
+    "exampleZh": "絕不能脅迫消費者簽署他們不了解內容的合約。"
+  },
+  {
+    "word": "cogent",
+    "level": 6,
+    "phonetic": "/ˈkoʊ.dʒənt/",
+    "pos": "adj.",
+    "meaning": "有說服力的、論證嚴密的、切中要害的",
+    "example": "She presented a cogent case for expanding public bicycle lanes.",
+    "exampleZh": "她就擴建公共自行車道提出了一份極具說服力的論述。"
+  },
+  {
+    "word": "coherent",
+    "level": 6,
+    "phonetic": "/koʊˈhɪr.ənt/",
+    "pos": "adj.",
+    "meaning": "連貫的、條理分明的、合乎邏輯的",
+    "example": "Outlining before writing ensures your essay follows a coherent structure.",
+    "exampleZh": "下筆前先列大綱，能確保你的文章結構條理分明。"
+  },
+  {
+    "word": "condone",
+    "level": 6,
+    "phonetic": "/kənˈdoʊn/",
+    "pos": "v.",
+    "meaning": "寬恕、縱容、默許（不當行為）",
+    "example": "The school administration refuses to condone cyberbullying in any form.",
+    "exampleZh": "校方堅決拒絕縱容任何形式的網路霸凌行為。"
+  },
+  {
+    "word": "conjecture",
+    "level": 6,
+    "phonetic": "/kənˈdʒek.tʃɚ/",
+    "pos": "n./v.",
+    "meaning": "推測、臆測、猜想",
+    "example": "Without fossil evidence, any theory about the creature's diet remains mere conjecture.",
+    "exampleZh": "若缺乏化石證據，任何關於該生物食性的說法都只是臆測。"
+  },
+  {
+    "word": "corroborate",
+    "level": 6,
+    "phonetic": "/kəˈrɑː.bə.reɪt/",
+    "pos": "v.",
+    "meaning": "證實、佐證、提供證據支持",
+    "example": "Satellite imagery helped corroborate eyewitness reports of deforestation.",
+    "exampleZh": "衛星影像佐證了目擊者關於森林砍伐的回報。"
+  },
+  {
+    "word": "credulous",
+    "level": 6,
+    "phonetic": "/ˈkredʒ.ə.ləs/",
+    "pos": "adj.",
+    "meaning": "輕信的、容易上當受騙的",
+    "example": "Media literacy training prevents students from becoming credulous readers of fake news.",
+    "exampleZh": "媒體識讀訓練能避免學生輕信假新聞。"
+  },
+  {
+    "word": "cryptic",
+    "level": 6,
+    "phonetic": "/ˈkrɪp.tɪk/",
+    "pos": "adj.",
+    "meaning": "神秘的、晦澀難懂的、含義隱晦的",
+    "example": "The author left a cryptic clue in the final chapter of the mystery novel.",
+    "exampleZh": "作者在推理小說的最後一章留下了一道晦澀的線索。"
+  },
+  {
+    "word": "curtail",
+    "level": 6,
+    "phonetic": "/kɜːrˈteɪl/",
+    "pos": "v.",
+    "meaning": "縮減、削減、限制",
+    "example": "Strict emission caps are needed to curtail industrial air pollution.",
+    "exampleZh": "必須訂立嚴格的排放上限，以削減工業空氣汙染。"
+  },
+  {
+    "word": "dearth",
+    "level": 6,
+    "phonetic": "/dɜːrθ/",
+    "pos": "n.",
+    "meaning": "缺乏、匱乏、不足",
+    "example": "There is no dearth of online resources, yet consistency remains the key.",
+    "exampleZh": "線上學習資源並不匱乏，但持之以恆才是關鍵所在。"
+  },
+  {
+    "word": "debilitate",
+    "level": 6,
+    "phonetic": "/dɪˈbɪl.ə.teɪt/",
+    "pos": "v.",
+    "meaning": "使衰弱、削弱（體力或運作能力）",
+    "example": "Prolonged drought can severely debilitate agricultural economies.",
+    "exampleZh": "長期乾旱會嚴重削弱以農業為主的經濟體。"
+  },
+  {
+    "word": "deleterious",
+    "level": 6,
+    "phonetic": "/ˌdel.əˈtɪr.i.əs/",
+    "pos": "adj.",
+    "meaning": "有害的、有毒的、造成損害的",
+    "example": "Excessive screen time before bed has a deleterious effect on sleep quality.",
+    "exampleZh": "睡前過度使用螢幕對睡眠品質有顯著的負面影響。"
+  },
+  {
+    "word": "denounce",
+    "level": 6,
+    "phonetic": "/dɪˈnaʊns/",
+    "pos": "v.",
+    "meaning": "公開譴責、嚴厲抨擊",
+    "example": "Human rights advocates united to denounce discrimination in the workplace.",
+    "exampleZh": "人權倡議者團結起來，公開譴責職場歧視。"
+  },
+  {
+    "word": "deplete",
+    "level": 6,
+    "phonetic": "/dɪˈpliːt/",
+    "pos": "v.",
+    "meaning": "耗盡、使枯竭、大幅消耗",
+    "example": "Overfishing threatens to deplete marine ecosystems within decades.",
+    "exampleZh": "過度捕撈恐在數十年內耗盡海洋生態系統。"
+  },
+  {
+    "word": "detrimental",
+    "level": 6,
+    "phonetic": "/ˌdet.rəˈmen.təl/",
+    "pos": "adj.",
+    "meaning": "有害的、不利的（常接 to）",
+    "example": "Cramming without understanding is detrimental to long-term retention.",
+    "exampleZh": "不求甚解的死記硬背對長期記憶是有害的。"
+  },
+  {
+    "word": "discrepancy",
+    "level": 6,
+    "phonetic": "/dɪˈskrep.ən.si/",
+    "pos": "n.",
+    "meaning": "差異、不一致、出入",
+    "example": "Auditors noticed a sharp discrepancy between the projected and actual budgets.",
+    "exampleZh": "稽核人員注意到預估預算與實際支出之間存在明顯出入。"
+  },
+  {
+    "word": "disparage",
+    "level": 6,
+    "phonetic": "/dɪˈsper.ɪdʒ/",
+    "pos": "v.",
+    "meaning": "貶低、輕視、詆毀",
+    "example": "Constructive critique improves work without disparaging the author.",
+    "exampleZh": "具建設性的評論能提升作品品質，而非貶低創作者。"
+  },
+  {
+    "word": "disseminate",
+    "level": 6,
+    "phonetic": "/dɪˈsem.ə.neɪt/",
+    "pos": "v.",
+    "meaning": "散播、傳播、宣揚（資訊、知識或觀念）",
+    "example": "Public health agencies worked rapidly to disseminate accurate vaccine information.",
+    "exampleZh": "公共衛生機構迅速採取行動，以傳播正確的疫苗資訊。"
+  },
+  {
+    "word": "dormant",
+    "level": 6,
+    "phonetic": "/ˈdɔːr.mənt/",
+    "pos": "adj.",
+    "meaning": "休眠的、潛伏的、暫時停頓的",
+    "example": "Some desert seeds remain dormant underground until heavy rainfall arrives.",
+    "exampleZh": "某些沙漠植物種子會在地底保持休眠，直到大雨降臨。"
+  },
+  {
+    "word": "eloquent",
+    "level": 6,
+    "phonetic": "/ˈel.ə.kwənt/",
+    "pos": "adj.",
+    "meaning": "雄辯的、有說服力的、動人的",
+    "example": "She delivered an eloquent graduation speech that moved the entire hall.",
+    "exampleZh": "她發表了一場動人且極具感染力的畢業演說，感動了全場師生。"
+  },
+  {
+    "word": "elusive",
+    "level": 6,
+    "phonetic": "/iˈluː.sɪv/",
+    "pos": "adj.",
+    "meaning": "難以捉摸的、難找的、難以達成的",
+    "example": "A lasting peace agreement proved elusive despite rounds of talks.",
+    "exampleZh": "儘管歷經多輪會談，長久和平協議依然難以達成。"
+  },
+  {
+    "word": "ephemeral",
+    "level": 6,
+    "phonetic": "/ɪˈfem.ɚ.əl/",
+    "pos": "adj.",
+    "meaning": "短暫的、轉瞬即逝的、朝生暮死的",
+    "example": "Cherry blossoms remind visitors of the ephemeral beauty of spring.",
+    "exampleZh": "櫻花提醒著賞花人春天轉瞬即逝的美麗。"
+  },
+  {
+    "word": "eradicate",
+    "level": 6,
+    "phonetic": "/ɪˈræd.ə.keɪt/",
+    "pos": "v.",
+    "meaning": "根除、徹底消滅",
+    "example": "Global vaccination campaigns successfully eradicated smallpox in the twentieth century.",
+    "exampleZh": "全球疫苗接種行動在二十世紀成功根除了天花。"
+  },
+  {
+    "word": "exacerbate",
+    "level": 6,
+    "phonetic": "/ɪɡˈzæs.ɚ.beɪt/",
+    "pos": "v.",
+    "meaning": "使惡化、使加劇（問題或矛盾）",
+    "example": "Rising housing costs continue to exacerbate wealth inequality in major cities.",
+    "exampleZh": "節節攀升的房價持續加劇大城市的貧富差距。"
+  },
+  {
+    "word": "fastidious",
+    "level": 6,
+    "phonetic": "/fæˈstɪd.i.əs/",
+    "pos": "adj.",
+    "meaning": "挑剔的、一絲不苟的、講究細節的",
+    "example": "The editor is fastidious about punctuation and academic citations.",
+    "exampleZh": "這位編輯對標點符號與學術引用格式一絲不苟。"
+  }
+]

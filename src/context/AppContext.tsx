@@ -1,0 +1,914 @@
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import rawVocabL5L6 from '../data/vocabL5L6.json';
+import {
+  isFirebaseReady,
+  signInWithGoogle,
+  signOutUser,
+  subscribeAuthState,
+  type FirebaseUser,
+} from '../services/firebase';
+import {
+  createDefaultAppData,
+  exportAppDataToJson,
+  loadCloudAppData,
+  loadLocalAppData,
+  parseBackupJson,
+  saveCloudAppData,
+  saveLocalAppData,
+} from '../services/storage';
+import type {
+  AppData,
+  AppTab,
+  Deck,
+  RawVocabL5L6,
+  StudyMode,
+  StudyScope,
+  ToastMessage,
+  UserSettings,
+  VocabWord,
+  WeeklyChallengeRecord,
+  WeeklyPreference,
+  WordProgress,
+} from '../types';
+import { formatLocalDate, getWeekInfo } from '../utils/date';
+import { getMasteryLevel } from '../utils/mastery';
+import type { ParsedImportWord } from '../utils/importParser';
+import { shuffleArray } from '../utils/quizHelpers';
+
+const BUILTIN_VOCAB_7000: VocabWord[] = (rawVocabL5L6 as RawVocabL5L6[]).map((item, idx) => ({
+  id: `v7000-l${item.level}-${item.word.toLowerCase().replace(/[^a-z0-9]/g, '')}`,
+  word: item.word,
+  phonetic: item.phonetic,
+  pos: item.pos,
+  meaning: item.meaning,
+  example: item.example,
+  exampleZh: item.exampleZh,
+  note: item.note ?? '',
+  source: 'vocab7000',
+  level: item.level,
+  createdAt: idx + 1,
+}));
+
+export type SyncStatus = 'local' | 'syncing' | 'synced' | 'error';
+
+export interface ActiveStudySession {
+  mode: StudyMode;
+  scope: StudyScope;
+  sessionKey: number;
+}
+
+interface AppContextValue {
+  data: AppData;
+  user: FirebaseUser | null;
+  authLoading: boolean;
+  isFirebaseReady: boolean;
+  syncStatus: SyncStatus;
+  syncError: string | null;
+  activeTab: AppTab;
+  setActiveTab: (tab: AppTab) => void;
+  activeStudySession: ActiveStudySession | null;
+  startStudySession: (mode: StudyMode, scope: StudyScope) => void;
+  exitStudySession: () => void;
+  // Vocabulary pools
+  builtinVocab7000: VocabWord[];
+  vocab7000Words: VocabWord[];
+  allWords: VocabWord[];
+  wordMap: Map<string, VocabWord>;
+  getWordsForScope: (scope: StudyScope) => VocabWord[];
+  // Auth & Sync
+  loginWithGoogle: () => Promise<void>;
+  logout: () => Promise<void>;
+  forceSyncNow: () => Promise<void>;
+  // Decks & Custom Words
+  createDeck: (name: string, description?: string, color?: string) => Deck;
+  updateDeck: (deckId: string, patch: Partial<Pick<Deck, 'name' | 'description' | 'color'>>) => void;
+  deleteDeck: (deckId: string) => void;
+  addCustomWord: (deckId: string, input: ParsedImportWord) => VocabWord;
+  updateCustomWord: (wordId: string, patch: Partial<ParsedImportWord> & { deckId?: string }) => void;
+  deleteCustomWord: (wordId: string) => void;
+  importCustomWords: (
+    deckId: string,
+    words: ParsedImportWord[]
+  ) => { added: number; skippedDuplicates: number };
+  importExtraVocab7000: (words: VocabWord[]) => number;
+  // Learning & Mistakes
+  recordAnswer: (
+    wordId: string,
+    isCorrect: boolean
+  ) => { graduatedCandidate: boolean; weeklyJustCompleted: boolean };
+  removeFromMistakes: (wordId: string) => void;
+  // Weekly Challenge
+  currentWeek: WeeklyChallengeRecord;
+  swapWeeklyWord: (wordId: string) => boolean;
+  updateWeeklyPreference: (pref: WeeklyPreference, regenerate?: boolean) => void;
+  // Settings & Backup
+  updateSettings: (patch: Partial<UserSettings>) => void;
+  toggleTheme: () => void;
+  exportBackup: () => string;
+  restoreBackup: (jsonText: string) => void;
+  // Toasts
+  toasts: ToastMessage[];
+  pushToast: (message: string, type?: ToastMessage['type']) => void;
+  dismissToast: (id: string) => void;
+}
+
+const AppContext = createContext<AppContextValue | null>(null);
+
+function pickWeeklyWords(
+  pool: VocabWord[],
+  progress: Record<string, WordProgress>,
+  preference: WeeklyPreference,
+  excludeIds: Set<string> = new Set(),
+  count = 10
+): string[] {
+  const filtered = pool.filter((w) => {
+    if (excludeIds.has(w.id)) return false;
+    if (preference === 'level5') return w.level === 5;
+    if (preference === 'level6') return w.level === 6;
+    return true;
+  });
+
+  const unmastered = filtered.filter((w) => getMasteryLevel(progress[w.id]) !== 'mastered');
+  const mastered = filtered.filter((w) => getMasteryLevel(progress[w.id]) === 'mastered');
+
+  if (preference === 'mixed') {
+    const l5Unmastered = shuffleArray(unmastered.filter((w) => w.level === 5));
+    const l6Unmastered = shuffleArray(unmastered.filter((w) => w.level === 6));
+    const picked: VocabWord[] = [];
+    const half = Math.ceil(count / 2);
+    picked.push(...l5Unmastered.slice(0, half));
+    picked.push(...l6Unmastered.slice(0, count - picked.length));
+
+    // Fill remainder if one bucket ran short
+    const pickedSet = new Set(picked.map((w) => w.id));
+    const remainder = shuffleArray([...unmastered, ...mastered]).filter((w) => !pickedSet.has(w.id));
+    for (const w of remainder) {
+      if (picked.length >= count) break;
+      picked.push(w);
+    }
+    return picked.map((w) => w.id);
+  }
+
+  const ordered = [...shuffleArray(unmastered), ...shuffleArray(mastered)];
+  return ordered.slice(0, count).map((w) => w.id);
+}
+
+function ensureCurrentWeek(data: AppData, vocab7000Pool: VocabWord[]): AppData {
+  const { weekKey, startDate, endDate } = getWeekInfo(new Date());
+  if (data.weeklyChallenges[weekKey]) {
+    return data;
+  }
+  const wordIds = pickWeeklyWords(
+    vocab7000Pool,
+    data.progress,
+    data.settings.weeklyPreference,
+    new Set(),
+    10
+  );
+  const newRecord: WeeklyChallengeRecord = {
+    weekKey,
+    startDate,
+    endDate,
+    preference: data.settings.weeklyPreference,
+    wordIds,
+    completedWordIds: [],
+  };
+  return {
+    ...data,
+    weeklyChallenges: {
+      ...data.weeklyChallenges,
+      [weekKey]: newRecord,
+    },
+  };
+}
+
+export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [data, setData] = useState<AppData>(() => {
+    const loaded = loadLocalAppData();
+    const initialPool = [...BUILTIN_VOCAB_7000, ...loaded.extraVocab7000];
+    return ensureCurrentWeek(loaded, initialPool);
+  });
+
+  const [user, setUser] = useState<FirebaseUser | null>(null);
+  const [authLoading, setAuthLoading] = useState<boolean>(isFirebaseReady);
+  const [syncStatus, setSyncStatus] = useState<SyncStatus>(isFirebaseReady ? 'local' : 'local');
+  const [syncError, setSyncError] = useState<string | null>(null);
+  const [activeTab, setActiveTab] = useState<AppTab>('dashboard');
+  const [activeStudySession, setActiveStudySession] = useState<ActiveStudySession | null>(null);
+  const [toasts, setToasts] = useState<ToastMessage[]>([]);
+
+  const isHydratingCloudRef = useRef(false);
+  const saveTimerRef = useRef<number | null>(null);
+  const dataRef = useRef(data);
+  dataRef.current = data;
+
+  const pushToast = useCallback((message: string, type: ToastMessage['type'] = 'info') => {
+    const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+    setToasts((prev) => [...prev.slice(-3), { id, type, message }]);
+    window.setTimeout(() => {
+      setToasts((prev) => prev.filter((t) => t.id !== id));
+    }, 3600);
+  }, []);
+
+  const dismissToast = useCallback((id: string) => {
+    setToasts((prev) => prev.filter((t) => t.id !== id));
+  }, []);
+
+  // Apply dark/light class to <html>
+  useEffect(() => {
+    const root = document.documentElement;
+    if (data.settings.theme === 'dark') {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+  }, [data.settings.theme]);
+
+  // Persist to localStorage & debounced Cloud Firestore sync
+  useEffect(() => {
+    saveLocalAppData(data);
+
+    if (!isFirebaseReady || !user || isHydratingCloudRef.current) {
+      return;
+    }
+
+    setSyncStatus('syncing');
+    if (saveTimerRef.current) {
+      window.clearTimeout(saveTimerRef.current);
+    }
+
+    saveTimerRef.current = window.setTimeout(async () => {
+      try {
+        await saveCloudAppData(user.uid, dataRef.current);
+        setSyncStatus('synced');
+        setSyncError(null);
+      } catch (err) {
+        console.warn('[Firestore] 雲端同步失敗:', err);
+        setSyncStatus('error');
+        setSyncError(
+          err instanceof Error
+            ? err.message
+            : '雲端同步失敗，請確認 Firestore 安全規則已開啟。'
+        );
+      }
+    }, 900);
+
+    return () => {
+      if (saveTimerRef.current) {
+        window.clearTimeout(saveTimerRef.current);
+      }
+    };
+  }, [data, user]);
+
+  // Subscribe to Firebase Auth changes
+  useEffect(() => {
+    if (!isFirebaseReady) {
+      setAuthLoading(false);
+      setSyncStatus('local');
+      return;
+    }
+
+    const unsubscribe = subscribeAuthState(async (nextUser) => {
+      setUser(nextUser);
+      setAuthLoading(false);
+
+      if (!nextUser) {
+        setSyncStatus('local');
+        setSyncError(null);
+        return;
+      }
+
+      setSyncStatus('syncing');
+      isHydratingCloudRef.current = true;
+      try {
+        const cloudData = await loadCloudAppData(nextUser.uid);
+        if (cloudData) {
+          const pool = [...BUILTIN_VOCAB_7000, ...cloudData.extraVocab7000];
+          const readyData = ensureCurrentWeek(cloudData, pool);
+          setData(readyData);
+          saveLocalAppData(readyData);
+          setSyncStatus('synced');
+          setSyncError(null);
+          pushToast(`歡迎回來，${nextUser.displayName || '同學'}！已同步雲端學習紀錄。`, 'success');
+        } else {
+          // First time cloud user: upload current local progress to cloud
+          await saveCloudAppData(nextUser.uid, dataRef.current);
+          setSyncStatus('synced');
+          setSyncError(null);
+          pushToast('Google 登入成功！已將目前進度同步至雲端。', 'success');
+        }
+      } catch (err) {
+        console.warn('[Firestore] 載入雲端資料失敗:', err);
+        setSyncStatus('error');
+        setSyncError('無法讀寫 Firestore（請確認已在 Firebase Console 建立資料庫並設定規則）。');
+        pushToast('已登入 Google，但無法連線至 Firestore，資料暫存於本機。', 'warning');
+      } finally {
+        window.setTimeout(() => {
+          isHydratingCloudRef.current = false;
+        }, 100);
+      }
+    });
+
+    return () => unsubscribe();
+  }, [pushToast]);
+
+  const vocab7000Words = useMemo(() => {
+    return [...BUILTIN_VOCAB_7000, ...data.extraVocab7000];
+  }, [data.extraVocab7000]);
+
+  const allWords = useMemo(() => {
+    return [...data.customWords, ...vocab7000Words];
+  }, [data.customWords, vocab7000Words]);
+
+  const wordMap = useMemo(() => {
+    const map = new Map<string, VocabWord>();
+    for (const w of allWords) {
+      map.set(w.id, w);
+    }
+    return map;
+  }, [allWords]);
+
+  const currentWeek = useMemo(() => {
+    const { weekKey, startDate, endDate } = getWeekInfo(new Date());
+    const existing = data.weeklyChallenges[weekKey];
+    if (existing) return existing;
+    return {
+      weekKey,
+      startDate,
+      endDate,
+      preference: data.settings.weeklyPreference,
+      wordIds: pickWeeklyWords(vocab7000Words, data.progress, data.settings.weeklyPreference, new Set(), 10),
+      completedWordIds: [],
+    };
+  }, [data.weeklyChallenges, data.progress, data.settings.weeklyPreference, vocab7000Words]);
+
+  const getWordsForScope = useCallback(
+    (scope: StudyScope): VocabWord[] => {
+      switch (scope.type) {
+        case 'deck':
+          return data.customWords.filter((w) => w.deckId === scope.deckId);
+        case 'all-custom':
+          return [...data.customWords];
+        case 'weekly':
+          return currentWeek.wordIds
+            .map((id) => wordMap.get(id))
+            .filter((w): w is VocabWord => Boolean(w));
+        case 'mistakes':
+          return Object.values(data.mistakes)
+            .sort((a, b) => b.wrongCount - a.wrongCount || b.lastWrongAt - a.lastWrongAt)
+            .map((m) => wordMap.get(m.wordId))
+            .filter((w): w is VocabWord => Boolean(w));
+        case 'vocab7000':
+          if (scope.level === 5) return vocab7000Words.filter((w) => w.level === 5);
+          if (scope.level === 6) return vocab7000Words.filter((w) => w.level === 6);
+          return [...vocab7000Words];
+        case 'custom-list':
+          return scope.wordIds
+            .map((id) => wordMap.get(id))
+            .filter((w): w is VocabWord => Boolean(w));
+      }
+    },
+    [data.customWords, data.mistakes, currentWeek.wordIds, vocab7000Words, wordMap]
+  );
+
+  const loginWithGoogle = useCallback(async () => {
+    if (!isFirebaseReady) {
+      pushToast('目前為本機體驗模式，尚未設定 Firebase 金鑰。', 'info');
+      return;
+    }
+    try {
+      await signInWithGoogle();
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : '登入取消或失敗';
+      if (!msg.includes('popup-closed-by-user')) {
+        pushToast(`Google 登入失敗：${msg}`, 'error');
+      }
+    }
+  }, [pushToast]);
+
+  const logout = useCallback(async () => {
+    try {
+      await signOutUser();
+      setSyncStatus('local');
+      pushToast('已登出帳號，目前資料仍保留於本機。', 'info');
+    } catch {
+      pushToast('登出時發生錯誤，請稍後再試。', 'error');
+    }
+  }, [pushToast]);
+
+  const forceSyncNow = useCallback(async () => {
+    if (!user || !isFirebaseReady) {
+      pushToast('請先登入 Google 帳號才能同步雲端。', 'info');
+      return;
+    }
+    setSyncStatus('syncing');
+    try {
+      await saveCloudAppData(user.uid, dataRef.current);
+      setSyncStatus('synced');
+      setSyncError(null);
+      pushToast('已成功同步最新進度至雲端！', 'success');
+    } catch {
+      setSyncStatus('error');
+      pushToast('雲端同步失敗，請檢查網路或 Firestore 權限設定。', 'error');
+    }
+  }, [user, pushToast]);
+
+  const startStudySession = useCallback((mode: StudyMode, scope: StudyScope) => {
+    setActiveStudySession({ mode, scope, sessionKey: Date.now() });
+    setActiveTab('study');
+  }, []);
+
+  const exitStudySession = useCallback(() => {
+    setActiveStudySession(null);
+  }, []);
+
+  const createDeck = useCallback((name: string, description = '', color = 'indigo'): Deck => {
+    const now = Date.now();
+    const deck: Deck = {
+      id: `deck-${now}-${Math.random().toString(36).slice(2, 6)}`,
+      name: name.trim(),
+      description: description.trim(),
+      color,
+      createdAt: now,
+      updatedAt: now,
+    };
+    setData((prev) => ({
+      ...prev,
+      updatedAt: now,
+      decks: [deck, ...prev.decks],
+    }));
+    return deck;
+  }, []);
+
+  const updateDeck = useCallback(
+    (deckId: string, patch: Partial<Pick<Deck, 'name' | 'description' | 'color'>>) => {
+      const now = Date.now();
+      setData((prev) => ({
+        ...prev,
+        updatedAt: now,
+        decks: prev.decks.map((d) =>
+          d.id === deckId ? { ...d, ...patch, updatedAt: now } : d
+        ),
+      }));
+    },
+    []
+  );
+
+  const deleteDeck = useCallback((deckId: string) => {
+    const now = Date.now();
+    setData((prev) => {
+      const removedWordIds = new Set(
+        prev.customWords.filter((w) => w.deckId === deckId).map((w) => w.id)
+      );
+      const nextMistakes = { ...prev.mistakes };
+      for (const id of removedWordIds) {
+        delete nextMistakes[id];
+      }
+      return {
+        ...prev,
+        updatedAt: now,
+        decks: prev.decks.filter((d) => d.id !== deckId),
+        customWords: prev.customWords.filter((w) => w.deckId !== deckId),
+        mistakes: nextMistakes,
+      };
+    });
+  }, []);
+
+  const addCustomWord = useCallback((deckId: string, input: ParsedImportWord): VocabWord => {
+    const now = Date.now();
+    const word: VocabWord = {
+      id: `custom-${now}-${Math.random().toString(36).slice(2, 7)}`,
+      word: input.word.trim(),
+      phonetic: input.phonetic?.trim() || '',
+      pos: input.pos.trim() || 'n.',
+      meaning: input.meaning.trim(),
+      example: input.example?.trim() || '',
+      exampleZh: input.exampleZh?.trim() || '',
+      note: input.note?.trim() || '',
+      source: 'custom',
+      deckId,
+      createdAt: now,
+    };
+    setData((prev) => ({
+      ...prev,
+      updatedAt: now,
+      customWords: [word, ...prev.customWords],
+      decks: prev.decks.map((d) => (d.id === deckId ? { ...d, updatedAt: now } : d)),
+    }));
+    return word;
+  }, []);
+
+  const updateCustomWord = useCallback(
+    (wordId: string, patch: Partial<ParsedImportWord> & { deckId?: string }) => {
+      const now = Date.now();
+      setData((prev) => ({
+        ...prev,
+        updatedAt: now,
+        customWords: prev.customWords.map((w) =>
+          w.id === wordId
+            ? {
+                ...w,
+                word: patch.word !== undefined ? patch.word.trim() : w.word,
+                phonetic: patch.phonetic !== undefined ? patch.phonetic.trim() : w.phonetic,
+                pos: patch.pos !== undefined ? patch.pos.trim() : w.pos,
+                meaning: patch.meaning !== undefined ? patch.meaning.trim() : w.meaning,
+                example: patch.example !== undefined ? patch.example.trim() : w.example,
+                exampleZh: patch.exampleZh !== undefined ? patch.exampleZh.trim() : w.exampleZh,
+                note: patch.note !== undefined ? patch.note.trim() : w.note,
+                deckId: patch.deckId ?? w.deckId,
+              }
+            : w
+        ),
+      }));
+    },
+    []
+  );
+
+  const deleteCustomWord = useCallback((wordId: string) => {
+    const now = Date.now();
+    setData((prev) => {
+      const nextMistakes = { ...prev.mistakes };
+      delete nextMistakes[wordId];
+      return {
+        ...prev,
+        updatedAt: now,
+        customWords: prev.customWords.filter((w) => w.id !== wordId),
+        mistakes: nextMistakes,
+      };
+    });
+  }, []);
+
+  const importCustomWords = useCallback(
+    (deckId: string, words: ParsedImportWord[]) => {
+      const now = Date.now();
+      const existingInDeck = new Set(
+        dataRef.current.customWords
+          .filter((w) => w.deckId === deckId)
+          .map((w) => w.word.toLowerCase())
+      );
+
+      const toAdd: VocabWord[] = [];
+      let skippedDuplicates = 0;
+
+      words.forEach((item, idx) => {
+        const key = item.word.trim().toLowerCase();
+        if (!key || existingInDeck.has(key)) {
+          skippedDuplicates += 1;
+          return;
+        }
+        existingInDeck.add(key);
+        toAdd.push({
+          id: `custom-${now}-${idx}-${Math.random().toString(36).slice(2, 6)}`,
+          word: item.word.trim(),
+          phonetic: item.phonetic?.trim() || '',
+          pos: item.pos.trim() || 'n.',
+          meaning: item.meaning.trim(),
+          example: item.example?.trim() || '',
+          exampleZh: item.exampleZh?.trim() || '',
+          note: item.note?.trim() || '',
+          source: 'custom',
+          deckId,
+          createdAt: now + idx,
+        });
+      });
+
+      if (toAdd.length > 0) {
+        setData((prev) => ({
+          ...prev,
+          updatedAt: now,
+          customWords: [...toAdd, ...prev.customWords],
+          decks: prev.decks.map((d) => (d.id === deckId ? { ...d, updatedAt: now } : d)),
+        }));
+      }
+
+      return { added: toAdd.length, skippedDuplicates };
+    },
+    []
+  );
+
+  const importExtraVocab7000 = useCallback((words: VocabWord[]): number => {
+    if (words.length === 0) return 0;
+    const now = Date.now();
+    setData((prev) => ({
+      ...prev,
+      updatedAt: now,
+      extraVocab7000: [...prev.extraVocab7000, ...words],
+    }));
+    return words.length;
+  }, []);
+
+  const recordAnswer = useCallback(
+    (wordId: string, isCorrect: boolean) => {
+      const now = Date.now();
+      const todayKey = formatLocalDate(new Date());
+      const { weekKey, startDate, endDate } = getWeekInfo(new Date());
+      const wordObj = wordMap.get(wordId);
+
+      // Compute synchronous feedback flags based on current state snapshot
+      const existingMistake = dataRef.current.mistakes[wordId];
+      const graduatedCandidate = Boolean(
+        isCorrect && existingMistake && existingMistake.consecutiveCorrectInReview + 1 >= 2
+      );
+
+      const prevWeek = dataRef.current.weeklyChallenges[weekKey];
+      let weeklyJustCompleted = false;
+      if (
+        isCorrect &&
+        prevWeek &&
+        prevWeek.wordIds.includes(wordId) &&
+        !prevWeek.completedWordIds.includes(wordId) &&
+        !prevWeek.completedAt &&
+        prevWeek.completedWordIds.length + 1 >= prevWeek.wordIds.length
+      ) {
+        weeklyJustCompleted = true;
+      }
+
+      setData((prev) => {
+        // 1. Update WordProgress
+        const curProg = prev.progress[wordId] ?? {
+          wordId,
+          correctCount: 0,
+          wrongCount: 0,
+          streak: 0,
+          lastReviewedAt: now,
+        };
+        const nextProg: WordProgress = {
+          wordId,
+          correctCount: curProg.correctCount + (isCorrect ? 1 : 0),
+          wrongCount: curProg.wrongCount + (isCorrect ? 0 : 1),
+          streak: isCorrect ? curProg.streak + 1 : 0,
+          lastReviewedAt: now,
+          lastResult: isCorrect ? 'correct' : 'wrong',
+        };
+
+        // 2. Update Mistakes
+        const nextMistakes = { ...prev.mistakes };
+        const curMistake = nextMistakes[wordId];
+        if (!isCorrect) {
+          nextMistakes[wordId] = {
+            wordId,
+            wrongCount: (curMistake?.wrongCount ?? 0) + 1,
+            lastWrongAt: now,
+            consecutiveCorrectInReview: 0,
+            source: wordObj?.source ?? curMistake?.source ?? 'custom',
+          };
+        } else if (curMistake) {
+          nextMistakes[wordId] = {
+            ...curMistake,
+            consecutiveCorrectInReview: curMistake.consecutiveCorrectInReview + 1,
+          };
+        }
+
+        // 3. Update Daily Activity
+        const curDay = prev.dailyActivity[todayKey] ?? {
+          date: todayKey,
+          reviewedCount: 0,
+          correctCount: 0,
+          wrongCount: 0,
+        };
+        const nextDailyActivity = {
+          ...prev.dailyActivity,
+          [todayKey]: {
+            date: todayKey,
+            reviewedCount: curDay.reviewedCount + 1,
+            correctCount: curDay.correctCount + (isCorrect ? 1 : 0),
+            wrongCount: curDay.wrongCount + (isCorrect ? 0 : 1),
+          },
+        };
+
+        // 4. Update Weekly Challenge progress if word belongs to current week
+        const nextWeeklyChallenges = { ...prev.weeklyChallenges };
+        const curWeekRec = nextWeeklyChallenges[weekKey] ?? {
+          weekKey,
+          startDate,
+          endDate,
+          preference: prev.settings.weeklyPreference,
+          wordIds: currentWeek.wordIds,
+          completedWordIds: [],
+        };
+
+        if (isCorrect && curWeekRec.wordIds.includes(wordId)) {
+          const alreadyDone = curWeekRec.completedWordIds.includes(wordId);
+          const nextCompleted = alreadyDone
+            ? curWeekRec.completedWordIds
+            : [...curWeekRec.completedWordIds, wordId];
+          const allDone = nextCompleted.length >= curWeekRec.wordIds.length;
+          nextWeeklyChallenges[weekKey] = {
+            ...curWeekRec,
+            completedWordIds: nextCompleted,
+            completedAt: allDone ? curWeekRec.completedAt ?? now : curWeekRec.completedAt,
+          };
+        }
+
+        return {
+          ...prev,
+          updatedAt: now,
+          progress: { ...prev.progress, [wordId]: nextProg },
+          mistakes: nextMistakes,
+          dailyActivity: nextDailyActivity,
+          weeklyChallenges: nextWeeklyChallenges,
+        };
+      });
+
+      return { graduatedCandidate, weeklyJustCompleted };
+    },
+    [wordMap, currentWeek.wordIds]
+  );
+
+  const removeFromMistakes = useCallback((wordId: string) => {
+    const now = Date.now();
+    setData((prev) => {
+      if (!prev.mistakes[wordId]) return prev;
+      const nextMistakes = { ...prev.mistakes };
+      delete nextMistakes[wordId];
+      return {
+        ...prev,
+        updatedAt: now,
+        mistakes: nextMistakes,
+      };
+    });
+  }, []);
+
+  const swapWeeklyWord = useCallback(
+    (wordId: string): boolean => {
+      const { weekKey } = getWeekInfo(new Date());
+      const curRec = dataRef.current.weeklyChallenges[weekKey] ?? currentWeek;
+      const exclude = new Set(curRec.wordIds);
+      const candidates = pickWeeklyWords(
+        vocab7000Words,
+        dataRef.current.progress,
+        curRec.preference,
+        exclude,
+        1
+      );
+      if (candidates.length === 0) {
+        return false;
+      }
+      const replacementId = candidates[0];
+      const now = Date.now();
+      setData((prev) => {
+        const weekRec = prev.weeklyChallenges[weekKey] ?? curRec;
+        const nextWordIds = weekRec.wordIds.map((id) => (id === wordId ? replacementId : id));
+        const nextCompleted = weekRec.completedWordIds.filter((id) => id !== wordId);
+        return {
+          ...prev,
+          updatedAt: now,
+          weeklyChallenges: {
+            ...prev.weeklyChallenges,
+            [weekKey]: {
+              ...weekRec,
+              wordIds: nextWordIds,
+              completedWordIds: nextCompleted,
+              completedAt:
+                nextCompleted.length >= nextWordIds.length ? weekRec.completedAt : undefined,
+            },
+          },
+        };
+      });
+      return true;
+    },
+    [currentWeek, vocab7000Words]
+  );
+
+  const updateWeeklyPreference = useCallback(
+    (pref: WeeklyPreference, regenerate = false) => {
+      const now = Date.now();
+      const { weekKey, startDate, endDate } = getWeekInfo(new Date());
+      setData((prev) => {
+        const nextSettings: UserSettings = { ...prev.settings, weeklyPreference: pref };
+        const nextWeekly = { ...prev.weeklyChallenges };
+
+        if (regenerate) {
+          const curRec = prev.weeklyChallenges[weekKey];
+          const keptCompleted = curRec
+            ? curRec.completedWordIds.filter((id) => {
+                const w = wordMap.get(id);
+                if (!w) return false;
+                if (pref === 'level5') return w.level === 5;
+                if (pref === 'level6') return w.level === 6;
+                return true;
+              })
+            : [];
+          const needed = Math.max(0, 10 - keptCompleted.length);
+          const freshIds = pickWeeklyWords(
+            vocab7000Words,
+            prev.progress,
+            pref,
+            new Set(keptCompleted),
+            needed
+          );
+          const mergedIds = [...keptCompleted, ...freshIds];
+          nextWeekly[weekKey] = {
+            weekKey,
+            startDate,
+            endDate,
+            preference: pref,
+            wordIds: mergedIds,
+            completedWordIds: keptCompleted,
+            completedAt: keptCompleted.length >= mergedIds.length ? now : undefined,
+          };
+        } else if (nextWeekly[weekKey]) {
+          nextWeekly[weekKey] = { ...nextWeekly[weekKey], preference: pref };
+        }
+
+        return {
+          ...prev,
+          updatedAt: now,
+          settings: nextSettings,
+          weeklyChallenges: nextWeekly,
+        };
+      });
+    },
+    [vocab7000Words, wordMap]
+  );
+
+  const updateSettings = useCallback((patch: Partial<UserSettings>) => {
+    const now = Date.now();
+    setData((prev) => ({
+      ...prev,
+      updatedAt: now,
+      settings: { ...prev.settings, ...patch },
+    }));
+  }, []);
+
+  const toggleTheme = useCallback(() => {
+    setData((prev) => ({
+      ...prev,
+      updatedAt: Date.now(),
+      settings: {
+        ...prev.settings,
+        theme: prev.settings.theme === 'dark' ? 'light' : 'dark',
+      },
+    }));
+  }, []);
+
+  const exportBackup = useCallback(() => {
+    return exportAppDataToJson(dataRef.current);
+  }, []);
+
+  const restoreBackup = useCallback(
+    (jsonText: string) => {
+      const restored = parseBackupJson(jsonText);
+      const pool = [...BUILTIN_VOCAB_7000, ...restored.extraVocab7000];
+      const finalData = ensureCurrentWeek(restored, pool);
+      setData(finalData);
+      saveLocalAppData(finalData);
+      pushToast('已成功還原學習備份資料！', 'success');
+    },
+    [pushToast]
+  );
+
+  const value: AppContextValue = {
+    data,
+    user,
+    authLoading,
+    isFirebaseReady,
+    syncStatus,
+    syncError,
+    activeTab,
+    setActiveTab,
+    activeStudySession,
+    startStudySession,
+    exitStudySession,
+    builtinVocab7000: BUILTIN_VOCAB_7000,
+    vocab7000Words,
+    allWords,
+    wordMap,
+    getWordsForScope,
+    loginWithGoogle,
+    logout,
+    forceSyncNow,
+    createDeck,
+    updateDeck,
+    deleteDeck,
+    addCustomWord,
+    updateCustomWord,
+    deleteCustomWord,
+    importCustomWords,
+    importExtraVocab7000,
+    recordAnswer,
+    removeFromMistakes,
+    currentWeek,
+    swapWeeklyWord,
+    updateWeeklyPreference,
+    updateSettings,
+    toggleTheme,
+    exportBackup,
+    restoreBackup,
+    toasts,
+    pushToast,
+    dismissToast,
+  };
+
+  return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
+};
+
+export function useApp(): AppContextValue {
+  const ctx = useContext(AppContext);
+  if (!ctx) {
+    throw new Error('useApp 必須在 AppProvider 內使用');
+  }
+  return ctx;
+}
+
+export { createDefaultAppData };
