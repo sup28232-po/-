@@ -35,13 +35,13 @@ export const MASTERY_META: Record<
   familiar: {
     label: '熟悉',
     className:
-      'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800/70',
-    dotClass: 'bg-amber-500',
+      'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800/70',
+    dotClass: 'bg-sky-500',
   },
   mastered: {
     label: '已精熟',
     className:
-      'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/70',
-    dotClass: 'bg-emerald-500',
+      'bg-teal-50 text-teal-700 border-teal-200 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800/70',
+    dotClass: 'bg-teal-500',
   },
 };

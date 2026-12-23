@@ -110,7 +110,7 @@ export const Vocab7000Page: React.FC = () => {
       {/* Page Title */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 dark:border-indigo-800/70 dark:bg-indigo-950/60 dark:text-indigo-300">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-sky-200 bg-sky-50 px-3 py-1 text-xs font-semibold text-sky-700 dark:border-sky-800/70 dark:bg-sky-950/60 dark:text-sky-300">
             <ShieldCheck className="h-3.5 w-3.5" />
             嚴格僅收錄 Level 5 與 Level 6（排除基礎 L1–L4）
           </div>
@@ -125,7 +125,7 @@ export const Vocab7000Page: React.FC = () => {
         <button
           type="button"
           onClick={() => setImportOpen(true)}
-          className="inline-flex items-center justify-center gap-2 rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2.5 text-sm font-semibold text-indigo-700 transition hover:bg-indigo-100 dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300 dark:hover:bg-indigo-900/60"
+          className="inline-flex items-center justify-center gap-2 rounded-xl border border-sky-200 bg-sky-50 px-4 py-2.5 text-sm font-semibold text-sky-700 transition hover:bg-sky-100 dark:border-sky-800 dark:bg-sky-950/60 dark:text-sky-300 dark:hover:bg-sky-900/60"
         >
           <FileJson className="h-4 w-4" />
           匯入擴充詞庫 (JSON)
@@ -136,11 +136,11 @@ export const Vocab7000Page: React.FC = () => {
       <WeeklyChallengeCard />
 
       {/* Vocab Browser */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+      <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-[#111E33]">
         <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="flex items-center gap-2 text-base font-bold text-slate-900 dark:text-white">
-              <GraduationCap className="h-5 w-5 text-indigo-500" />
+              <GraduationCap className="h-5 w-5 text-sky-500" />
               L5 / L6 詞庫總覽
             </h2>
             <div className="inline-flex rounded-xl border border-slate-200 bg-slate-100/70 p-0.5 dark:border-slate-700 dark:bg-slate-800">
@@ -157,7 +157,7 @@ export const Vocab7000Page: React.FC = () => {
                   onClick={() => setLevelFilter(tab.id)}
                   className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
                     levelFilter === tab.id
-                      ? 'bg-white text-indigo-700 shadow-xs dark:bg-slate-700 dark:text-indigo-300'
+                      ? 'bg-white text-sky-700 shadow-xs dark:bg-slate-700 dark:text-sky-300'
                       : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
                   }`}
                 >
@@ -180,7 +180,7 @@ export const Vocab7000Page: React.FC = () => {
                       : `7000 單 Level ${levelFilter}`,
                 })
               }
-              className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-indigo-700"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-sky-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-sky-700"
             >
               <Layers className="h-3.5 w-3.5" />
               翻卡練習此範圍
@@ -199,7 +199,7 @@ export const Vocab7000Page: React.FC = () => {
               }
               className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
             >
-              <ListChecks className="h-3.5 w-3.5 text-indigo-500" />
+              <ListChecks className="h-3.5 w-3.5 text-sky-500" />
               選擇題測驗
             </button>
           </div>
@@ -214,13 +214,13 @@ export const Vocab7000Page: React.FC = () => {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="搜尋英文單字、中文釋義或例句..."
-              className="w-full rounded-xl border border-slate-200 bg-slate-50/70 py-2 pr-4 pl-10 text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800/70 dark:text-white dark:focus:border-indigo-400 dark:focus:bg-slate-800"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50/70 py-2 pr-4 pl-10 text-sm text-slate-900 outline-none transition focus:border-sky-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800/70 dark:text-white dark:focus:border-sky-400 dark:focus:bg-slate-800"
             />
           </div>
           <select
             value={masteryFilter}
             onChange={(e) => setMasteryFilter(e.target.value as 'all' | MasteryLevel)}
-            className="rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2 text-sm text-slate-700 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+            className="rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2 text-sm text-slate-700 outline-none focus:border-sky-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
           >
             <option value="all">全部熟練度</option>
             <option value="unlearned">未學習</option>
@@ -237,7 +237,7 @@ export const Vocab7000Page: React.FC = () => {
             return (
               <div
                 key={w.id}
-                className="flex flex-col justify-between rounded-xl border border-slate-200/80 bg-slate-50/40 p-4 transition hover:border-indigo-300 dark:border-slate-800 dark:bg-slate-950/30 dark:hover:border-indigo-700"
+                className="flex flex-col justify-between rounded-xl border border-slate-200/80 bg-slate-50/50 p-4 transition hover:border-sky-300 dark:border-slate-800 dark:bg-[#0D1829]/60 dark:hover:border-sky-700"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">
@@ -248,7 +248,7 @@ export const Vocab7000Page: React.FC = () => {
                       <span
                         className={`rounded-md px-1.5 py-0.5 text-[11px] font-bold ${
                           w.level === 6
-                            ? 'bg-violet-100 text-violet-700 dark:bg-violet-950 dark:text-violet-300'
+                            ? 'bg-cyan-100 text-cyan-800 dark:bg-cyan-950 dark:text-cyan-300'
                             : 'bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300'
                         }`}
                       >
@@ -299,7 +299,7 @@ export const Vocab7000Page: React.FC = () => {
       {/* Extension JSON Import Modal */}
       {importOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900">
+          <div className="w-full max-w-xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-[#111E33]">
             <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4 dark:border-slate-800">
               <div>
                 <h3 className="text-base font-bold text-slate-900 dark:text-white">
@@ -343,7 +343,7 @@ export const Vocab7000Page: React.FC = () => {
                   setImportFeedback(null);
                 }}
                 placeholder={EXTENSION_SAMPLE_JSON}
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 font-mono text-xs text-slate-800 outline-none focus:border-indigo-500 focus:bg-white dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 font-mono text-xs text-slate-800 outline-none focus:border-sky-500 focus:bg-white dark:border-slate-700 dark:bg-[#0B1526] dark:text-slate-200"
               />
 
               {importFeedback && (
@@ -364,7 +364,7 @@ export const Vocab7000Page: React.FC = () => {
                   type="button"
                   onClick={handleImportExtension}
                   disabled={!jsonInput.trim()}
-                  className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:opacity-50"
+                  className="rounded-xl bg-sky-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-sky-700 disabled:opacity-50"
                 >
                   匯入擴充詞庫
                 </button>

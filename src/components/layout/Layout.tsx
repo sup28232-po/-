@@ -59,17 +59,17 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 transition-colors dark:bg-slate-950 dark:text-slate-100">
+    <div className="bg-cool-canvas min-h-screen text-slate-900 transition-colors dark:text-slate-100">
       {/* Subtle Top Banner when running in Local Preview Mode (no Firebase keys) */}
       {!isFirebaseReady && (
-        <div className="border-b border-amber-200/80 bg-amber-50/90 px-4 py-1.5 text-center text-xs text-amber-800 dark:border-amber-900/60 dark:bg-amber-950/50 dark:text-amber-200">
+        <div className="border-b border-sky-200/80 bg-sky-50/90 px-4 py-1.5 text-center text-xs text-sky-900 dark:border-sky-900/60 dark:bg-sky-950/50 dark:text-sky-200">
           <span className="font-medium">本機體驗模式：</span>
-          尚未設定 Firebase 金鑰，所有資料會自動儲存在瀏覽器本機（localStorage），不影響功能測試；參考 <code className="rounded bg-amber-100 px-1 py-0.5 dark:bg-amber-900/60">SETUP_FIREBASE.md</code> 可啟用 Google 雲端同步。
+          尚未設定 Firebase 金鑰，所有資料會自動儲存在瀏覽器本機（localStorage），不影響功能測試；參考 <code className="rounded bg-sky-100 px-1 py-0.5 dark:bg-sky-900/60">SETUP_FIREBASE.md</code> 可啟用 Google 雲端同步。
         </div>
       )}
 
       {/* Top Sticky Header */}
-      <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-900/85">
+      <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur-md dark:border-slate-800/80 dark:bg-[#0F1C30]/85">
         <div className="mx-auto flex h-15 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
           {/* Brand */}
           <button
@@ -77,7 +77,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
             onClick={() => handleNavClick('dashboard')}
             className="flex items-center gap-2.5 text-left"
           >
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm shadow-indigo-600/25">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-sky-600 to-teal-500 text-white shadow-sm shadow-sky-600/25">
               <BookMarked className="h-5 w-5" />
             </div>
             <div>
@@ -102,8 +102,8 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
                   onClick={() => handleNavClick(item.id)}
                   className={`relative flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium transition ${
                     isActive
-                      ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300'
-                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
+                      ? 'bg-sky-50 text-sky-700 ring-1 ring-sky-200/70 dark:bg-sky-950/70 dark:text-sky-300 dark:ring-sky-800/60'
+                      : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/70 dark:hover:text-white'
                   }`}
                 >
                   <Icon className="h-4 w-4" />
@@ -135,12 +135,12 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
             >
               {syncStatus === 'syncing' ? (
                 <>
-                  <RefreshCw className="h-3.5 w-3.5 animate-spin text-indigo-500" />
+                  <RefreshCw className="h-3.5 w-3.5 animate-spin text-sky-500" />
                   <span>同步中</span>
                 </>
               ) : syncStatus === 'synced' ? (
                 <>
-                  <Cloud className="h-3.5 w-3.5 text-emerald-500" />
+                  <Cloud className="h-3.5 w-3.5 text-teal-500" />
                   <span>已同步</span>
                 </>
               ) : syncStatus === 'error' ? (
@@ -192,7 +192,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
                       referrerPolicy="no-referrer"
                     />
                   ) : (
-                    <div className="flex h-6 w-6 items-center justify-center rounded-full bg-indigo-600 text-xs font-bold text-white">
+                    <div className="flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-sky-600 to-teal-500 text-xs font-bold text-white">
                       {(user.displayName ?? user.email ?? 'U').slice(0, 1).toUpperCase()}
                     </div>
                   )}
@@ -212,7 +212,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
                 <button
                   type="button"
                   onClick={loginWithGoogle}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-indigo-600 px-3 text-xs font-semibold text-white shadow-sm shadow-indigo-600/20 transition hover:bg-indigo-700 sm:text-sm"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-sky-600 px-3 text-xs font-semibold text-white shadow-sm shadow-sky-600/20 transition hover:bg-sky-700 sm:text-sm"
                 >
                   <LogIn className="h-4 w-4" />
                   <span className="hidden sm:inline">Google 登入</span>
@@ -228,7 +228,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
       <main className="mx-auto max-w-7xl px-4 pt-6 pb-24 sm:px-6 lg:pb-12">{children}</main>
 
       {/* Mobile / Tablet Bottom Navigation */}
-      <nav className="fixed right-0 bottom-0 left-0 z-30 border-t border-slate-200 bg-white/95 px-2 py-1.5 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/95 lg:hidden">
+      <nav className="fixed right-0 bottom-0 left-0 z-30 border-t border-slate-200/80 bg-white/95 px-2 py-1.5 backdrop-blur-md dark:border-slate-800 dark:bg-[#0F1C30]/95 lg:hidden">
         <div className="mx-auto grid max-w-lg grid-cols-5 gap-1">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
@@ -240,7 +240,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
                 onClick={() => handleNavClick(item.id)}
                 className={`relative flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[11px] font-medium transition ${
                   isActive
-                    ? 'bg-indigo-50 text-indigo-600 dark:bg-indigo-950/70 dark:text-indigo-300'
+                    ? 'bg-sky-50 text-sky-600 dark:bg-sky-950/70 dark:text-sky-300'
                     : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
                 }`}
               >

@@ -72,9 +72,9 @@ export const DashboardPage: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Hero Greeting & Primary CTAs */}
-      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:flex-row sm:items-center dark:border-slate-800 dark:bg-slate-900">
+      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-sky-200/70 bg-gradient-to-r from-white via-sky-50/40 to-teal-50/40 p-6 shadow-xs sm:flex-row sm:items-center dark:border-slate-800 dark:from-[#111E33] dark:via-[#112238] dark:to-[#0F242E]">
         <div>
-          <p className="text-xs font-semibold tracking-wide text-indigo-600 uppercase dark:text-indigo-400">
+          <p className="text-xs font-semibold tracking-wide text-sky-600 uppercase dark:text-sky-400">
             學測 · 分科測驗高效率記憶系統
           </p>
           <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
@@ -89,7 +89,7 @@ export const DashboardPage: React.FC = () => {
           <button
             type="button"
             onClick={() => setImportOpen(true)}
-            className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-indigo-600/20 transition hover:bg-indigo-700"
+            className="inline-flex items-center gap-2 rounded-xl bg-sky-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-sky-600/20 transition hover:bg-sky-700"
           >
             <Wand2 className="h-4 w-4" />
             AI 匯入筆記
@@ -97,9 +97,9 @@ export const DashboardPage: React.FC = () => {
           <button
             type="button"
             onClick={() => setActiveTab('study')}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-sky-300 hover:bg-sky-50/50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
           >
-            <Layers className="h-4 w-4 text-indigo-500" />
+            <Layers className="h-4 w-4 text-sky-500" />
             開始測驗
           </button>
         </div>
@@ -107,10 +107,10 @@ export const DashboardPage: React.FC = () => {
 
       {/* KPI Metrics Grid */}
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-[#111E33]">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
             <span className="text-xs font-medium">本週 7000 單進度</span>
-            <Trophy className="h-4 w-4 text-indigo-500" />
+            <Trophy className="h-4 w-4 text-sky-500" />
           </div>
           <p className="mt-2 text-2xl font-extrabold text-slate-900 dark:text-white">
             {stats.weeklyDone}
@@ -121,10 +121,10 @@ export const DashboardPage: React.FC = () => {
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-[#111E33]">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
             <span className="text-xs font-medium">本週累計複習</span>
-            <BookOpenCheck className="h-4 w-4 text-sky-500" />
+            <BookOpenCheck className="h-4 w-4 text-cyan-500" />
           </div>
           <p className="mt-2 text-2xl font-extrabold text-slate-900 dark:text-white">
             {stats.weeklyReviewed}
@@ -135,10 +135,10 @@ export const DashboardPage: React.FC = () => {
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-[#111E33]">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
             <span className="text-xs font-medium">連續打卡天數</span>
-            <Flame className="h-4 w-4 text-orange-500" />
+            <Flame className="h-4 w-4 text-teal-500" />
           </div>
           <p className="mt-2 text-2xl font-extrabold text-slate-900 dark:text-white">
             {stats.streak}
@@ -149,7 +149,7 @@ export const DashboardPage: React.FC = () => {
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-[#111E33]">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
             <span className="text-xs font-medium">整體答對率</span>
             <Target className="h-4 w-4 text-emerald-500" />
@@ -189,13 +189,13 @@ export const DashboardPage: React.FC = () => {
 
         <div className="space-y-4 lg:col-span-4">
           {/* Custom Decks Summary */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+          <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-[#111E33]">
             <div className="flex items-center justify-between">
               <h2 className="text-sm font-bold text-slate-900 dark:text-white">我的筆記卡組</h2>
               <button
                 type="button"
                 onClick={() => setActiveTab('notes')}
-                className="text-xs font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
+                className="text-xs font-semibold text-sky-600 hover:underline dark:text-sky-400"
               >
                 管理全部
               </button>
@@ -225,7 +225,7 @@ export const DashboardPage: React.FC = () => {
                           label: deck.name,
                         })
                       }
-                      className="shrink-0 rounded-lg bg-indigo-600 px-2.5 py-1 text-xs font-semibold text-white transition hover:bg-indigo-700 disabled:opacity-40"
+                      className="shrink-0 rounded-lg bg-sky-600 px-2.5 py-1 text-xs font-semibold text-white transition hover:bg-sky-700 disabled:opacity-40"
                     >
                       翻卡
                     </button>
@@ -242,9 +242,9 @@ export const DashboardPage: React.FC = () => {
           </div>
 
           {/* 7000 Vocab Milestone Card */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+          <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-[#111E33]">
             <div className="flex items-center gap-2">
-              <Award className="h-5 w-5 text-violet-500" />
+              <Award className="h-5 w-5 text-teal-500" />
               <h2 className="text-sm font-bold text-slate-900 dark:text-white">7000 單 L5/L6 專區</h2>
             </div>
             <p className="mt-2 text-xs leading-relaxed text-slate-500 dark:text-slate-400">

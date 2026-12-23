@@ -88,13 +88,13 @@ export const WeeklyChallengeCard: React.FC<WeeklyChallengeCardProps> = ({ compac
   };
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
+    <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs dark:border-slate-800 dark:bg-[#111E33]">
       {/* Header Banner */}
-      <div className="border-b border-slate-100 bg-gradient-to-r from-indigo-50/90 via-white to-violet-50/70 p-5 dark:border-slate-800 dark:from-indigo-950/40 dark:via-slate-900 dark:to-violet-950/30">
+      <div className="border-b border-slate-100 bg-gradient-to-r from-sky-50/90 via-white to-teal-50/70 p-5 dark:border-slate-800 dark:from-sky-950/40 dark:via-[#111E33] dark:to-teal-950/30">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1 rounded-full bg-indigo-600 px-2.5 py-0.5 text-xs font-semibold text-white">
+              <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-sky-600 to-teal-600 px-2.5 py-0.5 text-xs font-semibold text-white">
                 <Trophy className="h-3.5 w-3.5" />
                 每週 7000 單挑戰
               </span>
@@ -123,9 +123,9 @@ export const WeeklyChallengeCard: React.FC<WeeklyChallengeCardProps> = ({ compac
         <div className="mt-4">
           <div className="mb-1.5 flex items-center justify-between text-xs font-semibold">
             <span className="text-slate-700 dark:text-slate-200">
-              本週進度 <span className="text-indigo-600 dark:text-indigo-400">{doneCount} / {totalCount}</span>
+              本週進度 <span className="text-sky-600 dark:text-sky-400">{doneCount} / {totalCount}</span>
             </span>
-            <span className={isCompleted ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-500 dark:text-slate-400'}>
+            <span className={isCompleted ? 'text-teal-600 dark:text-teal-400' : 'text-slate-500 dark:text-slate-400'}>
               {progressPct}%
             </span>
           </div>
@@ -133,8 +133,8 @@ export const WeeklyChallengeCard: React.FC<WeeklyChallengeCardProps> = ({ compac
             <div
               className={`h-full rounded-full transition-all duration-500 ${
                 isCompleted
-                  ? 'bg-gradient-to-r from-emerald-500 to-teal-400'
-                  : 'bg-gradient-to-r from-indigo-600 to-violet-500'
+                  ? 'bg-gradient-to-r from-teal-500 to-emerald-400'
+                  : 'bg-gradient-to-r from-sky-600 to-teal-500'
               }`}
               style={{ width: `${progressPct}%` }}
             />
@@ -165,7 +165,7 @@ export const WeeklyChallengeCard: React.FC<WeeklyChallengeCardProps> = ({ compac
                   onClick={() => handlePrefChange(opt.value)}
                   className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
                     currentWeek.preference === opt.value
-                      ? 'bg-white text-indigo-700 shadow-xs dark:bg-slate-700 dark:text-indigo-300'
+                      ? 'bg-white text-sky-700 shadow-xs dark:bg-slate-700 dark:text-sky-300'
                       : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
                   }`}
                 >
@@ -179,7 +179,7 @@ export const WeeklyChallengeCard: React.FC<WeeklyChallengeCardProps> = ({ compac
             <button
               type="button"
               onClick={() => launchMode('flashcard')}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-indigo-700"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-sky-600 px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-sky-700"
             >
               <Layers className="h-3.5 w-3.5" />
               翻卡背誦
@@ -189,7 +189,7 @@ export const WeeklyChallengeCard: React.FC<WeeklyChallengeCardProps> = ({ compac
               onClick={() => launchMode('multiple-choice')}
               className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
             >
-              <ListChecks className="h-3.5 w-3.5 text-indigo-500" />
+              <ListChecks className="h-3.5 w-3.5 text-sky-500" />
               選擇題測驗
             </button>
             <button
@@ -197,7 +197,7 @@ export const WeeklyChallengeCard: React.FC<WeeklyChallengeCardProps> = ({ compac
               onClick={() => launchMode('typing')}
               className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
             >
-              <Keyboard className="h-3.5 w-3.5 text-violet-500" />
+              <Keyboard className="h-3.5 w-3.5 text-teal-500" />
               打字填空
             </button>
           </div>
@@ -259,8 +259,8 @@ export const WeeklyChallengeCard: React.FC<WeeklyChallengeCardProps> = ({ compac
               key={w.id}
               className={`group flex items-start justify-between gap-3 rounded-xl border p-3.5 transition ${
                 isDone
-                  ? 'border-emerald-200/80 bg-emerald-50/40 dark:border-emerald-900/50 dark:bg-emerald-950/20'
-                  : 'border-slate-200/90 bg-white hover:border-indigo-300/80 dark:border-slate-800 dark:bg-slate-900/70 dark:hover:border-indigo-700/70'
+                  ? 'border-teal-200/80 bg-teal-50/40 dark:border-teal-900/50 dark:bg-teal-950/20'
+                  : 'border-slate-200/90 bg-white hover:border-sky-300/80 dark:border-slate-800 dark:bg-[#0F1B2E]/70 dark:hover:border-sky-700/70'
               }`}
             >
               <div className="min-w-0 flex-1">
@@ -274,7 +274,7 @@ export const WeeklyChallengeCard: React.FC<WeeklyChallengeCardProps> = ({ compac
                   <span
                     className={`rounded-md px-1.5 py-0.5 text-[10px] font-bold ${
                       w.level === 6
-                        ? 'bg-violet-100 text-violet-700 dark:bg-violet-950 dark:text-violet-300'
+                        ? 'bg-cyan-100 text-cyan-800 dark:bg-cyan-950 dark:text-cyan-300'
                         : 'bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300'
                     }`}
                   >
@@ -304,7 +304,7 @@ export const WeeklyChallengeCard: React.FC<WeeklyChallengeCardProps> = ({ compac
                   type="button"
                   onClick={() => handleSwap(w.id, w.word)}
                   title="換一字"
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs font-medium text-slate-600 transition hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-indigo-500/50 dark:hover:text-indigo-300"
+                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs font-medium text-slate-600 transition hover:border-sky-300 hover:bg-sky-50 hover:text-sky-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-sky-500/50 dark:hover:text-sky-300"
                 >
                   <RefreshCw className="h-3 w-3" />
                   <span className="hidden sm:inline">換一字</span>

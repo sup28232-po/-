@@ -171,7 +171,7 @@ export const TypingClozeMode: React.FC<TypingClozeModeProps> = ({
             onClick={() => setSubMode('meaning')}
             className={`rounded-lg px-2.5 py-1 font-semibold transition ${
               subMode === 'meaning'
-                ? 'bg-white text-indigo-700 shadow-xs dark:bg-slate-700 dark:text-indigo-300'
+                ? 'bg-white text-sky-700 shadow-xs dark:bg-slate-700 dark:text-sky-300'
                 : 'text-slate-500 dark:text-slate-400'
             }`}
           >
@@ -182,7 +182,7 @@ export const TypingClozeMode: React.FC<TypingClozeModeProps> = ({
             onClick={() => setSubMode('cloze')}
             className={`rounded-lg px-2.5 py-1 font-semibold transition ${
               subMode === 'cloze'
-                ? 'bg-white text-indigo-700 shadow-xs dark:bg-slate-700 dark:text-indigo-300'
+                ? 'bg-white text-sky-700 shadow-xs dark:bg-slate-700 dark:text-sky-300'
                 : 'text-slate-500 dark:text-slate-400'
             }`}
           >
@@ -201,16 +201,16 @@ export const TypingClozeMode: React.FC<TypingClozeModeProps> = ({
         </div>
         <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
           <div
-            className="h-full rounded-full bg-indigo-600 transition-all duration-300"
+            className="h-full rounded-full bg-gradient-to-r from-sky-600 to-teal-500 transition-all duration-300"
             style={{ width: `${pct}%` }}
           />
         </div>
       </div>
 
       {/* Main Prompt Card */}
-      <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 dark:border-slate-800 dark:bg-slate-900">
+      <div className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-sm sm:p-8 dark:border-slate-800 dark:bg-[#111E33]">
         <div className="space-y-3 text-center">
-          <span className="inline-block rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300">
+          <span className="inline-block rounded-full bg-sky-50 px-3 py-1 text-xs font-semibold text-sky-700 dark:bg-sky-950/70 dark:text-sky-300">
             {currentWord.pos}
             {currentWord.level ? ` · 7000單 L${currentWord.level}` : ''}
           </span>
@@ -225,7 +225,7 @@ export const TypingClozeMode: React.FC<TypingClozeModeProps> = ({
                   {currentWord.exampleZh}
                 </p>
               )}
-              <p className="text-xs font-medium text-indigo-600 dark:text-indigo-400">
+              <p className="text-xs font-medium text-sky-600 dark:text-sky-400">
                 釋義提示：{currentWord.meaning}
               </p>
             </div>
@@ -248,7 +248,7 @@ export const TypingClozeMode: React.FC<TypingClozeModeProps> = ({
               <button
                 type="button"
                 onClick={() => setShowHint(true)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-800 transition hover:bg-amber-100 dark:border-amber-800/70 dark:bg-amber-950/40 dark:text-amber-200"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-cyan-200 bg-cyan-50 px-3 py-1.5 text-xs font-semibold text-cyan-800 transition hover:bg-cyan-100 dark:border-cyan-800/70 dark:bg-cyan-950/40 dark:text-cyan-200"
               >
                 <Lightbulb className="h-3.5 w-3.5" />
                 {showHint ? `首字母提示：${firstLetterHint}` : '顯示首字母提示'}
@@ -258,7 +258,7 @@ export const TypingClozeMode: React.FC<TypingClozeModeProps> = ({
                 onClick={() => speakText(currentWord.word, data.settings.accent)}
                 className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
               >
-                <Volume2 className="h-3.5 w-3.5 text-indigo-500" />
+                <Volume2 className="h-3.5 w-3.5 text-sky-500" />
                 語音朗讀提示
               </button>
             </div>
@@ -278,13 +278,13 @@ export const TypingClozeMode: React.FC<TypingClozeModeProps> = ({
               autoCapitalize="none"
               spellCheck={false}
               placeholder="請輸入英文單字拼法..."
-              className="flex-1 rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3.5 text-center font-mono text-lg font-bold tracking-wide text-slate-900 outline-none transition focus:border-indigo-500 focus:bg-white disabled:opacity-70 dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:focus:border-indigo-400"
+              className="flex-1 rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3.5 text-center font-mono text-lg font-bold tracking-wide text-slate-900 outline-none transition focus:border-sky-500 focus:bg-white disabled:opacity-70 dark:border-slate-700 dark:bg-[#0B1526] dark:text-white dark:focus:border-sky-400"
             />
             {!submitted && (
               <button
                 type="submit"
                 disabled={!input.trim()}
-                className="rounded-2xl bg-indigo-600 px-6 py-3.5 text-sm font-bold text-white shadow-xs transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+                className="rounded-2xl bg-sky-600 px-6 py-3.5 text-sm font-bold text-white shadow-xs transition hover:bg-sky-700 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 送出比對
               </button>
@@ -411,7 +411,7 @@ export const TypingClozeMode: React.FC<TypingClozeModeProps> = ({
             <button
               type="button"
               onClick={handleNext}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-indigo-600 py-3 text-sm font-bold text-white transition hover:bg-indigo-700"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-sky-600 py-3 text-sm font-bold text-white transition hover:bg-sky-700"
             >
               {index + 1 === words.length ? '查看測驗結算' : '下一題 (Enter)'}
               <ArrowRight className="h-4 w-4" />

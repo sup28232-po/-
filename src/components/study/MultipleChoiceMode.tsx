@@ -146,7 +146,7 @@ export const MultipleChoiceMode: React.FC<MultipleChoiceModeProps> = ({
             onClick={() => setDirection('en-to-zh')}
             className={`rounded-lg px-2.5 py-1 font-semibold transition ${
               direction === 'en-to-zh'
-                ? 'bg-white text-indigo-700 shadow-xs dark:bg-slate-700 dark:text-indigo-300'
+                ? 'bg-white text-sky-700 shadow-xs dark:bg-slate-700 dark:text-sky-300'
                 : 'text-slate-500 dark:text-slate-400'
             }`}
           >
@@ -157,7 +157,7 @@ export const MultipleChoiceMode: React.FC<MultipleChoiceModeProps> = ({
             onClick={() => setDirection('zh-to-en')}
             className={`rounded-lg px-2.5 py-1 font-semibold transition ${
               direction === 'zh-to-en'
-                ? 'bg-white text-indigo-700 shadow-xs dark:bg-slate-700 dark:text-indigo-300'
+                ? 'bg-white text-sky-700 shadow-xs dark:bg-slate-700 dark:text-sky-300'
                 : 'text-slate-500 dark:text-slate-400'
             }`}
           >
@@ -176,14 +176,14 @@ export const MultipleChoiceMode: React.FC<MultipleChoiceModeProps> = ({
         </div>
         <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
           <div
-            className="h-full rounded-full bg-indigo-600 transition-all duration-300"
+            className="h-full rounded-full bg-gradient-to-r from-sky-600 to-teal-500 transition-all duration-300"
             style={{ width: `${pct}%` }}
           />
         </div>
       </div>
 
       {/* Question Card */}
-      <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 dark:border-slate-800 dark:bg-slate-900">
+      <div className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-sm sm:p-8 dark:border-slate-800 dark:bg-[#111E33]">
         <div className="text-center">
           <p className="text-xs font-semibold tracking-wide text-slate-400 uppercase">
             {direction === 'en-to-zh' ? '請選出最符合的中文釋義' : '請選出對應的英文單字'}
@@ -206,7 +206,7 @@ export const MultipleChoiceMode: React.FC<MultipleChoiceModeProps> = ({
             </div>
           ) : (
             <div className="mt-4">
-              <span className="rounded-md bg-indigo-50 px-2 py-0.5 text-xs font-semibold text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+              <span className="rounded-md bg-sky-50 px-2 py-0.5 text-xs font-semibold text-sky-700 dark:bg-sky-950 dark:text-sky-300">
                 {currentWord.pos}
               </span>
               <h2 className="mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl dark:text-white">
@@ -223,7 +223,7 @@ export const MultipleChoiceMode: React.FC<MultipleChoiceModeProps> = ({
             const isPicked = selectedId === opt.id;
 
             let btnStyle =
-              'border-slate-200 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50/40 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-100 dark:hover:border-indigo-500';
+              'border-slate-200 bg-white text-slate-800 hover:border-sky-400 hover:bg-sky-50/40 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-100 dark:hover:border-sky-500';
 
             if (isAnswered) {
               if (isTarget) {
@@ -289,7 +289,7 @@ export const MultipleChoiceMode: React.FC<MultipleChoiceModeProps> = ({
                 <span className="font-mono text-xs font-normal text-slate-400">
                   {currentWord.phonetic}
                 </span>{' '}
-                <span className="text-xs font-medium text-indigo-600 dark:text-indigo-400">
+                <span className="text-xs font-medium text-sky-600 dark:text-sky-400">
                   {currentWord.pos}
                 </span>
               </p>
@@ -334,7 +334,7 @@ export const MultipleChoiceMode: React.FC<MultipleChoiceModeProps> = ({
             <button
               type="button"
               onClick={handleNext}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-indigo-600 py-3 text-sm font-bold text-white transition hover:bg-indigo-700"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-sky-600 py-3 text-sm font-bold text-white transition hover:bg-sky-700"
             >
               {index + 1 === words.length ? '查看測驗結算' : '下一題 (Enter)'}
               <ArrowRight className="h-4 w-4" />

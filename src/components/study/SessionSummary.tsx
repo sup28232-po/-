@@ -50,7 +50,7 @@ export const SessionSummary: React.FC<SessionSummaryProps> = ({
     <div className="mx-auto max-w-2xl space-y-5">
       {/* Weekly Challenge Completed Celebration */}
       {result.weeklyJustCompleted && (
-        <div className="relative overflow-hidden rounded-2xl border border-emerald-300 bg-gradient-to-r from-emerald-500 to-teal-500 p-5 text-white shadow-lg">
+        <div className="relative overflow-hidden rounded-2xl border border-teal-300 bg-gradient-to-r from-sky-600 to-teal-500 p-5 text-white shadow-lg">
           <div className="flex items-center gap-3">
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/20 backdrop-blur">
               <Award className="h-7 w-7 text-white" />
@@ -71,12 +71,12 @@ export const SessionSummary: React.FC<SessionSummaryProps> = ({
       )}
 
       {/* Main Summary Card */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+      <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-[#111E33]">
         <div className="text-center">
-          <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 dark:bg-indigo-950/70 dark:text-indigo-400">
+          <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-sky-50 text-sky-600 dark:bg-sky-950/70 dark:text-sky-400">
             <Sparkles className="h-7 w-7" />
           </div>
-          <p className="text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+          <p className="text-xs font-semibold text-sky-600 dark:text-sky-400">
             {result.scopeLabel}
           </p>
           <h2 className="mt-1 text-2xl font-extrabold text-slate-900 dark:text-white">
@@ -98,7 +98,7 @@ export const SessionSummary: React.FC<SessionSummaryProps> = ({
 
           <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 text-center dark:border-slate-800 dark:bg-slate-800/40">
             <div className="flex items-center justify-center gap-1 text-xs text-slate-500 dark:text-slate-400">
-              <CheckCircle2 className="h-3.5 w-3.5 text-indigo-500" />
+              <CheckCircle2 className="h-3.5 w-3.5 text-sky-500" />
               認識／答對
             </div>
             <p className="mt-1 text-2xl font-extrabold text-slate-900 dark:text-white">
@@ -109,7 +109,7 @@ export const SessionSummary: React.FC<SessionSummaryProps> = ({
 
           <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 text-center dark:border-slate-800 dark:bg-slate-800/40">
             <div className="flex items-center justify-center gap-1 text-xs text-slate-500 dark:text-slate-400">
-              <Clock className="h-3.5 w-3.5 text-amber-500" />
+              <Clock className="h-3.5 w-3.5 text-cyan-500" />
               本次耗時
             </div>
             <p className="mt-1 text-lg font-extrabold text-slate-900 dark:text-white">
@@ -202,7 +202,7 @@ export const SessionSummary: React.FC<SessionSummaryProps> = ({
           <button
             type="button"
             onClick={onRetryAll}
-            className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-indigo-700"
+            className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-sky-600 px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-sky-700"
           >
             <RotateCcw className="h-4 w-4" />
             再練一輪

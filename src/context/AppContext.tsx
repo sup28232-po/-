@@ -422,7 +422,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setActiveStudySession(null);
   }, []);
 
-  const createDeck = useCallback((name: string, description = '', color = 'indigo'): Deck => {
+  const createDeck = useCallback((name: string, description = '', color = 'sky'): Deck => {
     const now = Date.now();
     const deck: Deck = {
       id: `deck-${now}-${Math.random().toString(36).slice(2, 6)}`,

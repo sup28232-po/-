@@ -20,7 +20,7 @@ export function createDefaultAppData(): AppData {
         id: sampleDeckId,
         name: '段考錯題筆記（範例）',
         description: '試著點進來翻卡，或用右上角「匯入筆記」貼上你的 AI 整理清單！',
-        color: 'indigo',
+        color: 'sky',
         createdAt: now,
         updatedAt: now,
       },

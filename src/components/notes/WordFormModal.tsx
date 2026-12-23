@@ -81,7 +81,7 @@ export const WordFormModal: React.FC<WordFormModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs">
-      <div className="w-full max-w-lg overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900">
+      <div className="w-full max-w-lg overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-[#111E33]">
         <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4 dark:border-slate-800">
           <h2 className="text-base font-bold text-slate-900 dark:text-white">
             {editingWord ? '編輯單字卡' : '手動新增單字'}
@@ -104,7 +104,7 @@ export const WordFormModal: React.FC<WordFormModalProps> = ({
               <select
                 value={targetDeckId}
                 onChange={(e) => setTargetDeckId(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 outline-none focus:border-sky-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               >
                 {data.decks.map((d) => (
                   <option key={d.id} value={d.id}>
@@ -126,7 +126,7 @@ export const WordFormModal: React.FC<WordFormModalProps> = ({
                 value={word}
                 onChange={(e) => setWord(e.target.value)}
                 placeholder="例如：mitigate"
-                className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-sky-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               />
             </div>
             <div>
@@ -138,7 +138,7 @@ export const WordFormModal: React.FC<WordFormModalProps> = ({
                 value={pos}
                 onChange={(e) => setPos(e.target.value)}
                 placeholder="v. / n. / adj."
-                className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-sky-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               />
             </div>
           </div>
@@ -154,7 +154,7 @@ export const WordFormModal: React.FC<WordFormModalProps> = ({
                 value={meaning}
                 onChange={(e) => setMeaning(e.target.value)}
                 placeholder="例如：減輕、緩和"
-                className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-sky-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               />
             </div>
             <div>
@@ -166,7 +166,7 @@ export const WordFormModal: React.FC<WordFormModalProps> = ({
                 value={phonetic}
                 onChange={(e) => setPhonetic(e.target.value)}
                 placeholder="例如：/ˈmɪt.ɪ.ɡeɪt/"
-                className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 font-mono text-sm text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 font-mono text-sm text-slate-900 outline-none focus:border-sky-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               />
             </div>
           </div>
@@ -180,7 +180,7 @@ export const WordFormModal: React.FC<WordFormModalProps> = ({
               value={example}
               onChange={(e) => setExample(e.target.value)}
               placeholder="Planting trees helps mitigate the urban heat island effect."
-              className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+              className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-sky-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
             />
           </div>
 
@@ -193,7 +193,7 @@ export const WordFormModal: React.FC<WordFormModalProps> = ({
               value={exampleZh}
               onChange={(e) => setExampleZh(e.target.value)}
               placeholder="種樹有助於減緩都市熱島效應。"
-              className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+              className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-sky-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
             />
           </div>
 
@@ -206,7 +206,7 @@ export const WordFormModal: React.FC<WordFormModalProps> = ({
               value={note}
               onChange={(e) => setNote(e.target.value)}
               placeholder="例如：常見搭配 mitigate risks / 同義詞 alleviate"
-              className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+              className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-sky-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
             />
           </div>
 
@@ -220,7 +220,7 @@ export const WordFormModal: React.FC<WordFormModalProps> = ({
             </button>
             <button
               type="submit"
-              className="rounded-xl bg-indigo-600 px-5 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700"
+              className="rounded-xl bg-sky-600 px-5 py-2 text-sm font-semibold text-white transition hover:bg-sky-700"
             >
               {editingWord ? '儲存變更' : '新增單字'}
             </button>

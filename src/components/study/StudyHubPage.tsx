@@ -128,12 +128,12 @@ export const StudyHubPage: React.FC = () => {
 
     if (sessionWords.length === 0) {
       return (
-        <div className="mx-auto max-w-lg rounded-2xl border border-slate-200 bg-white p-8 text-center dark:border-slate-800 dark:bg-slate-900">
+        <div className="mx-auto max-w-lg rounded-2xl border border-slate-200 bg-white p-8 text-center dark:border-slate-800 dark:bg-[#111E33]">
           <p className="text-base font-bold text-slate-900 dark:text-white">此範圍目前沒有可測驗的單字</p>
           <button
             type="button"
             onClick={exitStudySession}
-            className="mt-4 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white"
+            className="mt-4 rounded-xl bg-sky-600 px-4 py-2 text-sm font-semibold text-white"
           >
             返回選擇範圍
           </button>
@@ -191,7 +191,7 @@ export const StudyHubPage: React.FC = () => {
       </div>
 
       {/* Step 1: Scope */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+      <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-[#111E33]">
         <h2 className="text-xs font-bold tracking-wide text-slate-500 uppercase dark:text-slate-400">
           1. 選擇測驗範圍
         </h2>
@@ -203,7 +203,7 @@ export const StudyHubPage: React.FC = () => {
               title: '7000 單本週任務',
               desc: `${currentWeek.completedWordIds.length} / ${currentWeek.wordIds.length} 字已完成`,
               icon: Trophy,
-              accent: 'text-indigo-500',
+              accent: 'text-sky-500',
             },
             {
               id: 'mistakes' as const,
@@ -217,21 +217,21 @@ export const StudyHubPage: React.FC = () => {
               title: '單一筆記卡組',
               desc: `${data.decks.length} 個自建卡組`,
               icon: NotebookPen,
-              accent: 'text-sky-500',
+              accent: 'text-cyan-500',
             },
             {
               id: 'all-custom' as const,
               title: '全部自建單字',
               desc: `共 ${data.customWords.length} 個筆記單字`,
               icon: BookOpen,
-              accent: 'text-emerald-500',
+              accent: 'text-teal-500',
             },
             {
               id: 'vocab7000' as const,
               title: '7000 單 L5/L6 題庫',
               desc: `共 ${vocab7000Words.length} 個進階字`,
               icon: GraduationCap,
-              accent: 'text-violet-500',
+              accent: 'text-blue-500',
             },
           ].map((item) => {
             const Icon = item.icon;
@@ -243,8 +243,8 @@ export const StudyHubPage: React.FC = () => {
                 onClick={() => setSelectedScopeType(item.id)}
                 className={`flex items-start gap-3 rounded-xl border p-3.5 text-left transition ${
                   active
-                    ? 'border-indigo-500 bg-indigo-50/70 ring-1 ring-indigo-500 dark:bg-indigo-950/50'
-                    : 'border-slate-200 bg-white hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800/70'
+                    ? 'border-sky-500 bg-sky-50/75 ring-1 ring-sky-500 dark:bg-sky-950/50'
+                    : 'border-slate-200 bg-white hover:bg-slate-50 dark:border-slate-800 dark:bg-[#0F1B2E] dark:hover:bg-slate-800/70'
                 }`}
               >
                 <Icon className={`mt-0.5 h-5 w-5 shrink-0 ${item.accent}`} />
@@ -266,7 +266,7 @@ export const StudyHubPage: React.FC = () => {
             <select
               value={selectedDeckId}
               onChange={(e) => setSelectedDeckId(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-sky-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
             >
               {data.decks.map((d) => {
                 const cnt = data.customWords.filter((w) => w.deckId === d.id).length;
@@ -296,7 +296,7 @@ export const StudyHubPage: React.FC = () => {
                   onClick={() => setSelected7000Level(opt.id)}
                   className={`rounded-lg px-3 py-1.5 font-semibold transition ${
                     selected7000Level === opt.id
-                      ? 'bg-white text-indigo-700 shadow-xs dark:bg-slate-700 dark:text-indigo-300'
+                      ? 'bg-white text-sky-700 shadow-xs dark:bg-slate-700 dark:text-sky-300'
                       : 'text-slate-600 dark:text-slate-400'
                   }`}
                 >
@@ -320,7 +320,7 @@ export const StudyHubPage: React.FC = () => {
       </div>
 
       {/* Step 2: Mode */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+      <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-[#111E33]">
         <h2 className="text-xs font-bold tracking-wide text-slate-500 uppercase dark:text-slate-400">
           2. 選擇學習模式
         </h2>
@@ -355,11 +355,11 @@ export const StudyHubPage: React.FC = () => {
                 onClick={() => setSelectedMode(mode.id)}
                 className={`flex flex-col rounded-2xl border p-4 text-left transition ${
                   active
-                    ? 'border-indigo-500 bg-indigo-50/70 ring-1 ring-indigo-500 dark:bg-indigo-950/50'
-                    : 'border-slate-200 bg-white hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800/70'
+                    ? 'border-sky-500 bg-sky-50/75 ring-1 ring-sky-500 dark:bg-sky-950/50'
+                    : 'border-slate-200 bg-white hover:bg-slate-50 dark:border-slate-800 dark:bg-[#0F1B2E] dark:hover:bg-slate-800/70'
                 }`}
               >
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-100 text-indigo-600 dark:bg-indigo-950 dark:text-indigo-400">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-100 text-sky-600 dark:bg-sky-950 dark:text-sky-400">
                   <Icon className="h-5 w-5" />
                 </div>
                 <p className="mt-3 text-sm font-bold text-slate-900 dark:text-white">
@@ -380,7 +380,7 @@ export const StudyHubPage: React.FC = () => {
               type="checkbox"
               checked={shuffleOrder}
               onChange={(e) => setShuffleOrder(e.target.checked)}
-              className="h-4 w-4 rounded accent-indigo-600"
+              className="h-4 w-4 rounded accent-sky-600"
             />
             <Shuffle className="h-3.5 w-3.5 text-slate-400" />
             隨機打亂出題順序
@@ -390,7 +390,7 @@ export const StudyHubPage: React.FC = () => {
             type="button"
             onClick={handleStart}
             disabled={previewCount === 0}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 text-sm font-bold text-white shadow-sm shadow-indigo-600/20 transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-600 to-teal-600 px-6 py-3 text-sm font-bold text-white shadow-sm shadow-sky-600/20 transition hover:from-sky-700 hover:to-teal-700 disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Play className="h-4 w-4 fill-current" />
             開始練習（{selectedScopeType === 'vocab7000' && limitCount > 0 ? Math.min(limitCount, previewCount) : previewCount} 題）

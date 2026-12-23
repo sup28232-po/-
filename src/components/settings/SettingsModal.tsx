@@ -67,7 +67,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) =
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs">
-      <div className="w-full max-w-lg overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900">
+      <div className="w-full max-w-lg overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-[#111E33]">
         <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4 dark:border-slate-800">
           <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">學習偏好與資料備份</h2>
           <button
@@ -91,7 +91,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) =
                 onClick={() => updateSettings({ theme: 'light' })}
                 className={`flex items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-sm font-medium transition ${
                   data.settings.theme === 'light'
-                    ? 'border-indigo-500 bg-indigo-50 text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300'
+                    ? 'border-sky-500 bg-sky-50 text-sky-700 dark:bg-sky-950/50 dark:text-sky-300'
                     : 'border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800'
                 }`}
               >
@@ -103,7 +103,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) =
                 onClick={() => updateSettings({ theme: 'dark' })}
                 className={`flex items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-sm font-medium transition ${
                   data.settings.theme === 'dark'
-                    ? 'border-indigo-500 bg-indigo-50 text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300'
+                    ? 'border-sky-500 bg-sky-50 text-sky-700 dark:bg-sky-950/50 dark:text-sky-300'
                     : 'border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800'
                 }`}
               >
@@ -124,7 +124,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) =
                 onClick={() => updateSettings({ accent: 'en-US' })}
                 className={`flex items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-sm font-medium transition ${
                   data.settings.accent === 'en-US'
-                    ? 'border-indigo-500 bg-indigo-50 text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300'
+                    ? 'border-sky-500 bg-sky-50 text-sky-700 dark:bg-sky-950/50 dark:text-sky-300'
                     : 'border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800'
                 }`}
               >
@@ -136,7 +136,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) =
                 onClick={() => updateSettings({ accent: 'en-GB' })}
                 className={`flex items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-sm font-medium transition ${
                   data.settings.accent === 'en-GB'
-                    ? 'border-indigo-500 bg-indigo-50 text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300'
+                    ? 'border-sky-500 bg-sky-50 text-sky-700 dark:bg-sky-950/50 dark:text-sky-300'
                     : 'border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800'
                 }`}
               >
@@ -154,7 +154,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) =
                 type="checkbox"
                 checked={data.settings.autoSpeak}
                 onChange={(e) => updateSettings({ autoSpeak: e.target.checked })}
-                className="h-4 w-4 rounded accent-indigo-600"
+                className="h-4 w-4 rounded accent-sky-600"
               />
             </label>
           </div>
@@ -163,7 +163,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) =
           <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-800/40">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
-                <Cloud className="h-5 w-5 text-indigo-500" />
+                <Cloud className="h-5 w-5 text-sky-500" />
                 <div>
                   <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                     雲端同步狀態
@@ -181,7 +181,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) =
                 <button
                   type="button"
                   onClick={forceSyncNow}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-indigo-700"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-sky-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-sky-700"
                 >
                   <RefreshCw className={`h-3.5 w-3.5 ${syncStatus === 'syncing' ? 'animate-spin' : ''}`} />
                   立即同步
@@ -215,7 +215,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) =
                 onClick={handleExport}
                 className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
               >
-                <Download className="h-4 w-4 text-indigo-500" />
+                <Download className="h-4 w-4 text-sky-500" />
                 匯出備份檔
               </button>
               <button
@@ -223,7 +223,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) =
                 onClick={() => fileInputRef.current?.click()}
                 className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
               >
-                <Upload className="h-4 w-4 text-emerald-500" />
+                <Upload className="h-4 w-4 text-teal-500" />
                 匯入還原
               </button>
               <input

@@ -2,10 +2,31 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+ * Nordic Ocean Frost — 經典冷色調四色組
+ * 1. Deep Ocean Navy:  #0B1526 / #111E33 (深色畫布與質感卡片)
+ * 2. Ocean Blue:       #0284C7 (sky-600 主互動色)
+ * 3. Arctic Teal:      #0D9488 (teal-600 次要亮點與成就進度)
+ * 4. Glacial Mist:     #F2F7FA (淺色冷霧背景)
+ */
 @layer base {
   body {
     font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   }
+}
+
+.bg-cool-canvas {
+  background-color: #f2f7fa;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(14, 165, 233, 0.08) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(20, 184, 166, 0.08) 0px, transparent 45%);
+}
+
+.dark .bg-cool-canvas {
+  background-color: #0b1526;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.09) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(45, 212, 191, 0.07) 0px, transparent 45%);
 }
 
 /* 3D Flashcard Flip Utilities */
@@ -26,7 +47,7 @@
   transform: rotateY(180deg);
 }
 
-/* Subtle custom scrollbar */
+/* Cool-toned custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -37,12 +58,12 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.35);
+  background: rgba(100, 145, 175, 0.35);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.6);
+  background: rgba(2, 132, 199, 0.55);
 }
 
 @keyframes confetti-fall {

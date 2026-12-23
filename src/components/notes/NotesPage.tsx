@@ -153,7 +153,7 @@ export const NotesPage: React.FC = () => {
           <button
             type="button"
             onClick={() => setImportOpen(true)}
-            className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-indigo-600/20 transition hover:bg-indigo-700"
+            className="inline-flex items-center gap-2 rounded-xl bg-sky-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-sky-600/20 transition hover:bg-sky-700"
           >
             <Wand2 className="h-4 w-4" />
             AI 批次匯入筆記
@@ -187,7 +187,7 @@ export const NotesPage: React.FC = () => {
             <button
               type="button"
               onClick={handleOpenCreateDeck}
-              className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold text-indigo-600 transition hover:bg-indigo-50 dark:text-indigo-400 dark:hover:bg-indigo-950/60"
+              className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold text-sky-600 transition hover:bg-sky-50 dark:text-sky-400 dark:hover:bg-sky-950/60"
             >
               <FolderPlus className="h-3.5 w-3.5" />
               新增卡組
@@ -200,8 +200,8 @@ export const NotesPage: React.FC = () => {
               onClick={() => setSelectedDeckId('all')}
               className={`flex w-full items-center justify-between rounded-xl border px-3.5 py-2.5 text-left text-sm font-medium transition ${
                 selectedDeckId === 'all'
-                  ? 'border-indigo-300 bg-indigo-50 text-indigo-700 dark:border-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300'
-                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800'
+                  ? 'border-sky-300 bg-sky-50 text-sky-700 dark:border-sky-700 dark:bg-sky-950/60 dark:text-sky-300'
+                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-800 dark:bg-[#111E33] dark:text-slate-300 dark:hover:bg-slate-800'
               }`}
             >
               <span className="flex items-center gap-2">
@@ -221,8 +221,8 @@ export const NotesPage: React.FC = () => {
                   key={deck.id}
                   className={`group flex items-center justify-between rounded-xl border px-3 py-2.5 transition ${
                     isSelected
-                      ? 'border-indigo-300 bg-indigo-50 dark:border-indigo-700 dark:bg-indigo-950/60'
-                      : 'border-slate-200 bg-white hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800'
+                      ? 'border-sky-300 bg-sky-50 dark:border-sky-700 dark:bg-sky-950/60'
+                      : 'border-slate-200 bg-white hover:bg-slate-50 dark:border-slate-800 dark:bg-[#111E33] dark:hover:bg-slate-800'
                   }`}
                 >
                   <button
@@ -232,13 +232,13 @@ export const NotesPage: React.FC = () => {
                   >
                     <Folder
                       className={`h-4 w-4 shrink-0 ${
-                        isSelected ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-400'
+                        isSelected ? 'text-sky-600 dark:text-sky-400' : 'text-slate-400'
                       }`}
                     />
                     <span
                       className={`truncate text-sm font-medium ${
                         isSelected
-                          ? 'text-indigo-700 dark:text-indigo-300'
+                          ? 'text-sky-700 dark:text-sky-300'
                           : 'text-slate-700 dark:text-slate-200'
                       }`}
                     >
@@ -276,7 +276,7 @@ export const NotesPage: React.FC = () => {
         {/* Right Word List Panel */}
         <section className="space-y-4 lg:col-span-8 xl:col-span-9">
           {/* Active Deck Action Bar */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+          <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-[#111E33]">
             <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
               <div>
                 <h2 className="text-base font-bold text-slate-900 dark:text-white">
@@ -293,7 +293,7 @@ export const NotesPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => handleLaunchStudy('flashcard')}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-indigo-700"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-sky-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-sky-700"
                 >
                   <Layers className="h-3.5 w-3.5" />
                   翻卡背誦
@@ -303,7 +303,7 @@ export const NotesPage: React.FC = () => {
                   onClick={() => handleLaunchStudy('multiple-choice')}
                   className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
                 >
-                  <ListChecks className="h-3.5 w-3.5 text-indigo-500" />
+                  <ListChecks className="h-3.5 w-3.5 text-sky-500" />
                   選擇題
                 </button>
                 <button
@@ -311,7 +311,7 @@ export const NotesPage: React.FC = () => {
                   onClick={() => handleLaunchStudy('typing')}
                   className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
                 >
-                  <Keyboard className="h-3.5 w-3.5 text-violet-500" />
+                  <Keyboard className="h-3.5 w-3.5 text-teal-500" />
                   打字填空
                 </button>
               </div>
@@ -326,13 +326,13 @@ export const NotesPage: React.FC = () => {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="搜尋單字、中文解釋或筆記關鍵字..."
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50/70 py-2 pr-3 pl-9 text-sm text-slate-900 outline-none focus:border-indigo-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800/70 dark:text-white"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50/70 py-2 pr-3 pl-9 text-sm text-slate-900 outline-none focus:border-sky-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800/70 dark:text-white"
                 />
               </div>
               <select
                 value={masteryFilter}
                 onChange={(e) => setMasteryFilter(e.target.value as 'all' | MasteryLevel)}
-                className="rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 text-sm text-slate-700 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                className="rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 text-sm text-slate-700 outline-none focus:border-sky-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
               >
                 <option value="all">全部熟練度</option>
                 <option value="unlearned">未學習</option>
@@ -357,7 +357,7 @@ export const NotesPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setImportOpen(true)}
-                  className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+                  className="inline-flex items-center gap-2 rounded-xl bg-sky-600 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-700"
                 >
                   <Wand2 className="h-4 w-4" />
                   立即匯入筆記
@@ -372,7 +372,7 @@ export const NotesPage: React.FC = () => {
                 return (
                   <div
                     key={w.id}
-                    className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs transition hover:border-indigo-300/80 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-indigo-700/70"
+                    className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs transition hover:border-sky-300/80 dark:border-slate-800 dark:bg-[#111E33] dark:hover:border-sky-700/70"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0 flex-1">
@@ -388,7 +388,7 @@ export const NotesPage: React.FC = () => {
                           </span>
                           <MasteryBadge progress={prog} />
                           {selectedDeckId === 'all' && deckName && (
-                            <span className="rounded-md bg-indigo-50 px-2 py-0.5 text-[11px] font-medium text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
+                            <span className="rounded-md bg-sky-50 px-2 py-0.5 text-[11px] font-medium text-sky-700 dark:bg-sky-950/60 dark:text-sky-300">
                               {deckName}
                             </span>
                           )}
@@ -407,7 +407,7 @@ export const NotesPage: React.FC = () => {
                           </div>
                         )}
                         {w.note && (
-                          <p className="mt-2 text-xs text-amber-700 dark:text-amber-300/90">
+                          <p className="mt-2 text-xs text-cyan-700 dark:text-cyan-300/90">
                             筆記：{w.note}
                           </p>
                         )}
@@ -472,7 +472,7 @@ export const NotesPage: React.FC = () => {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs">
           <form
             onSubmit={handleSaveDeck}
-            className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl dark:border-slate-800 dark:bg-slate-900"
+            className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl dark:border-slate-800 dark:bg-[#111E33]"
           >
             <h3 className="text-base font-bold text-slate-900 dark:text-white">
               {editingDeckId ? '編輯卡組' : '建立新單字卡組'}
@@ -489,7 +489,7 @@ export const NotesPage: React.FC = () => {
                   value={deckNameInput}
                   onChange={(e) => setDeckNameInput(e.target.value)}
                   placeholder="例如：期中考錯題筆記、北模閱測高頻字"
-                  className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                  className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-sky-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                 />
               </div>
               <div>
@@ -501,7 +501,7 @@ export const NotesPage: React.FC = () => {
                   value={deckDescInput}
                   onChange={(e) => setDeckDescInput(e.target.value)}
                   placeholder="例如：高三上第二次段考範圍"
-                  className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                  className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-sky-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                 />
               </div>
             </div>
@@ -515,7 +515,7 @@ export const NotesPage: React.FC = () => {
               </button>
               <button
                 type="submit"
-                className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+                className="rounded-xl bg-sky-600 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-700"
               >
                 {editingDeckId ? '儲存' : '建立卡組'}
               </button>
