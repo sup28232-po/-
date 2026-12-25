@@ -1,21 +1,35 @@
 export type WordSource = 'custom' | 'vocab7000';
-export type VocabLevel = 5 | 6;
+export type VocabLevel = 1 | 2 | 3 | 4 | 5 | 6;
 export type MasteryLevel = 'unlearned' | 'needs-work' | 'familiar' | 'mastered';
 export type WeeklyPreference = 'mixed' | 'level5' | 'level6';
-export type StudyMode = 'flashcard' | 'multiple-choice' | 'typing';
-export type AppTab = 'dashboard' | 'notes' | 'study' | 'mistakes' | 'vocab7000' | 'arena';
+export type SrsRating = 'forgot' | 'fuzzy' | 'easy';
+export type StudyMode =
+  | 'flashcard'
+  | 'multiple-choice'
+  | 'sentence-cloze'
+  | 'collocation'
+  | 'typing'
+  | 'audio-autoplay';
+export type AppTab = 'dashboard' | 'notes' | 'mistakes' | 'arena';
+export type NotesSubTab = 'custom' | 'vocab7000';
 
-export type BattleModeType = 'duel-1v1' | 'multiplayer-brawl' | 'endless-ranked';
+export type BattleModeType = 'solo-hp' | 'duel-1v1' | 'multiplayer-brawl' | 'endless-ranked';
 export type BattleRuleType = 'hp-ko' | 'endless';
 export type BattleDirection = 'mixed' | 'en-to-zh' | 'zh-to-en';
+export type BattleDifficulty = 'easy' | 'medium' | 'boss';
+export type BattleVocabScope = 'battle-4000-5000' | 'vocab7000' | 'custom' | 'mistakes';
 
 export interface BattleWord {
   id: string;
   word: string;
-  level: 4 | 5;
+  level: VocabLevel;
   phonetic: string;
   pos: string;
   meaning: string;
+  example?: string;
+  exampleZh?: string;
+  note?: string;
+  sourceWordId?: string;
 }
 
 export interface BattleMatchSummary {
@@ -83,6 +97,7 @@ export interface BattleRoomEvent {
   combo: number;
   speedTag: string;
   isCrit: boolean;
+  isSelfHit?: boolean;
   ts: number;
 }
 
@@ -119,7 +134,7 @@ export interface VocabWord {
   createdAt: number;
 }
 
-export interface RawVocabL5L6 {
+export interface RawVocabItem {
   word: string;
   level: VocabLevel;
   phonetic?: string;
@@ -129,6 +144,8 @@ export interface RawVocabL5L6 {
   exampleZh?: string;
   note?: string;
 }
+
+export type RawVocabL5L6 = RawVocabItem;
 
 export interface Deck {
   id: string;
@@ -146,6 +163,12 @@ export interface WordProgress {
   streak: number;
   lastReviewedAt: number;
   lastResult?: 'correct' | 'wrong';
+  // v2.0 SRS Spaced Repetition Fields (optional for full backwards compatibility)
+  nextReviewAt?: number;
+  interval?: number; // in days
+  easeFactor?: number;
+  repetitions?: number;
+  lastRating?: SrsRating;
 }
 
 export interface MistakeEntry {
@@ -178,6 +201,11 @@ export interface UserSettings {
   accent: 'en-US' | 'en-GB';
   autoSpeak: boolean;
   weeklyPreference: WeeklyPreference;
+  // v2.0 New Settings (defaults safely backfilled in normalizeAppData)
+  swipeEnabled: boolean;
+  shuffleOrder: boolean;
+  autoPlayDelaySec: number;
+  autoPlayRate: number;
 }
 
 export interface AppData {
@@ -199,7 +227,8 @@ export type StudyScope =
   | { type: 'all-custom'; label: string }
   | { type: 'weekly'; label: string }
   | { type: 'mistakes'; label: string }
-  | { type: 'vocab7000'; level: 'all' | 5 | 6; label: string }
+  | { type: 'srs-due'; label: string }
+  | { type: 'vocab7000'; level: 'all' | VocabLevel; label: string }
   | { type: 'custom-list'; wordIds: string[]; label: string; isMistakeReview?: boolean };
 
 export interface SessionResult {
@@ -208,10 +237,12 @@ export interface SessionResult {
   total: number;
   correct: number;
   wrong: number;
+  fuzzy?: number;
   durationMs: number;
   wrongWordIds: string[];
   graduatedCandidateIds: string[];
   weeklyJustCompleted?: boolean;
+  isRetryRound?: boolean;
 }
 
 export interface ToastMessage {

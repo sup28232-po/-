@@ -3,6 +3,28 @@ import { db, isFirebaseReady } from './firebase';
 import type { AppData } from '../types';
 
 const LOCAL_STORAGE_KEY = 'tw_hs_vocab_app_data_v1';
+const GEMINI_API_KEY_STORAGE = 'tw_hs_vocab_gemini_api_key';
+
+export function getSavedGeminiApiKey(): string {
+  try {
+    return localStorage.getItem(GEMINI_API_KEY_STORAGE)?.trim() || '';
+  } catch {
+    return '';
+  }
+}
+
+export function saveGeminiApiKey(key: string): void {
+  try {
+    const cleaned = key.trim();
+    if (cleaned) {
+      localStorage.setItem(GEMINI_API_KEY_STORAGE, cleaned);
+    } else {
+      localStorage.removeItem(GEMINI_API_KEY_STORAGE);
+    }
+  } catch {
+    // ignore storage errors
+  }
+}
 
 export function createDefaultAppData(): AppData {
   const prefersDark =
@@ -13,13 +35,13 @@ export function createDefaultAppData(): AppData {
   const sampleDeckId = 'deck-sample-exam';
 
   return {
-    version: 1,
+    version: 2,
     updatedAt: now,
     decks: [
       {
         id: sampleDeckId,
         name: '段考錯題筆記（範例）',
-        description: '試著點進來翻卡，或用右上角「匯入筆記」貼上你的 AI 整理清單！',
+        description: '試著點進來翻卡、克漏字或聽力連播，或使用「AI 快速建卡」匯入你的考卷錯題！',
         color: 'sky',
         createdAt: now,
         updatedAt: now,
@@ -34,7 +56,7 @@ export function createDefaultAppData(): AppData {
         meaning: '無所不在的、隨處可見的',
         example: 'Smartphones have become ubiquitous in modern high school life.',
         exampleZh: '智慧型手機在現代高中生活中已變得無所不在。',
-        note: '學測閱測高頻字；同義詞 omnipresent',
+        note: '學測閱測高頻字；同義詞 omnipresent；易混淆：ambiguous / unanimous',
         source: 'custom',
         deckId: sampleDeckId,
         createdAt: now,
@@ -47,20 +69,20 @@ export function createDefaultAppData(): AppData {
         meaning: '減輕、緩和',
         example: 'Planting more trees helps mitigate the urban heat island effect.',
         exampleZh: '種植更多樹木有助於減緩都市熱島效應。',
-        note: '常見搭配：mitigate risks / climate change',
+        note: '常見搭配：mitigate risks / mitigate climate change；易混淆：aggravate / migrate',
         source: 'custom',
         deckId: sampleDeckId,
         createdAt: now,
       },
       {
         id: 'custom-sample-3',
-        word: 'resilient',
-        phonetic: '/rɪˈzɪl.jənt/',
-        pos: 'adj.',
-        meaning: '有韌性的、能迅速復原的',
-        example: 'Resilient students treat mock exam setbacks as stepping stones.',
-        exampleZh: '有韌性的學生會將模考挫敗視為墊腳石。',
-        note: '名詞形 resilience（韌性、恢復力）',
+        word: 'conscience',
+        phonetic: '/ˈkɑːn.ʃəns/',
+        pos: 'n.',
+        meaning: '良心、道德心',
+        example: 'After apologizing honestly, he finally had a clear conscience.',
+        exampleZh: '誠實道歉後，他終於感到問心無愧。',
+        note: '易混淆：conscience vs. conscious / consensus；搭配詞：a clear/guilty conscience',
         source: 'custom',
         deckId: sampleDeckId,
         createdAt: now,
@@ -76,6 +98,10 @@ export function createDefaultAppData(): AppData {
       accent: 'en-US',
       autoSpeak: false,
       weeklyPreference: 'mixed',
+      swipeEnabled: false,
+      shuffleOrder: true,
+      autoPlayDelaySec: 2,
+      autoPlayRate: 0.94,
     },
     rankProfile: {
       rp: 0,
@@ -85,6 +111,7 @@ export function createDefaultAppData(): AppData {
       bestCombo: 0,
       highestMatchDamage: 0,
       totalBattleCorrect: 0,
+      avatarId: 'blade',
       history: [],
     },
   };
@@ -96,7 +123,7 @@ export function normalizeAppData(raw: Partial<AppData> | null | undefined): AppD
     return defaults;
   }
   return {
-    version: typeof raw.version === 'number' ? raw.version : 1,
+    version: typeof raw.version === 'number' ? Math.max(2, raw.version) : 2,
     updatedAt: typeof raw.updatedAt === 'number' ? raw.updatedAt : Date.now(),
     decks: Array.isArray(raw.decks) ? raw.decks : defaults.decks,
     customWords: Array.isArray(raw.customWords) ? raw.customWords : defaults.customWords,
@@ -110,9 +137,10 @@ export function normalizeAppData(raw: Partial<AppData> | null | undefined): AppD
     dailyActivity:
       raw.dailyActivity && typeof raw.dailyActivity === 'object' ? raw.dailyActivity : {},
     settings: {
-      theme: raw.settings?.theme === 'dark' || raw.settings?.theme === 'light'
-        ? raw.settings.theme
-        : defaults.settings.theme,
+      theme:
+        raw.settings?.theme === 'dark' || raw.settings?.theme === 'light'
+          ? raw.settings.theme
+          : defaults.settings.theme,
       accent: raw.settings?.accent === 'en-GB' ? 'en-GB' : 'en-US',
       autoSpeak: Boolean(raw.settings?.autoSpeak),
       weeklyPreference:
@@ -121,6 +149,21 @@ export function normalizeAppData(raw: Partial<AppData> | null | undefined): AppD
         raw.settings?.weeklyPreference === 'mixed'
           ? raw.settings.weeklyPreference
           : 'mixed',
+      swipeEnabled: Boolean(raw.settings?.swipeEnabled),
+      shuffleOrder:
+        typeof raw.settings?.shuffleOrder === 'boolean' ? raw.settings.shuffleOrder : true,
+      autoPlayDelaySec:
+        typeof raw.settings?.autoPlayDelaySec === 'number' &&
+        raw.settings.autoPlayDelaySec >= 0.5 &&
+        raw.settings.autoPlayDelaySec <= 8
+          ? raw.settings.autoPlayDelaySec
+          : 2,
+      autoPlayRate:
+        typeof raw.settings?.autoPlayRate === 'number' &&
+        raw.settings.autoPlayRate >= 0.6 &&
+        raw.settings.autoPlayRate <= 1.5
+          ? raw.settings.autoPlayRate
+          : 0.94,
     },
     rankProfile: {
       rp: typeof raw.rankProfile?.rp === 'number' ? Math.max(0, raw.rankProfile.rp) : 0,
@@ -166,10 +209,6 @@ export function saveLocalAppData(data: AppData): void {
   }
 }
 
-/**
- * Strip undefined values recursively before writing to Firestore,
- * because Firestore rejects fields with value `undefined`.
- */
 function stripUndefined<T>(obj: T): T {
   return JSON.parse(JSON.stringify(obj)) as T;
 }

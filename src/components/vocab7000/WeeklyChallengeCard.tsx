@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import {
   Award,
   CheckCircle2,
+  Headphones,
   History,
   Keyboard,
   Layers,
@@ -199,6 +200,14 @@ export const WeeklyChallengeCard: React.FC<WeeklyChallengeCardProps> = ({ compac
             >
               <Keyboard className="h-3.5 w-3.5 text-teal-500" />
               打字填空
+            </button>
+            <button
+              type="button"
+              onClick={() => launchMode('audio-autoplay')}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-teal-200 bg-teal-50 px-3 py-2 text-xs font-bold text-teal-700 transition hover:bg-teal-100 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-300"
+            >
+              <Headphones className="h-3.5 w-3.5" />
+              聽力連播
             </button>
           </div>
         </div>

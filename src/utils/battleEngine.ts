@@ -1,15 +1,14 @@
 import rawL4 from '../data/vocabBattleL4.json';
 import rawL5L6 from '../data/vocabL5L6.json';
-import type { BattleDirection, BattleModeType, BattleWord, RawVocabL5L6 } from '../types';
-import { shuffleArray } from './quizHelpers';
-
-interface RawL4Item {
-  word: string;
-  level: 4;
-  phonetic: string;
-  pos: string;
-  meaning: string;
-}
+import type {
+  BattleDifficulty,
+  BattleDirection,
+  BattleModeType,
+  BattleWord,
+  RawVocabItem,
+  VocabWord,
+} from '../types';
+import { createClozeSentence, shuffleArray } from './quizHelpers';
 
 /**
  * Combined 4000–5000 vocabulary pool (Taiwan CEEC Level 4 + Level 5)
@@ -19,7 +18,7 @@ export const BATTLE_VOCAB_4000_5000: BattleWord[] = (() => {
   const seen = new Set<string>();
   const result: BattleWord[] = [];
 
-  for (const item of rawL4 as RawL4Item[]) {
+  for (const item of rawL4 as RawVocabItem[]) {
     const key = item.word.trim().toLowerCase();
     if (seen.has(key)) continue;
     seen.add(key);
@@ -27,13 +26,16 @@ export const BATTLE_VOCAB_4000_5000: BattleWord[] = (() => {
       id: `battle-l4-${key.replace(/[^a-z0-9]/g, '')}`,
       word: item.word,
       level: 4,
-      phonetic: item.phonetic,
+      phonetic: item.phonetic ?? '',
       pos: item.pos,
       meaning: item.meaning,
+      example: item.example,
+      exampleZh: item.exampleZh,
+      note: item.note,
     });
   }
 
-  for (const item of (rawL5L6 as RawVocabL5L6[]).filter((w) => w.level === 5)) {
+  for (const item of (rawL5L6 as RawVocabItem[]).filter((w) => w.level === 5)) {
     const key = item.word.trim().toLowerCase();
     if (seen.has(key)) continue;
     seen.add(key);
@@ -44,11 +46,29 @@ export const BATTLE_VOCAB_4000_5000: BattleWord[] = (() => {
       phonetic: item.phonetic ?? '',
       pos: item.pos,
       meaning: item.meaning,
+      example: item.example,
+      exampleZh: item.exampleZh,
+      note: item.note,
     });
   }
 
   return result;
 })();
+
+export function vocabWordsToBattleWords(words: VocabWord[]): BattleWord[] {
+  return words.map((w) => ({
+    id: w.id,
+    word: w.word,
+    level: w.level ?? 5,
+    phonetic: w.phonetic ?? '',
+    pos: w.pos,
+    meaning: w.meaning,
+    example: w.example,
+    exampleZh: w.exampleZh,
+    note: w.note,
+    sourceWordId: w.id,
+  }));
+}
 
 export interface RankTier {
   id: string;
@@ -179,10 +199,54 @@ export interface DamageCalculation {
 }
 
 /**
- * Core battle damage engine:
- * - Faster answer => higher speed multiplier (up to 2.0x CRITICAL)
- * - More total correct answers in match => permanent stacking multiplier (+12% per correct, infinite!)
- * - Higher consecutive combo streak => escalating combo multiplier (+25% per streak, up to 5.0x!)
+ * HP-limit battle damage (calibrated for 100–200 HP tactical duels):
+ * - Base 12 HP + speed bonus (up to +7 HP) + combo bonus (up to +9 HP)
+ */
+export function calculateHpBattleDamage(
+  responseMs: number,
+  newCombo: number
+): DamageCalculation {
+  const sec = Math.max(0.1, responseMs / 1000);
+  let speedBonus = 0;
+  let speedMultiplier = 1.0;
+  let speedTag = '命中';
+  let isCrit = false;
+
+  if (sec <= 2.2) {
+    speedBonus = 7;
+    speedMultiplier = 1.6;
+    speedTag = '極速暴擊';
+    isCrit = true;
+  } else if (sec <= 4.0) {
+    speedBonus = 4;
+    speedMultiplier = 1.35;
+    speedTag = '迅捷連擊';
+    isCrit = newCombo >= 3;
+  } else if (sec <= 6.5) {
+    speedBonus = 2;
+    speedMultiplier = 1.15;
+    speedTag = '精準打擊';
+  }
+
+  const comboBonus = Math.min(10, Math.max(0, (newCombo - 1) * 2));
+  if (newCombo >= 4) {
+    isCrit = true;
+    speedTag = `${newCombo} 連暴擊`;
+  }
+
+  const damage = 12 + speedBonus + comboBonus;
+  return {
+    damage,
+    speedMultiplier,
+    totalCorrectMultiplier: 1,
+    comboMultiplier: Number((1 + comboBonus / 12).toFixed(2)),
+    speedTag,
+    isCrit,
+  };
+}
+
+/**
+ * Endless Brawl / Endless Ranked damage engine (infinite scaling)
  */
 export function calculateBattleDamage(
   responseMs: number,
@@ -224,6 +288,58 @@ export function calculateBattleDamage(
   };
 }
 
+export interface AiDifficultyConfig {
+  id: BattleDifficulty;
+  name: string;
+  subtitle: string;
+  enemyName: string;
+  enemyHpMultiplier: number;
+  aiIntervalMs: number;
+  aiAccuracy: number;
+  aiDamage: number;
+  counterDamage: number;
+  rpBonus: number;
+}
+
+export const AI_DIFFICULTY_CONFIGS: Record<BattleDifficulty, AiDifficultyConfig> = {
+  easy: {
+    id: 'easy',
+    name: '初級學徒 AI',
+    subtitle: '適合暖身熟悉題感',
+    enemyName: '青銅詞彙學徒',
+    enemyHpMultiplier: 1.0,
+    aiIntervalMs: 7600,
+    aiAccuracy: 0.62,
+    aiDamage: 10,
+    counterDamage: 10,
+    rpBonus: 18,
+  },
+  medium: {
+    id: 'medium',
+    name: '中級詞師 AI',
+    subtitle: '標準節奏實力對決',
+    enemyName: '冰霜詞彙騎士',
+    enemyHpMultiplier: 1.0,
+    aiIntervalMs: 5400,
+    aiAccuracy: 0.78,
+    aiDamage: 13,
+    counterDamage: 14,
+    rpBonus: 32,
+  },
+  boss: {
+    id: 'boss',
+    name: '極光魔王 AI',
+    subtitle: '高血量高速壓迫挑戰',
+    enemyName: '極光詞彙大魔王',
+    enemyHpMultiplier: 1.5,
+    aiIntervalMs: 3900,
+    aiAccuracy: 0.88,
+    aiDamage: 16,
+    counterDamage: 18,
+    rpBonus: 55,
+  },
+};
+
 export function calculateRankRpDelta(params: {
   mode: BattleModeType;
   result: 'win' | 'loss' | 'completed';
@@ -231,11 +347,18 @@ export function calculateRankRpDelta(params: {
   correctCount: number;
   maxCombo: number;
   totalDamage: number;
-  placement?: number; // 1-indexed for multiplayer
+  placement?: number;
   playerCount?: number;
 }): number {
   const { mode, result, currentRp, correctCount, maxCombo, totalDamage, placement, playerCount } =
     params;
+
+  if (mode === 'solo-hp') {
+    if (result === 'win') {
+      return 24 + Math.min(24, maxCombo * 3) + Math.min(18, Math.floor(correctCount * 1.5));
+    }
+    return currentRp < 300 ? Math.max(3, Math.floor(correctCount * 0.5)) : -5;
+  }
 
   if (mode === 'endless-ranked') {
     if (correctCount === 0) return 0;
@@ -260,12 +383,11 @@ export function calculateRankRpDelta(params: {
 
   // 1v1 duel
   if (result === 'win') {
-    const comboBonus = Math.min(20, Math.floor(maxCombo * 1.5));
-    const dmgBonus = Math.min(15, Math.floor(totalDamage / 3000));
+    const comboBonus = Math.min(20, Math.floor(maxCombo * 2));
+    const dmgBonus = Math.min(15, Math.floor(totalDamage / 40));
     return 35 + comboBonus + dmgBonus;
   }
 
-  // Loss protection for lower tiers so students stay motivated
   if (currentRp < 300) return Math.min(12, Math.max(4, Math.floor(correctCount * 0.6)));
   if (currentRp < 700) return -6;
   return -14;
@@ -274,21 +396,29 @@ export function calculateRankRpDelta(params: {
 export interface BattleQuestion {
   target: BattleWord;
   options: BattleWord[];
-  direction: 'en-to-zh' | 'zh-to-en';
+  direction: 'en-to-zh' | 'zh-to-en' | 'cloze';
+  clozeSentence?: string;
 }
 
 export function generateBattleQuestion(
   directionPref: BattleDirection,
-  recentWordIds: string[] = []
+  recentWordIds: string[] = [],
+  customPool?: BattleWord[],
+  allowCloze = true
 ): BattleQuestion {
+  const sourcePool =
+    customPool && customPool.length >= 4 ? customPool : BATTLE_VOCAB_4000_5000;
+  const distractorPool =
+    customPool && customPool.length >= 8 ? customPool : BATTLE_VOCAB_4000_5000;
+
   const recentSet = new Set(recentWordIds.slice(-24));
-  const candidates = BATTLE_VOCAB_4000_5000.filter((w) => !recentSet.has(w.id));
-  const pool = candidates.length > 0 ? candidates : BATTLE_VOCAB_4000_5000;
+  const candidates = sourcePool.filter((w) => !recentSet.has(w.id));
+  const pool = candidates.length > 0 ? candidates : sourcePool;
   const target = pool[Math.floor(Math.random() * pool.length)];
 
   const targetPos = target.pos.split('/')[0].trim().toLowerCase();
-  const others = BATTLE_VOCAB_4000_5000.filter(
-    (w) => w.id !== target.id && w.meaning !== target.meaning
+  const others = distractorPool.filter(
+    (w) => w.id !== target.id && w.word.toLowerCase() !== target.word.toLowerCase() && w.meaning !== target.meaning
   );
   const samePos = shuffleArray(others.filter((w) => w.pos.toLowerCase().includes(targetPos)));
   const diffPos = shuffleArray(others.filter((w) => !w.pos.toLowerCase().includes(targetPos)));
@@ -303,9 +433,22 @@ export function generateBattleQuestion(
     }
   }
 
+  // Try sentence cloze if allowed & target has an example sentence
+  if (allowCloze && target.example) {
+    const cloze = createClozeSentence(target.word, target.example);
+    if (cloze.hasCloze && Math.random() < 0.42) {
+      return {
+        target,
+        options: shuffleArray([target, ...distractors]),
+        direction: 'cloze',
+        clozeSentence: cloze.sentence,
+      };
+    }
+  }
+
   const direction: 'en-to-zh' | 'zh-to-en' =
     directionPref === 'mixed'
-      ? Math.random() < 0.6
+      ? Math.random() < 0.62
         ? 'en-to-zh'
         : 'zh-to-en'
       : directionPref;

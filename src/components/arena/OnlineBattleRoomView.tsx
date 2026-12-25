@@ -2,10 +2,12 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   ArrowLeft,
   Check,
+  Clock,
   Copy,
   Crown,
   Flame,
   Flag,
+  Link2,
   Play,
   ShieldAlert,
   Swords,
@@ -22,6 +24,7 @@ import {
 import type { BattleRoom } from '../../types';
 import {
   calculateBattleDamage,
+  calculateHpBattleDamage,
   generateBattleQuestion,
   getRankTier,
   type BattleQuestion,
@@ -36,16 +39,19 @@ interface OnlineBattleRoomViewProps {
   onExit: () => void;
 }
 
+const HP_TURN_LIMIT_MS = 10_000;
+
 export const OnlineBattleRoomView: React.FC<OnlineBattleRoomViewProps> = ({
   roomCode,
   myUid,
   onExit,
 }) => {
-  const { recordBattleResult, pushToast } = useApp();
+  const { recordBattleResult, recordBattleMistakeByWord, setIsImmersiveMode, pushToast } = useApp();
 
   const [room, setRoom] = useState<BattleRoom | null>(null);
   const [roomError, setRoomError] = useState<string | null>(null);
   const [copiedCode, setCopiedCode] = useState(false);
+  const [copiedLink, setCopiedLink] = useState(false);
 
   const [question, setQuestion] = useState<BattleQuestion | null>(null);
   const [recentIds, setRecentIds] = useState<string[]>([]);
@@ -67,7 +73,17 @@ export const OnlineBattleRoomView: React.FC<OnlineBattleRoomViewProps> = ({
 
   const hasClaimedRef = useRef(false);
 
-  // Subscribe to Firestore room real-time updates
+  // Full-screen immersive mode while in online battle room
+  useEffect(() => {
+    setIsImmersiveMode(true);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      setIsImmersiveMode(false);
+      document.body.style.overflow = prev;
+    };
+  }, [setIsImmersiveMode]);
+
   useEffect(() => {
     const unsub = subscribeBattleRoom(
       roomCode,
@@ -86,25 +102,17 @@ export const OnlineBattleRoomView: React.FC<OnlineBattleRoomViewProps> = ({
     return () => unsub();
   }, [roomCode]);
 
-  // Initialize first question when room transitions to playing
+  const isHpMode = room?.rule === 'hp-ko';
+
   useEffect(() => {
     if (room?.status === 'playing' && !question) {
-      const firstQ = generateBattleQuestion(room.direction, []);
+      const firstQ = generateBattleQuestion(room.direction, [], undefined, true);
       setQuestion(firstQ);
       setRecentIds([firstQ.target.id]);
       setQuestionStartMs(Date.now());
       setElapsedMs(0);
     }
   }, [room?.status, room?.direction, question]);
-
-  // Live speed gauge timer
-  useEffect(() => {
-    if (room?.status !== 'playing' || lockedOptionId !== null) return;
-    const id = window.setInterval(() => {
-      setElapsedMs(Date.now() - questionStartMs);
-    }, 80);
-    return () => window.clearInterval(id);
-  }, [room?.status, lockedOptionId, questionStartMs]);
 
   const sortedPlayers = useMemo(() => {
     if (!room) return [];
@@ -119,7 +127,6 @@ export const OnlineBattleRoomView: React.FC<OnlineBattleRoomViewProps> = ({
   const myPlayer = room?.players[myUid];
   const isHost = room?.hostUid === myUid;
 
-  // Automatically record ranked RP once when room finishes
   useEffect(() => {
     if (!room || room.status !== 'finished' || !myPlayer || hasClaimedRef.current) return;
     hasClaimedRef.current = true;
@@ -158,10 +165,22 @@ export const OnlineBattleRoomView: React.FC<OnlineBattleRoomViewProps> = ({
     try {
       await navigator.clipboard.writeText(roomCode);
       setCopiedCode(true);
-      pushToast(`已複製房間代碼 ${roomCode}，快傳給同學加入！`, 'success');
+      pushToast(`已複製房間代碼 ${roomCode}！`, 'success');
       window.setTimeout(() => setCopiedCode(false), 2400);
     } catch {
       pushToast(`房間代碼：${roomCode}`, 'info');
+    }
+  };
+
+  const handleCopyInviteLink = async () => {
+    const inviteUrl = `${window.location.origin}${window.location.pathname}?room=${roomCode}`;
+    try {
+      await navigator.clipboard.writeText(inviteUrl);
+      setCopiedLink(true);
+      pushToast('已複製好友邀請連結！對方點開即可自動填入房號加入。', 'success');
+      window.setTimeout(() => setCopiedLink(false), 2400);
+    } catch {
+      pushToast(inviteUrl, 'info');
     }
   };
 
@@ -195,13 +214,17 @@ export const OnlineBattleRoomView: React.FC<OnlineBattleRoomViewProps> = ({
 
       let nextState = { ...myPlayer };
       let damageDealt = 0;
+      let selfDamage = 0;
       let eventPayload: BattleRoom['lastEvent'] = undefined;
 
       if (isCorrect) {
         const nextCorrect = myPlayer.correctCount + 1;
         const nextCombo = myPlayer.combo + 1;
         const nextMaxCombo = Math.max(myPlayer.maxCombo, nextCombo);
-        const dmg = calculateBattleDamage(responseMs, nextCorrect, nextCombo);
+        const dmg =
+          room.rule === 'hp-ko'
+            ? calculateHpBattleDamage(responseMs, nextCombo)
+            : calculateBattleDamage(responseMs, nextCorrect, nextCombo);
         damageDealt = dmg.damage;
 
         nextState = {
@@ -230,6 +253,7 @@ export const OnlineBattleRoomView: React.FC<OnlineBattleRoomViewProps> = ({
           answerText: `${question.target.word}（${question.target.meaning}）`,
         });
       } else {
+        selfDamage = room.rule === 'hp-ko' ? 12 : 0;
         nextState = {
           ...myPlayer,
           wrongCount: myPlayer.wrongCount + 1,
@@ -237,6 +261,7 @@ export const OnlineBattleRoomView: React.FC<OnlineBattleRoomViewProps> = ({
           lastDamage: 0,
           lastHitAt: Date.now(),
         };
+        recordBattleMistakeByWord(question.target.word);
         setLocalHitNote({
           isCorrect: false,
           answerText: `${question.target.word}（${question.target.meaning}）`,
@@ -249,15 +274,16 @@ export const OnlineBattleRoomView: React.FC<OnlineBattleRoomViewProps> = ({
           attackerUid: myUid,
           attackerState: nextState,
           damageDealt,
+          selfDamage,
           event: eventPayload,
         });
       } catch (err) {
         console.warn('[Battle] 同步出招失敗:', err);
       }
 
-      const delay = isCorrect ? 360 : 950;
+      const delay = isCorrect ? 380 : 950;
       window.setTimeout(() => {
-        const nextQ = generateBattleQuestion(room.direction, recentIds);
+        const nextQ = generateBattleQuestion(room.direction, recentIds, undefined, true);
         setQuestion(nextQ);
         setRecentIds((prev) => [...prev.slice(-24), nextQ.target.id]);
         setLockedOptionId(null);
@@ -265,8 +291,30 @@ export const OnlineBattleRoomView: React.FC<OnlineBattleRoomViewProps> = ({
         setElapsedMs(0);
       }, delay);
     },
-    [room, myPlayer, question, lockedOptionId, questionStartMs, myUid, recentIds]
+    [
+      room,
+      myPlayer,
+      question,
+      lockedOptionId,
+      questionStartMs,
+      myUid,
+      recentIds,
+      recordBattleMistakeByWord,
+    ]
   );
+
+  // Live speed / 10s HP countdown timer
+  useEffect(() => {
+    if (room?.status !== 'playing' || lockedOptionId !== null) return;
+    const id = window.setInterval(() => {
+      const nextElapsed = Date.now() - questionStartMs;
+      setElapsedMs(nextElapsed);
+      if (room.rule === 'hp-ko' && nextElapsed >= HP_TURN_LIMIT_MS) {
+        void handlePickOption('__TIMEOUT__');
+      }
+    }, 80);
+    return () => window.clearInterval(id);
+  }, [room?.status, room?.rule, lockedOptionId, questionStartMs, handlePickOption]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -283,23 +331,27 @@ export const OnlineBattleRoomView: React.FC<OnlineBattleRoomViewProps> = ({
 
   if (roomError) {
     return (
-      <div className="mx-auto max-w-lg rounded-2xl border border-rose-200 bg-white p-6 text-center dark:border-rose-900/60 dark:bg-[#111E33]">
-        <p className="text-sm font-bold text-rose-600 dark:text-rose-400">{roomError}</p>
-        <button
-          type="button"
-          onClick={onExit}
-          className="mt-4 rounded-xl bg-sky-600 px-4 py-2 text-sm font-semibold text-white"
-        >
-          返回對戰大廳
-        </button>
+      <div className="mx-auto flex h-[100dvh] max-w-lg items-center justify-center p-4">
+        <div className="w-full rounded-2xl border border-rose-200 bg-white p-6 text-center dark:border-rose-900/60 dark:bg-[#111E33]">
+          <p className="text-sm font-bold text-rose-600 dark:text-rose-400">{roomError}</p>
+          <button
+            type="button"
+            onClick={onExit}
+            className="mt-4 rounded-xl bg-sky-600 px-4 py-2 text-sm font-semibold text-white"
+          >
+            返回對戰大廳
+          </button>
+        </div>
       </div>
     );
   }
 
   if (!room) {
     return (
-      <div className="mx-auto max-w-lg rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500 dark:border-slate-800 dark:bg-[#111E33] dark:text-slate-400">
-        正在連線至房間 {roomCode}...
+      <div className="mx-auto flex h-[100dvh] max-w-lg items-center justify-center p-4">
+        <div className="w-full rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500 dark:border-slate-800 dark:bg-[#111E33] dark:text-slate-400">
+          正在連線至房間 {roomCode}...
+        </div>
       </div>
     );
   }
@@ -308,25 +360,27 @@ export const OnlineBattleRoomView: React.FC<OnlineBattleRoomViewProps> = ({
   if (room.status === 'waiting') {
     const canStart = sortedPlayers.length >= 2;
     return (
-      <div className="mx-auto max-w-xl space-y-5">
-        <button
-          type="button"
-          onClick={onExit}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          離開房間
-        </button>
+      <div className="mx-auto flex h-[100dvh] max-w-xl flex-col overflow-y-auto px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+        <div className="mb-3 shrink-0">
+          <button
+            type="button"
+            onClick={onExit}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            離開房間
+          </button>
+        </div>
 
         <div className="rounded-3xl border border-slate-200/90 bg-white p-6 text-center shadow-sm dark:border-slate-800 dark:bg-[#111E33]">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-50 px-3 py-1 text-xs font-bold text-sky-700 dark:bg-sky-950 dark:text-sky-300">
             <Swords className="h-3.5 w-3.5" />
             {room.mode === 'duel-1v1' ? '1v1 好友即時 PK' : `多人大亂鬥（最多 ${room.maxPlayers} 人）`} ·{' '}
-            {room.rule === 'endless' ? '無限激鬥制' : '3000 HP 死鬥制'}
+            {room.rule === 'hp-ko' ? `${room.initialHp} HP 死鬥制` : '無限激鬥制'}
           </span>
 
           <p className="mt-4 text-xs font-medium text-slate-500 dark:text-slate-400">
-            把這組房間代碼傳給同學，對方輸入即可加入！
+            把房號或專屬邀請連結傳給同學，對方點開就能直接加入！
           </p>
           <div className="mt-2 flex items-center justify-center gap-2">
             <span className="rounded-2xl border border-sky-200 bg-sky-50/70 px-6 py-3 font-mono text-3xl font-extrabold tracking-[0.22em] text-sky-700 dark:border-sky-800 dark:bg-sky-950/60 dark:text-sky-300">
@@ -336,11 +390,20 @@ export const OnlineBattleRoomView: React.FC<OnlineBattleRoomViewProps> = ({
               type="button"
               onClick={handleCopyCode}
               className="flex h-13 w-13 items-center justify-center rounded-2xl bg-sky-600 text-white shadow-xs transition hover:bg-sky-700"
-              title="複製房間碼"
+              title="複製房號"
             >
               {copiedCode ? <Check className="h-5 w-5" /> : <Copy className="h-5 w-5" />}
             </button>
           </div>
+
+          <button
+            type="button"
+            onClick={handleCopyInviteLink}
+            className="mt-3 inline-flex items-center gap-1.5 rounded-xl border border-teal-200 bg-teal-50 px-4 py-2 text-xs font-bold text-teal-700 transition hover:bg-teal-100 dark:border-teal-800 dark:bg-teal-950/50 dark:text-teal-300"
+          >
+            {copiedLink ? <Check className="h-3.5 w-3.5" /> : <Link2 className="h-3.5 w-3.5" />}
+            {copiedLink ? '已複製邀請連結！' : '一鍵複製好友邀請連結'}
+          </button>
 
           {/* Joined Players */}
           <div className="mt-6 text-left">
@@ -349,7 +412,7 @@ export const OnlineBattleRoomView: React.FC<OnlineBattleRoomViewProps> = ({
                 <Users className="h-4 w-4 text-sky-500" />
                 已加入玩家 ({sortedPlayers.length} / {room.maxPlayers})
               </span>
-              <span>範圍：4000–5000 單</span>
+              <span>即時 HP 同步</span>
             </h3>
 
             <div className="space-y-2">
@@ -421,30 +484,30 @@ export const OnlineBattleRoomView: React.FC<OnlineBattleRoomViewProps> = ({
   if (room.status === 'finished') {
     const winner = sortedPlayers[0];
     return (
-      <div className="mx-auto max-w-2xl space-y-5">
-        <div className="rounded-3xl border border-slate-200/90 bg-white p-6 text-center shadow-sm dark:border-slate-800 dark:bg-[#111E33]">
+      <div className="mx-auto flex h-[100dvh] max-w-2xl flex-col overflow-y-auto px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+        <div className="my-auto rounded-3xl border border-slate-200/90 bg-white p-6 text-center shadow-sm dark:border-slate-800 dark:bg-[#111E33]">
           <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-600 to-teal-500 text-white shadow-md">
             <Crown className="h-7 w-7" />
           </div>
           <p className="text-xs font-bold tracking-wide text-sky-600 uppercase dark:text-sky-400">
-            對戰結束 · 4000–5000 單即時戰報
+            對戰結束 · 即時戰報
           </p>
           <h2 className="mt-1 text-2xl font-extrabold text-slate-900 dark:text-white">
             {winner ? `🏆 ${winner.displayName} 奪得本場冠軍！` : '本場對戰已結算'}
           </h2>
 
           {claimedResult && (
-            <div className="mt-4 inline-flex items-center gap-2 rounded-2xl border border-sky-200 bg-sky-50 px-4 py-2 text-sm font-bold text-sky-700 dark:border-sky-800 dark:bg-sky-950/60 dark:text-sky-300">
+            <div className="mt-4 inline-flex flex-wrap items-center justify-center gap-2 rounded-2xl border border-sky-200 bg-sky-50 px-4 py-2 text-sm font-bold text-sky-700 dark:border-sky-800 dark:bg-sky-950/60 dark:text-sky-300">
               <span>第 {claimedResult.placement} 名</span>
               <span>·</span>
               <span>
-                排位積分 {claimedResult.rpDelta >= 0 ? `+${claimedResult.rpDelta}` : claimedResult.rpDelta} RP
+                排位積分{' '}
+                {claimedResult.rpDelta >= 0 ? `+${claimedResult.rpDelta}` : claimedResult.rpDelta} RP
               </span>
               <span>（總分 {claimedResult.newRp} RP）</span>
             </div>
           )}
 
-          {/* Standings */}
           <div className="mt-6 space-y-2.5 text-left">
             {sortedPlayers.map((p, idx) => (
               <div
@@ -473,7 +536,9 @@ export const OnlineBattleRoomView: React.FC<OnlineBattleRoomViewProps> = ({
                     {p.totalDamage.toLocaleString()} DMG
                   </p>
                   {room.rule === 'hp-ko' && (
-                    <p className="text-[11px] text-slate-400">剩餘 {p.hp} HP</p>
+                    <p className="text-[11px] text-slate-400">
+                      剩餘 {p.hp} / {p.maxHp} HP
+                    </p>
                   )}
                 </div>
               </div>
@@ -492,21 +557,23 @@ export const OnlineBattleRoomView: React.FC<OnlineBattleRoomViewProps> = ({
     );
   }
 
-  // PLAYING STATE
+  // PLAYING STATE (Full-Screen Immersive)
+  const remainingMs = Math.max(0, HP_TURN_LIMIT_MS - elapsedMs);
+  const timerPct = Math.round((remainingMs / HP_TURN_LIMIT_MS) * 100);
   const sec = elapsedMs / 1000;
   const speedTag =
-    sec <= 1.6 ? '⚡ 2.0x 極速' : sec <= 2.8 ? '💨 1.65x 迅捷' : sec <= 4.5 ? '🎯 1.3x' : '1.0x';
+    sec <= 2.2 ? '⚡ 極速暴擊' : sec <= 4.0 ? '💨 迅捷連擊' : '🎯 精準命中';
 
   return (
-    <div className="mx-auto max-w-3xl space-y-4">
+    <div className="mx-auto flex h-[100dvh] w-full max-w-3xl flex-col gap-3 overflow-hidden px-3.5 pt-[max(0.625rem,env(safe-area-inset-top))] pb-[max(0.875rem,env(safe-area-inset-bottom))] sm:px-6 sm:pt-4 sm:pb-5">
       {/* Header Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <span className="rounded-xl bg-sky-100 px-3 py-1 font-mono text-xs font-bold text-sky-800 dark:bg-sky-950 dark:text-sky-300">
+          <span className="rounded-xl bg-sky-100 px-2.5 py-1 font-mono text-xs font-bold text-sky-800 dark:bg-sky-950 dark:text-sky-300">
             房號 {room.roomCode}
           </span>
           <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-            {room.rule === 'endless' ? '無限激鬥（答越多越痛）' : '3000 HP 死鬥制'}
+            {isHpMode ? `${room.initialHp} HP 制對決` : '無限激鬥制'}
           </span>
         </div>
 
@@ -515,10 +582,10 @@ export const OnlineBattleRoomView: React.FC<OnlineBattleRoomViewProps> = ({
             <button
               type="button"
               onClick={handleEndMatch}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-teal-600 px-3.5 py-1.5 text-xs font-bold text-white transition hover:bg-teal-700"
+              className="inline-flex items-center gap-1 rounded-xl bg-teal-600 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-teal-700"
             >
               <Flag className="h-3.5 w-3.5" />
-              結束並結算排位
+              結算
             </button>
           )}
           <button
@@ -531,55 +598,81 @@ export const OnlineBattleRoomView: React.FC<OnlineBattleRoomViewProps> = ({
         </div>
       </div>
 
-      {/* 2.5D Animated Battle Stage (1v1 Duel or Multiplayer Brawl) */}
-      {room.mode === 'duel-1v1' && myPlayer ? (
-        <BattleStageVisual
-          variant="duel-1v1"
-          leftPlayer={myPlayer}
-          rightPlayer={sortedPlayers.find((p) => p.uid !== myUid)}
-          showHp={room.rule === 'hp-ko'}
-          lastEvent={room.lastEvent}
-        />
-      ) : (
-        <BattleStageVisual
-          variant="brawl"
-          players={sortedPlayers}
-          myUid={myUid}
-          lastEvent={room.lastEvent}
-        />
-      )}
-
-      {/* Speed Status Strip */}
-      <div className="flex items-center justify-between rounded-2xl border border-slate-200/90 bg-white px-4 py-2 text-xs shadow-xs dark:border-slate-800 dark:bg-[#111E33]">
-        <span className="flex items-center gap-1.5 font-semibold text-slate-600 dark:text-slate-300">
-          <Zap className="h-3.5 w-3.5 text-sky-500" />
-          你的連擊：
-          <strong className="inline-flex items-center gap-0.5 text-teal-600 dark:text-teal-400">
-            <Flame className="h-3.5 w-3.5" />
-            {myPlayer?.combo ?? 0}
-          </strong>
-          <span className="text-slate-400">·</span>
-          累計答對 <strong className="text-slate-900 dark:text-white">{myPlayer?.correctCount ?? 0}</strong> 題
-        </span>
-        <span className="font-mono font-bold text-sky-600 dark:text-sky-400">
-          {sec.toFixed(1)}s · {speedTag}
-        </span>
+      {/* 2.5D Animated Battle Stage */}
+      <div className="shrink-0">
+        {room.mode === 'duel-1v1' && myPlayer ? (
+          <BattleStageVisual
+            variant="duel-1v1"
+            leftPlayer={myPlayer}
+            rightPlayer={sortedPlayers.find((p) => p.uid !== myUid)}
+            showHp={isHpMode}
+            lastEvent={room.lastEvent}
+          />
+        ) : (
+          <BattleStageVisual
+            variant="brawl"
+            players={sortedPlayers}
+            myUid={myUid}
+            lastEvent={room.lastEvent}
+          />
+        )}
       </div>
 
       {/* Question Card */}
       {question && (
-        <div className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#111E33]">
-          <div className="text-center">
+        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain rounded-3xl border border-slate-200/90 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#111E33]">
+          <div className="mb-3 shrink-0">
+            <div className="mb-1 flex items-center justify-between text-xs font-bold">
+              <span className="flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
+                <Zap className="h-3.5 w-3.5 text-sky-500" />
+                連擊{' '}
+                <strong className="inline-flex items-center gap-0.5 text-teal-600 dark:text-teal-400">
+                  <Flame className="h-3.5 w-3.5" />
+                  {myPlayer?.combo ?? 0}
+                </strong>
+              </span>
+              {isHpMode ? (
+                <span
+                  className={`inline-flex items-center gap-1 font-mono ${
+                    remainingMs <= 3000 ? 'animate-pulse text-rose-600' : 'text-sky-600 dark:text-sky-400'
+                  }`}
+                >
+                  <Clock className="h-3.5 w-3.5" />
+                  {(remainingMs / 1000).toFixed(1)}s
+                </span>
+              ) : (
+                <span className="font-mono text-sky-600 dark:text-sky-400">
+                  {sec.toFixed(1)}s · {speedTag}
+                </span>
+              )}
+            </div>
+            {isHpMode && (
+              <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+                <div
+                  className={`h-full rounded-full transition-all duration-100 ${
+                    remainingMs <= 3000 ? 'bg-rose-500' : 'bg-gradient-to-r from-sky-500 to-teal-400'
+                  }`}
+                  style={{ width: `${timerPct}%` }}
+                />
+              </div>
+            )}
+          </div>
+
+          <div className="my-auto text-center">
             <div className="flex items-center justify-center gap-2">
               <span className="rounded-md bg-sky-100 px-2 py-0.5 text-[11px] font-bold text-sky-700 dark:bg-sky-950 dark:text-sky-300">
-                Level {question.target.level}
+                L{question.target.level}
               </span>
               <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
                 {question.target.pos}
               </span>
             </div>
 
-            {question.direction === 'en-to-zh' ? (
+            {question.direction === 'cloze' && question.clozeSentence ? (
+              <p className="mt-3 text-base leading-relaxed font-extrabold text-slate-900 sm:text-xl dark:text-white">
+                {question.clozeSentence}
+              </p>
+            ) : question.direction === 'en-to-zh' ? (
               <div className="mt-3 flex flex-col items-center">
                 <h2 className="text-3xl font-extrabold text-slate-900 sm:text-4xl dark:text-white">
                   {question.target.word}
@@ -598,7 +691,7 @@ export const OnlineBattleRoomView: React.FC<OnlineBattleRoomViewProps> = ({
             )}
           </div>
 
-          <div className="mt-6 grid gap-2.5 sm:grid-cols-2">
+          <div className="mt-5 grid shrink-0 gap-2.5 sm:grid-cols-2">
             {question.options.map((opt, idx) => {
               const isTarget = opt.id === question.target.id;
               const isPicked = lockedOptionId === opt.id;
@@ -636,9 +729,10 @@ export const OnlineBattleRoomView: React.FC<OnlineBattleRoomViewProps> = ({
           </div>
 
           {localHitNote && !localHitNote.isCorrect && (
-            <p className="mt-3 flex items-center justify-center gap-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400">
+            <p className="mt-2.5 flex shrink-0 items-center justify-center gap-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400">
               <ShieldAlert className="h-3.5 w-3.5" />
-              答錯連擊歸零！正解：{localHitNote.answerText}
+              {isHpMode ? '受到 -12 HP 反擊！' : '連擊歸零！'}正解：{localHitNote.answerText}
+              （已收錄錯題本）
             </p>
           )}
         </div>

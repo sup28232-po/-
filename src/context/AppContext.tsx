@@ -1,4 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import rawVocabL1L3 from '../data/vocabL1L3.json';
+import rawVocabL4 from '../data/vocabBattleL4.json';
 import rawVocabL5L6 from '../data/vocabL5L6.json';
 import {
   consumeRedirectLoginResult,
@@ -26,11 +28,15 @@ import type {
   AppTab,
   BattleModeType,
   Deck,
-  RawVocabL5L6,
+  MistakeEntry,
+  NotesSubTab,
+  RawVocabItem,
+  SrsRating,
   StudyMode,
   StudyScope,
   ToastMessage,
   UserSettings,
+  VocabLevel,
   VocabWord,
   WeeklyChallengeRecord,
   WeeklyPreference,
@@ -41,8 +47,10 @@ import { formatLocalDate, getWeekInfo } from '../utils/date';
 import { getMasteryLevel } from '../utils/mastery';
 import type { ParsedImportWord } from '../utils/importParser';
 import { shuffleArray } from '../utils/quizHelpers';
+import { calculateNextSrs, getDueSrsWords } from '../utils/srs';
 
-const BUILTIN_VOCAB_7000: VocabWord[] = (rawVocabL5L6 as RawVocabL5L6[]).map((item, idx) => ({
+// Preserve EXACT legacy IDs for L5/L6 so existing users' progress, mistakes & weekly challenges never break
+const BUILTIN_L5_L6: VocabWord[] = (rawVocabL5L6 as RawVocabItem[]).map((item, idx) => ({
   id: `v7000-l${item.level}-${item.word.toLowerCase().replace(/[^a-z0-9]/g, '')}-${idx}`,
   word: item.word,
   phonetic: item.phonetic ?? '',
@@ -56,12 +64,44 @@ const BUILTIN_VOCAB_7000: VocabWord[] = (rawVocabL5L6 as RawVocabL5L6[]).map((it
   createdAt: idx + 1,
 }));
 
+const BUILTIN_L4: VocabWord[] = (rawVocabL4 as RawVocabItem[]).map((item, idx) => ({
+  id: `v7000-l4-${item.word.toLowerCase().replace(/[^a-z0-9]/g, '')}-${idx}`,
+  word: item.word,
+  phonetic: item.phonetic ?? '',
+  pos: item.pos,
+  meaning: item.meaning,
+  example: item.example ?? '',
+  exampleZh: item.exampleZh ?? '',
+  note: item.note ?? '',
+  source: 'vocab7000',
+  level: 4,
+  createdAt: 10000 + idx,
+}));
+
+const BUILTIN_L1_L3: VocabWord[] = (rawVocabL1L3 as RawVocabItem[]).map((item, idx) => ({
+  id: `v7000-l${item.level}-${item.word.toLowerCase().replace(/[^a-z0-9]/g, '')}-${idx}`,
+  word: item.word,
+  phonetic: item.phonetic ?? '',
+  pos: item.pos,
+  meaning: item.meaning,
+  example: item.example ?? '',
+  exampleZh: item.exampleZh ?? '',
+  note: item.note ?? '',
+  source: 'vocab7000',
+  level: item.level,
+  createdAt: 20000 + idx,
+}));
+
+const BUILTIN_VOCAB_7000: VocabWord[] = [...BUILTIN_L1_L3, ...BUILTIN_L4, ...BUILTIN_L5_L6];
+
 export type SyncStatus = 'local' | 'syncing' | 'synced' | 'error';
 
 export interface ActiveStudySession {
   mode: StudyMode;
   scope: StudyScope;
   sessionKey: number;
+  limit?: number;
+  isRetryRound?: boolean;
 }
 
 interface AppContextValue {
@@ -76,16 +116,29 @@ interface AppContextValue {
   syncError: string | null;
   activeTab: AppTab;
   setActiveTab: (tab: AppTab) => void;
+  notesSubTab: NotesSubTab;
+  setNotesSubTab: (sub: NotesSubTab) => void;
+  vocab7000LevelFilter: 'all' | VocabLevel;
+  setVocab7000LevelFilter: (level: 'all' | VocabLevel) => void;
+  openVocab7000Level: (level: 'all' | VocabLevel) => void;
   activeStudySession: ActiveStudySession | null;
-  startStudySession: (mode: StudyMode, scope: StudyScope) => void;
+  startStudySession: (
+    mode: StudyMode,
+    scope: StudyScope,
+    options?: { limit?: number; isRetryRound?: boolean }
+  ) => void;
   exitStudySession: () => void;
   isImmersiveMode: boolean;
   setIsImmersiveMode: (active: boolean) => void;
+  pendingRoomCode: string | null;
+  clearPendingRoomCode: () => void;
   // Vocabulary pools
   builtinVocab7000: VocabWord[];
   vocab7000Words: VocabWord[];
   allWords: VocabWord[];
   wordMap: Map<string, VocabWord>;
+  wordByLowerMap: Map<string, VocabWord>;
+  dueSrsWords: VocabWord[];
   getWordsForScope: (scope: StudyScope) => VocabWord[];
   // Auth & Sync
   loginWithGoogle: () => Promise<void>;
@@ -105,11 +158,18 @@ interface AppContextValue {
     words: ParsedImportWord[]
   ) => { added: number; skippedDuplicates: number };
   importExtraVocab7000: (words: VocabWord[]) => number;
-  // Learning & Mistakes
+  // Learning, SRS & Mistakes
   recordAnswer: (
     wordId: string,
-    isCorrect: boolean
+    isCorrect: boolean,
+    srsRating?: SrsRating
   ) => { graduatedCandidate: boolean; weeklyJustCompleted: boolean };
+  restoreWordSnapshot: (
+    wordId: string,
+    prevProgress: WordProgress | undefined,
+    prevMistake: MistakeEntry | undefined
+  ) => void;
+  recordBattleMistakeByWord: (wordText: string) => void;
   removeFromMistakes: (wordId: string) => void;
   // Weekly Challenge
   currentWeek: WeeklyChallengeRecord;
@@ -149,11 +209,12 @@ function pickWeeklyWords(
   excludeIds: Set<string> = new Set(),
   count = 10
 ): string[] {
+  // Weekly Challenge strictly focuses on L5 & L6 advanced vocabulary
   const filtered = pool.filter((w) => {
     if (excludeIds.has(w.id)) return false;
     if (preference === 'level5') return w.level === 5;
     if (preference === 'level6') return w.level === 6;
-    return true;
+    return w.level === 5 || w.level === 6;
   });
 
   const unmastered = filtered.filter((w) => getMasteryLevel(progress[w.id]) !== 'mastered');
@@ -167,7 +228,6 @@ function pickWeeklyWords(
     picked.push(...l5Unmastered.slice(0, half));
     picked.push(...l6Unmastered.slice(0, count - picked.length));
 
-    // Fill remainder if one bucket ran short
     const pickedSet = new Set(picked.map((w) => w.id));
     const remainder = shuffleArray([...unmastered, ...mastered]).filter((w) => !pickedSet.has(w.id));
     for (const w of remainder) {
@@ -210,6 +270,16 @@ function ensureCurrentWeek(data: AppData, vocab7000Pool: VocabWord[]): AppData {
   };
 }
 
+function readInitialRoomCodeFromUrl(): string | null {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get('room')?.trim().toUpperCase();
+    return code && code.length >= 4 && code.length <= 6 ? code : null;
+  } catch {
+    return null;
+  }
+}
+
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [data, setData] = useState<AppData>(() => {
     const loaded = loadLocalAppData();
@@ -217,15 +287,23 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return ensureCurrentWeek(loaded, initialPool);
   });
 
+  const [pendingRoomCode, setPendingRoomCode] = useState<string | null>(() =>
+    readInitialRoomCodeFromUrl()
+  );
+
   const [user, setUser] = useState<FirebaseUser | null>(null);
   const [authLoading, setAuthLoading] = useState<boolean>(isFirebaseReady);
   const [signingIn, setSigningIn] = useState<boolean>(false);
   const [loginStuck, setLoginStuck] = useState<boolean>(false);
   const inAppBrowserName = useMemo(() => detectInAppBrowser(), []);
   const stuckTimerRef = useRef<number | null>(null);
-  const [syncStatus, setSyncStatus] = useState<SyncStatus>(isFirebaseReady ? 'local' : 'local');
+  const [syncStatus, setSyncStatus] = useState<SyncStatus>('local');
   const [syncError, setSyncError] = useState<string | null>(null);
-  const [activeTab, setActiveTab] = useState<AppTab>('dashboard');
+  const [activeTab, setActiveTab] = useState<AppTab>(() =>
+    readInitialRoomCodeFromUrl() ? 'arena' : 'dashboard'
+  );
+  const [notesSubTab, setNotesSubTab] = useState<NotesSubTab>('custom');
+  const [vocab7000LevelFilter, setVocab7000LevelFilter] = useState<'all' | VocabLevel>('all');
   const [activeStudySession, setActiveStudySession] = useState<ActiveStudySession | null>(null);
   const [isImmersiveMode, setIsImmersiveMode] = useState<boolean>(false);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
@@ -234,6 +312,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const saveTimerRef = useRef<number | null>(null);
   const dataRef = useRef(data);
   dataRef.current = data;
+
+  const clearPendingRoomCode = useCallback(() => {
+    setPendingRoomCode(null);
+    try {
+      const url = new URL(window.location.href);
+      if (url.searchParams.has('room')) {
+        url.searchParams.delete('room');
+        window.history.replaceState({}, '', url.pathname + url.search);
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
 
   const pushToast = useCallback((message: string, type: ToastMessage['type'] = 'info') => {
     const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
@@ -247,7 +338,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setToasts((prev) => prev.filter((t) => t.id !== id));
   }, []);
 
-  // Apply dark/light class to <html>
   useEffect(() => {
     const root = document.documentElement;
     if (data.settings.theme === 'dark') {
@@ -257,7 +347,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   }, [data.settings.theme]);
 
-  // Persist to localStorage & debounced Cloud Firestore sync
   useEffect(() => {
     saveLocalAppData(data);
 
@@ -293,7 +382,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     };
   }, [data, user]);
 
-  // Handle redirect login return result on mount
   useEffect(() => {
     if (!isFirebaseReady) return;
     void consumeRedirectLoginResult().catch((err) => {
@@ -304,7 +392,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     });
   }, [pushToast]);
 
-  // Subscribe to Firebase Auth changes
   useEffect(() => {
     if (!isFirebaseReady) {
       setAuthLoading(false);
@@ -343,7 +430,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           setSyncError(null);
           pushToast(`歡迎回來，${nextUser.displayName || '同學'}！已同步雲端學習紀錄。`, 'success');
         } else {
-          // First time cloud user: upload current local progress to cloud
           await saveCloudAppData(nextUser.uid, dataRef.current);
           setSyncStatus('synced');
           setSyncError(null);
@@ -380,6 +466,23 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return map;
   }, [allWords]);
 
+  const wordByLowerMap = useMemo(() => {
+    const map = new Map<string, VocabWord>();
+    // Prefer custom words first, then vocab7000
+    for (const w of vocab7000Words) {
+      map.set(w.word.trim().toLowerCase(), w);
+    }
+    for (const w of data.customWords) {
+      map.set(w.word.trim().toLowerCase(), w);
+    }
+    return map;
+  }, [data.customWords, vocab7000Words]);
+
+  const dueSrsWords = useMemo(
+    () => getDueSrsWords(allWords, data.progress),
+    [allWords, data.progress]
+  );
+
   const currentWeek = useMemo(() => {
     const { weekKey, startDate, endDate } = getWeekInfo(new Date());
     const existing = data.weeklyChallenges[weekKey];
@@ -389,7 +492,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       startDate,
       endDate,
       preference: data.settings.weeklyPreference,
-      wordIds: pickWeeklyWords(vocab7000Words, data.progress, data.settings.weeklyPreference, new Set(), 10),
+      wordIds: pickWeeklyWords(
+        vocab7000Words,
+        data.progress,
+        data.settings.weeklyPreference,
+        new Set(),
+        10
+      ),
       completedWordIds: [],
     };
   }, [data.weeklyChallenges, data.progress, data.settings.weeklyPreference, vocab7000Words]);
@@ -410,18 +519,25 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             .sort((a, b) => b.wrongCount - a.wrongCount || b.lastWrongAt - a.lastWrongAt)
             .map((m) => wordMap.get(m.wordId))
             .filter((w): w is VocabWord => Boolean(w));
+        case 'srs-due':
+          return getDueSrsWords(allWords, data.progress);
         case 'vocab7000':
-          if (scope.level === 5) return vocab7000Words.filter((w) => w.level === 5);
-          if (scope.level === 6) return vocab7000Words.filter((w) => w.level === 6);
-          return [...vocab7000Words];
+          if (scope.level === 'all') return [...vocab7000Words];
+          return vocab7000Words.filter((w) => w.level === scope.level);
         case 'custom-list':
           return scope.wordIds
             .map((id) => wordMap.get(id))
             .filter((w): w is VocabWord => Boolean(w));
       }
     },
-    [data.customWords, data.mistakes, currentWeek.wordIds, vocab7000Words, wordMap]
+    [data.customWords, data.mistakes, data.progress, currentWeek.wordIds, vocab7000Words, allWords, wordMap]
   );
+
+  const openVocab7000Level = useCallback((level: 'all' | VocabLevel) => {
+    setVocab7000LevelFilter(level);
+    setNotesSubTab('vocab7000');
+    setActiveTab('notes');
+  }, []);
 
   const cancelLoginState = useCallback(() => {
     setSigningIn(false);
@@ -507,10 +623,22 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   }, [user, pushToast]);
 
-  const startStudySession = useCallback((mode: StudyMode, scope: StudyScope) => {
-    setActiveStudySession({ mode, scope, sessionKey: Date.now() });
-    setActiveTab('study');
-  }, []);
+  const startStudySession = useCallback(
+    (
+      mode: StudyMode,
+      scope: StudyScope,
+      options?: { limit?: number; isRetryRound?: boolean }
+    ) => {
+      setActiveStudySession({
+        mode,
+        scope,
+        sessionKey: Date.now(),
+        limit: options?.limit,
+        isRetryRound: options?.isRetryRound,
+      });
+    },
+    []
+  );
 
   const exitStudySession = useCallback(() => {
     setActiveStudySession(null);
@@ -692,22 +820,25 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, []);
 
   const recordAnswer = useCallback(
-    (wordId: string, isCorrect: boolean) => {
+    (wordId: string, isCorrect: boolean, srsRating?: SrsRating) => {
       const now = Date.now();
       const todayKey = formatLocalDate(new Date());
       const { weekKey, startDate, endDate } = getWeekInfo(new Date());
       const wordObj = wordMap.get(wordId);
+      const effectiveRating: SrsRating = srsRating ?? (isCorrect ? 'easy' : 'forgot');
+      const effectiveCorrect = effectiveRating !== 'forgot';
 
-      // Compute synchronous feedback flags based on current state snapshot
       const existingMistake = dataRef.current.mistakes[wordId];
       const graduatedCandidate = Boolean(
-        isCorrect && existingMistake && existingMistake.consecutiveCorrectInReview + 1 >= 2
+        effectiveRating === 'easy' &&
+          existingMistake &&
+          existingMistake.consecutiveCorrectInReview + 1 >= 2
       );
 
       const prevWeek = dataRef.current.weeklyChallenges[weekKey];
       let weeklyJustCompleted = false;
       if (
-        isCorrect &&
+        effectiveCorrect &&
         prevWeek &&
         prevWeek.wordIds.includes(wordId) &&
         !prevWeek.completedWordIds.includes(wordId) &&
@@ -718,7 +849,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }
 
       setData((prev) => {
-        // 1. Update WordProgress
         const curProg = prev.progress[wordId] ?? {
           wordId,
           correctCount: 0,
@@ -726,19 +856,26 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           streak: 0,
           lastReviewedAt: now,
         };
+        const srsNext = calculateNextSrs(curProg, effectiveRating, now);
+
         const nextProg: WordProgress = {
           wordId,
-          correctCount: curProg.correctCount + (isCorrect ? 1 : 0),
-          wrongCount: curProg.wrongCount + (isCorrect ? 0 : 1),
-          streak: isCorrect ? curProg.streak + 1 : 0,
+          correctCount: curProg.correctCount + (effectiveCorrect ? 1 : 0),
+          wrongCount: curProg.wrongCount + (effectiveCorrect ? 0 : 1),
+          streak:
+            effectiveRating === 'easy'
+              ? curProg.streak + 1
+              : effectiveRating === 'fuzzy'
+                ? Math.max(1, curProg.streak)
+                : 0,
           lastReviewedAt: now,
-          lastResult: isCorrect ? 'correct' : 'wrong',
+          lastResult: effectiveCorrect ? 'correct' : 'wrong',
+          ...srsNext,
         };
 
-        // 2. Update Mistakes
         const nextMistakes = { ...prev.mistakes };
         const curMistake = nextMistakes[wordId];
-        if (!isCorrect) {
+        if (effectiveRating === 'forgot') {
           nextMistakes[wordId] = {
             wordId,
             wrongCount: (curMistake?.wrongCount ?? 0) + 1,
@@ -746,14 +883,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             consecutiveCorrectInReview: 0,
             source: wordObj?.source ?? curMistake?.source ?? 'custom',
           };
-        } else if (curMistake) {
+        } else if (effectiveRating === 'easy' && curMistake) {
           nextMistakes[wordId] = {
             ...curMistake,
             consecutiveCorrectInReview: curMistake.consecutiveCorrectInReview + 1,
           };
         }
 
-        // 3. Update Daily Activity
         const curDay = prev.dailyActivity[todayKey] ?? {
           date: todayKey,
           reviewedCount: 0,
@@ -765,12 +901,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           [todayKey]: {
             date: todayKey,
             reviewedCount: curDay.reviewedCount + 1,
-            correctCount: curDay.correctCount + (isCorrect ? 1 : 0),
-            wrongCount: curDay.wrongCount + (isCorrect ? 0 : 1),
+            correctCount: curDay.correctCount + (effectiveCorrect ? 1 : 0),
+            wrongCount: curDay.wrongCount + (effectiveCorrect ? 0 : 1),
           },
         };
 
-        // 4. Update Weekly Challenge progress if word belongs to current week
         const nextWeeklyChallenges = { ...prev.weeklyChallenges };
         const curWeekRec = nextWeeklyChallenges[weekKey] ?? {
           weekKey,
@@ -781,7 +916,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           completedWordIds: [],
         };
 
-        if (isCorrect && curWeekRec.wordIds.includes(wordId)) {
+        if (effectiveCorrect && curWeekRec.wordIds.includes(wordId)) {
           const alreadyDone = curWeekRec.completedWordIds.includes(wordId);
           const nextCompleted = alreadyDone
             ? curWeekRec.completedWordIds
@@ -807,6 +942,46 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return { graduatedCandidate, weeklyJustCompleted };
     },
     [wordMap, currentWeek.wordIds]
+  );
+
+  const restoreWordSnapshot = useCallback(
+    (
+      wordId: string,
+      prevProgress: WordProgress | undefined,
+      prevMistake: MistakeEntry | undefined
+    ) => {
+      setData((prev) => {
+        const nextProgress = { ...prev.progress };
+        if (prevProgress) {
+          nextProgress[wordId] = prevProgress;
+        } else {
+          delete nextProgress[wordId];
+        }
+        const nextMistakes = { ...prev.mistakes };
+        if (prevMistake) {
+          nextMistakes[wordId] = prevMistake;
+        } else {
+          delete nextMistakes[wordId];
+        }
+        return {
+          ...prev,
+          updatedAt: Date.now(),
+          progress: nextProgress,
+          mistakes: nextMistakes,
+        };
+      });
+    },
+    []
+  );
+
+  const recordBattleMistakeByWord = useCallback(
+    (wordText: string) => {
+      const matched = wordByLowerMap.get(wordText.trim().toLowerCase());
+      if (matched) {
+        recordAnswer(matched.id, false, 'forgot');
+      }
+    },
+    [wordByLowerMap, recordAnswer]
   );
 
   const removeFromMistakes = useCallback((wordId: string) => {
@@ -880,7 +1055,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
                 if (!w) return false;
                 if (pref === 'level5') return w.level === 5;
                 if (pref === 'level6') return w.level === 6;
-                return true;
+                return w.level === 5 || w.level === 6;
               })
             : [];
           const needed = Math.max(0, 10 - keptCompleted.length);
@@ -957,13 +1132,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         highestMatchDamage: nextRank.highestMatchDamage,
         updatedAt: Date.now(),
       }).catch((err) => {
-        console.warn('[Leaderboard] 同步排行榜失敗（可能尚未更新 Firestore 規則）:', err);
+        console.warn('[Leaderboard] 同步排行榜失敗:', err);
       });
     },
     [user]
   );
 
-  // Sync leaderboard once when user signs in and has rank profile
   useEffect(() => {
     if (user && isFirebaseReady && data.rankProfile.matchesPlayed > 0) {
       syncUserLeaderboard(data.rankProfile);
@@ -1113,15 +1287,24 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     syncError,
     activeTab,
     setActiveTab,
+    notesSubTab,
+    setNotesSubTab,
+    vocab7000LevelFilter,
+    setVocab7000LevelFilter,
+    openVocab7000Level,
     activeStudySession,
     startStudySession,
     exitStudySession,
     isImmersiveMode,
     setIsImmersiveMode,
+    pendingRoomCode,
+    clearPendingRoomCode,
     builtinVocab7000: BUILTIN_VOCAB_7000,
     vocab7000Words,
     allWords,
     wordMap,
+    wordByLowerMap,
+    dueSrsWords,
     getWordsForScope,
     loginWithGoogle,
     loginWithGoogleRedirect,
@@ -1137,6 +1320,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     importCustomWords,
     importExtraVocab7000,
     recordAnswer,
+    restoreWordSnapshot,
+    recordBattleMistakeByWord,
     removeFromMistakes,
     currentWeek,
     swapWeeklyWord,

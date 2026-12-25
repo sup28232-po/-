@@ -1,7 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
+  Bot,
   Crown,
   Flame,
+  Heart,
   Infinity as InfinityIcon,
   LogIn,
   Play,
@@ -13,25 +15,60 @@ import {
 import { useApp } from '../../context/AppContext';
 import { BATTLE_AVATARS } from '../../data/battleAvatars';
 import { createOnlineBattleRoom, joinOnlineBattleRoom } from '../../services/battleService';
-import type { BattleDirection, BattleRuleType } from '../../types';
-import { BATTLE_VOCAB_4000_5000, getRankTier } from '../../utils/battleEngine';
+import type {
+  BattleDifficulty,
+  BattleDirection,
+  BattleVocabScope,
+} from '../../types';
+import {
+  AI_DIFFICULTY_CONFIGS,
+  BATTLE_VOCAB_4000_5000,
+  getRankTier,
+  vocabWordsToBattleWords,
+} from '../../utils/battleEngine';
 import { EndlessRankedBattle } from './EndlessRankedBattle';
 import { OnlineBattleRoomView } from './OnlineBattleRoomView';
 import { RankLeaderboardTab } from './RankLeaderboardTab';
+import { SoloHpBattle } from './SoloHpBattle';
 
 type ArenaSubTab = 'lobby' | 'leaderboard' | 'profile';
 
 export const ArenaPage: React.FC = () => {
-  const { data, user, isFirebaseReady, loginWithGoogle, updateBattleAvatar, pushToast } = useApp();
+  const {
+    data,
+    user,
+    vocab7000Words,
+    wordMap,
+    isFirebaseReady,
+    pendingRoomCode,
+    clearPendingRoomCode,
+    loginWithGoogle,
+    updateBattleAvatar,
+    pushToast,
+  } = useApp();
 
   const [subTab, setSubTab] = useState<ArenaSubTab>('lobby');
   const [direction, setDirection] = useState<BattleDirection>('mixed');
-  const [duelRule, setDuelRule] = useState<BattleRuleType>('endless');
+  const [initialHp, setInitialHp] = useState<number>(100);
+  const [vocabScope, setVocabScope] = useState<BattleVocabScope>('battle-4000-5000');
+  const [aiDifficulty, setAiDifficulty] = useState<BattleDifficulty>('medium');
+
   const [joinCode, setJoinCode] = useState('');
   const [busyAction, setBusyAction] = useState<string | null>(null);
 
+  const [activeSoloHp, setActiveSoloHp] = useState(false);
   const [activeSoloEndless, setActiveSoloEndless] = useState(false);
   const [activeRoomCode, setActiveRoomCode] = useState<string | null>(null);
+
+  // Auto-populate invite room code from URL (?room=XXXXXX)
+  useEffect(() => {
+    if (pendingRoomCode) {
+      setJoinCode(pendingRoomCode);
+      setSubTab('lobby');
+      pushToast(`已偵測到好友邀請房號 ${pendingRoomCode}，點擊「加入房間」即可開打！`, 'info');
+      clearPendingRoomCode();
+    }
+  }, [pendingRoomCode, clearPendingRoomCode, pushToast]);
 
   const myDisplayName =
     data.rankProfile.displayName?.trim() ||
@@ -41,16 +78,54 @@ export const ArenaPage: React.FC = () => {
 
   const tierInfo = getRankTier(data.rankProfile.rp);
 
+  const resolvedBattlePool = useMemo(() => {
+    if (vocabScope === 'vocab7000') {
+      return {
+        label: '7000單 L1–L6',
+        words: vocabWordsToBattleWords(vocab7000Words),
+      };
+    }
+    if (vocabScope === 'custom') {
+      return {
+        label: '我的筆記',
+        words: vocabWordsToBattleWords(data.customWords),
+      };
+    }
+    if (vocabScope === 'mistakes') {
+      const mWords = Object.keys(data.mistakes)
+        .map((id) => wordMap.get(id))
+        .filter((w): w is NonNullable<typeof w> => Boolean(w));
+      return {
+        label: '錯題本',
+        words: vocabWordsToBattleWords(mWords),
+      };
+    }
+    return {
+      label: '4000–5000單',
+      words: BATTLE_VOCAB_4000_5000,
+    };
+  }, [vocabScope, vocab7000Words, data.customWords, data.mistakes, wordMap]);
+
+  const handleStartSoloHp = () => {
+    if (resolvedBattlePool.words.length < 4) {
+      pushToast(`「${resolvedBattlePool.label}」至少需要 4 個單字才能開戰，已自動改用 4000–5000單。`, 'warning');
+      setVocabScope('battle-4000-5000');
+      return;
+    }
+    setActiveSoloHp(true);
+  };
+
   const handleCreateRoom = async (mode: 'duel-1v1' | 'multiplayer-brawl') => {
     if (!isFirebaseReady || !user) {
-      pushToast('請先登入 Google 帳號才能建立線上連線對戰房間！', 'warning');
+      pushToast('請先登入 Google 帳號才能建立線上即時對戰房間！（未登入可先打單人 AI 實戰）', 'warning');
       return;
     }
     setBusyAction(mode);
     try {
       const room = await createOnlineBattleRoom({
         mode,
-        rule: mode === 'duel-1v1' ? duelRule : 'endless',
+        rule: mode === 'duel-1v1' ? 'hp-ko' : 'endless',
+        initialHp,
         direction,
         host: {
           uid: user.uid,
@@ -61,11 +136,11 @@ export const ArenaPage: React.FC = () => {
         },
       });
       setActiveRoomCode(room.roomCode);
-      pushToast(`已建立房間 ${room.roomCode}，快邀請同學加入！`, 'success');
+      pushToast(`已建立 ${initialHp} HP 房間 ${room.roomCode}，快複製連結邀請同學！`, 'success');
     } catch (err) {
       const msg = err instanceof Error ? err.message : '建立房間失敗';
       if (msg.toLowerCase().includes('permission')) {
-        pushToast('建立失敗：請先到「全站排行榜」分頁複製新版 Firestore 規則並發佈！', 'error');
+        pushToast('建立失敗：請先到「全站排行榜」分頁確認 Firestore 安全規則！', 'error');
         setSubTab('leaderboard');
       } else {
         pushToast(msg, 'error');
@@ -106,7 +181,20 @@ export const ArenaPage: React.FC = () => {
     }
   };
 
-  // Active Battle Views
+  // Active Immersive Battles
+  if (activeSoloHp) {
+    return (
+      <SoloHpBattle
+        difficulty={aiDifficulty}
+        initialHp={initialHp}
+        direction={direction}
+        pool={resolvedBattlePool.words}
+        poolLabel={resolvedBattlePool.label}
+        onExit={() => setActiveSoloHp(false)}
+      />
+    );
+  }
+
   if (activeSoloEndless) {
     return (
       <EndlessRankedBattle
@@ -127,23 +215,22 @@ export const ArenaPage: React.FC = () => {
   }
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6">
-      {/* Clean Header + Compact Rank Pill */}
+    <div className="mx-auto max-w-5xl space-y-5">
+      {/* Header + Rank Summary Pill */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-100 px-3 py-1 text-xs font-bold text-sky-800 dark:bg-sky-950 dark:text-sky-300">
-            <Swords className="h-3.5 w-3.5" />
-            題庫範圍：高中 4000–5000 單（L4 + L5 共 {BATTLE_VOCAB_4000_5000.length} 字）
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-100 px-3 py-1 text-xs font-bold text-rose-700 dark:bg-rose-950/70 dark:text-rose-300">
+            <Heart className="h-3.5 w-3.5 fill-current" />
+            預設規則：生命值上限（{initialHp} HP 制）單字戰爭
           </span>
           <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-            單字對戰競技場與排位賽
+            單字對戰大廳
           </h1>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-            回答越快、累計對越多、連對越多，單下傷害無限疊加飆升！
+            答對快狠準轟出暴擊扣敵方血量，答錯或超時遭反擊扣血並自動收錄錯題本，先歸零者落敗！
           </p>
         </div>
 
-        {/* Compact Rank Summary Pill */}
         <button
           type="button"
           onClick={() => setSubTab('profile')}
@@ -161,12 +248,12 @@ export const ArenaPage: React.FC = () => {
         </button>
       </div>
 
-      {/* Sub-navigation Tabs */}
+      {/* Sub-tabs */}
       <div className="inline-flex rounded-2xl border border-slate-200/90 bg-white p-1 shadow-xs dark:border-slate-800 dark:bg-[#111E33]">
         {[
-          { id: 'lobby' as const, label: '對戰大廳', icon: Swords },
+          { id: 'lobby' as const, label: 'HP 對戰大廳', icon: Swords },
           { id: 'leaderboard' as const, label: '全站排行榜', icon: Crown },
-          { id: 'profile' as const, label: '我的段位與戰績', icon: Trophy },
+          { id: 'profile' as const, label: '段位與戰績', icon: Trophy },
         ].map((tab) => {
           const Icon = tab.icon;
           const active = subTab === tab.id;
@@ -190,14 +277,217 @@ export const ArenaPage: React.FC = () => {
 
       {subTab === 'lobby' && (
         <div className="space-y-5">
+          {/* Pre-Match Configuration Bar: HP Limit + Vocab Scope + Direction */}
+          <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-[#111E33]">
+            <div className="grid gap-3 md:grid-cols-3">
+              {/* HP Limit */}
+              <div>
+                <p className="mb-1.5 text-[11px] font-bold text-slate-500 uppercase dark:text-slate-400">
+                  初始生命值上限
+                </p>
+                <div className="inline-flex w-full rounded-xl border border-slate-200 bg-slate-100/70 p-0.5 text-xs dark:border-slate-700 dark:bg-slate-800">
+                  {[100, 150, 200].map((hp) => (
+                    <button
+                      key={hp}
+                      type="button"
+                      onClick={() => setInitialHp(hp)}
+                      className={`flex-1 rounded-lg py-1.5 font-bold transition ${
+                        initialHp === hp
+                          ? 'bg-white text-rose-600 shadow-xs dark:bg-slate-700 dark:text-rose-300'
+                          : 'text-slate-500 dark:text-slate-400'
+                      }`}
+                    >
+                      {hp} HP
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Vocab Scope */}
+              <div>
+                <p className="mb-1.5 text-[11px] font-bold text-slate-500 uppercase dark:text-slate-400">
+                  對戰詞庫範圍
+                </p>
+                <select
+                  value={vocabScope}
+                  onChange={(e) => setVocabScope(e.target.value as BattleVocabScope)}
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-800 outline-none focus:border-sky-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                >
+                  <option value="battle-4000-5000">
+                    4000–5000單（{BATTLE_VOCAB_4000_5000.length} 字）
+                  </option>
+                  <option value="vocab7000">
+                    7000單 L1–L6（{vocab7000Words.length} 字）
+                  </option>
+                  <option value="custom">
+                    我的筆記（{data.customWords.length} 字）
+                  </option>
+                  <option value="mistakes">
+                    錯題本實戰（{Object.keys(data.mistakes).length} 字）
+                  </option>
+                </select>
+              </div>
+
+              {/* Direction */}
+              <div>
+                <p className="mb-1.5 text-[11px] font-bold text-slate-500 uppercase dark:text-slate-400">
+                  出題方向（含克漏字混出）
+                </p>
+                <div className="inline-flex w-full rounded-xl border border-slate-200 bg-slate-100/70 p-0.5 text-xs dark:border-slate-700 dark:bg-slate-800">
+                  {(
+                    [
+                      { id: 'mixed', label: '混合' },
+                      { id: 'en-to-zh', label: '英選中' },
+                      { id: 'zh-to-en', label: '中選英' },
+                    ] as const
+                  ).map((d) => (
+                    <button
+                      key={d.id}
+                      type="button"
+                      onClick={() => setDirection(d.id)}
+                      className={`flex-1 rounded-lg py-1.5 font-bold transition ${
+                        direction === d.id
+                          ? 'bg-white text-sky-700 shadow-xs dark:bg-slate-700 dark:text-sky-300'
+                          : 'text-slate-500 dark:text-slate-400'
+                      }`}
+                    >
+                      {d.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Primary 2 Modes: Solo AI / Boss HP War & Friend Online HP PK Room */}
+          <div className="grid gap-4 lg:grid-cols-2">
+            {/* Primary 1: Solo AI / Boss HP Battle */}
+            <div className="flex flex-col justify-between rounded-3xl border border-sky-200/90 bg-gradient-to-b from-white to-sky-50/40 p-5 shadow-sm dark:border-sky-900/60 dark:from-[#111E33] dark:to-sky-950/20">
+              <div>
+                <div className="flex items-center justify-between">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-sky-100 text-sky-600 dark:bg-sky-950 dark:text-sky-400">
+                    <Bot className="h-6 w-6" />
+                  </div>
+                  <span className="rounded-full bg-teal-100 px-2.5 py-0.5 text-[11px] font-bold text-teal-800 dark:bg-teal-950 dark:text-teal-300">
+                    免等人・立即開打
+                  </span>
+                </div>
+
+                <h2 className="mt-3 text-lg font-extrabold text-slate-900 dark:text-white">
+                  單人實戰（AI 對戰／魔王戰）
+                </h2>
+                <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                  限時 10 秒字義＋例句克漏字混合出招！選擇 AI 難度挑戰不同攻速與血量上限。
+                </p>
+
+                {/* 3 AI Difficulties */}
+                <div className="mt-4 grid grid-cols-3 gap-2">
+                  {(['easy', 'medium', 'boss'] as const).map((diff) => {
+                    const cfg = AI_DIFFICULTY_CONFIGS[diff];
+                    const active = aiDifficulty === diff;
+                    return (
+                      <button
+                        key={diff}
+                        type="button"
+                        onClick={() => setAiDifficulty(diff)}
+                        className={`rounded-xl border p-2.5 text-left transition ${
+                          active
+                            ? 'border-sky-500 bg-sky-50 ring-1 ring-sky-500 dark:bg-sky-950/70'
+                            : 'border-slate-200 bg-white hover:border-sky-300 dark:border-slate-800 dark:bg-[#0B1526]/70'
+                        }`}
+                      >
+                        <p className="text-xs font-extrabold text-slate-900 dark:text-white">
+                          {cfg.name}
+                        </p>
+                        <p className="mt-0.5 text-[10px] text-slate-500 dark:text-slate-400">
+                          敵 {Math.round(initialHp * cfg.enemyHpMultiplier)} HP
+                        </p>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleStartSoloHp}
+                className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-sky-600 to-teal-600 py-3 text-sm font-extrabold text-white shadow-sm transition hover:from-sky-700 hover:to-teal-700"
+              >
+                <Play className="h-4 w-4 fill-current" />
+                開始 {initialHp} HP 單人實戰
+              </button>
+            </div>
+
+            {/* Primary 2: Online Friend HP PK Room */}
+            <div className="flex flex-col justify-between rounded-3xl border border-slate-200/90 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#111E33]">
+              <div>
+                <div className="flex items-center justify-between">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-rose-100 text-rose-600 dark:bg-rose-950 dark:text-rose-400">
+                    <Swords className="h-6 w-6" />
+                  </div>
+                  <span className="rounded-full bg-sky-100 px-2.5 py-0.5 text-[11px] font-bold text-sky-700 dark:bg-sky-950 dark:text-sky-300">
+                    Firebase 即時血量同步
+                  </span>
+                </div>
+
+                <h2 className="mt-3 text-lg font-extrabold text-slate-900 dark:text-white">
+                  好友連線 PK 房（{initialHp} HP 制）
+                </h2>
+                <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                  建立 6 碼房號與分享連結傳給同學，雙方即時同步血條、連擊與扣血暴擊，歸零分勝負！
+                </p>
+
+                {/* Join Room Form */}
+                <form onSubmit={handleJoinRoom} className="mt-4 flex items-center gap-2">
+                  <input
+                    type="text"
+                    maxLength={6}
+                    value={joinCode}
+                    onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
+                    placeholder="輸入 6 碼房號..."
+                    className="min-w-0 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 font-mono text-sm font-bold tracking-widest text-slate-900 uppercase outline-none focus:border-sky-500 focus:bg-white dark:border-slate-700 dark:bg-[#0B1526] dark:text-white"
+                  />
+                  <button
+                    type="submit"
+                    disabled={!joinCode.trim() || busyAction === 'join'}
+                    className="shrink-0 rounded-xl border border-sky-200 bg-sky-50 px-4 py-2.5 text-xs font-extrabold text-sky-700 transition hover:bg-sky-100 disabled:opacity-50 dark:border-sky-800 dark:bg-sky-950/60 dark:text-sky-300"
+                  >
+                    {busyAction === 'join' ? '連線中' : '加入房間'}
+                  </button>
+                </form>
+
+                {!user && isFirebaseReady && (
+                  <button
+                    type="button"
+                    onClick={loginWithGoogle}
+                    className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-bold text-sky-600 hover:underline dark:text-sky-400"
+                  >
+                    <LogIn className="h-3.5 w-3.5" />
+                    需先登入 Google 帳號才能建立或加入線上房間
+                  </button>
+                )}
+              </div>
+
+              <button
+                type="button"
+                disabled={busyAction === 'duel-1v1'}
+                onClick={() => void handleCreateRoom('duel-1v1')}
+                className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-sky-600 py-3 text-sm font-extrabold text-white shadow-xs transition hover:bg-sky-700 disabled:opacity-50"
+              >
+                <Swords className="h-4 w-4" />
+                {busyAction === 'duel-1v1' ? '建立中...' : `建立 1v1 好友房（${initialHp} HP）`}
+              </button>
+            </div>
+          </div>
+
           {/* Fighter Model Picker */}
           <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-[#111E33]">
             <div className="mb-3 flex items-center justify-between">
               <span className="text-xs font-bold tracking-wide text-slate-500 uppercase dark:text-slate-400">
-                選擇你的出戰角色模型（對戰舞台即時顯示）
+                出戰角色模型
               </span>
-              <span className="text-[11px] font-medium text-sky-600 dark:text-sky-400">
-                5 連擊起觸發極光覺醒光環
+              <span className="inline-flex items-center gap-1 text-[11px] font-medium text-teal-600 dark:text-teal-400">
+                <Flame className="h-3.5 w-3.5" />3 連擊起觸發極光覺醒
               </span>
             </div>
             <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
@@ -208,7 +498,7 @@ export const ArenaPage: React.FC = () => {
                     key={av.id}
                     type="button"
                     onClick={() => updateBattleAvatar(av.id)}
-                    className={`flex items-center gap-3 rounded-xl border p-2.5 text-left transition ${
+                    className={`flex items-center gap-2.5 rounded-xl border p-2 text-left transition ${
                       selected
                         ? 'border-sky-500 bg-sky-50/80 ring-1 ring-sky-500 dark:bg-sky-950/50'
                         : 'border-slate-200 bg-slate-50/50 hover:border-sky-300 dark:border-slate-800 dark:bg-[#0B1526]/60'
@@ -217,7 +507,7 @@ export const ArenaPage: React.FC = () => {
                     <img
                       src={av.image}
                       alt={av.name}
-                      className="h-12 w-12 shrink-0 rounded-xl object-cover ring-1 ring-sky-400/40"
+                      className="h-11 w-11 shrink-0 rounded-xl object-cover ring-1 ring-sky-400/40"
                     />
                     <div className="min-w-0">
                       <p className="truncate text-xs font-extrabold text-slate-900 dark:text-white">
@@ -233,209 +523,54 @@ export const ArenaPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Quick Join Room Bar + Battle Direction */}
-          <div className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs lg:flex-row lg:items-center dark:border-slate-800 dark:bg-[#111E33]">
-            <form onSubmit={handleJoinRoom} className="flex flex-1 flex-wrap items-center gap-2">
-              <input
-                type="text"
-                maxLength={6}
-                value={joinCode}
-                onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
-                placeholder="輸入同學的 6 碼房號加入..."
-                className="min-w-48 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 font-mono text-sm font-bold tracking-widest text-slate-900 uppercase outline-none focus:border-sky-500 focus:bg-white dark:border-slate-700 dark:bg-[#0B1526] dark:text-white"
-              />
-              <button
-                type="submit"
-                disabled={!joinCode.trim() || busyAction === 'join'}
-                className="rounded-xl bg-sky-600 px-4 py-2 text-sm font-bold text-white transition hover:bg-sky-700 disabled:opacity-50"
-              >
-                {busyAction === 'join' ? '連線中...' : '加入房間'}
-              </button>
-            </form>
-
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">出題：</span>
-              <div className="inline-flex rounded-xl border border-slate-200 bg-slate-100/80 p-0.5 text-xs dark:border-slate-700 dark:bg-slate-800">
-                {(
-                  [
-                    { id: 'mixed', label: '中英混合' },
-                    { id: 'en-to-zh', label: '英選中' },
-                    { id: 'zh-to-en', label: '中選英' },
-                  ] as const
-                ).map((d) => (
-                  <button
-                    key={d.id}
-                    type="button"
-                    onClick={() => setDirection(d.id)}
-                    className={`rounded-lg px-2.5 py-1 font-semibold transition ${
-                      direction === d.id
-                        ? 'bg-white text-sky-700 shadow-xs dark:bg-slate-700 dark:text-sky-300'
-                        : 'text-slate-500 dark:text-slate-400'
-                    }`}
-                  >
-                    {d.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Login Notice if guest */}
-          {!user && isFirebaseReady && (
-            <div className="flex flex-col justify-between gap-3 rounded-2xl border border-sky-200 bg-sky-50/70 px-4 py-3 sm:flex-row sm:items-center dark:border-sky-900/60 dark:bg-sky-950/40">
-              <p className="text-xs font-medium text-sky-900 dark:text-sky-200">
-                登入 Google 帳號即可開啟「好友 1v1 PK」與「多人大亂鬥」房間並同步排位榜；未登入也可先玩「單人無盡排位試煉」！
-              </p>
-              <button
-                type="button"
-                onClick={loginWithGoogle}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-sky-600 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-sky-700"
-              >
-                <LogIn className="h-3.5 w-3.5" />
-                Google 登入
-              </button>
-            </div>
-          )}
-
-          {/* 3 Clean Battle Mode Cards */}
-          <div className="grid gap-4 lg:grid-cols-3">
-            {/* Mode 1: 1v1 Friend PK */}
-            <div className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-[#111E33]">
-              <div>
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-sky-100 text-sky-600 dark:bg-sky-950 dark:text-sky-400">
-                  <Swords className="h-6 w-6" />
+          {/* Secondary Fun Party Modes: Multiplayer Brawl & Endless Wave */}
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-[#111E33]">
+              <div className="flex items-center gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cyan-100 text-cyan-700 dark:bg-cyan-950 dark:text-cyan-400">
+                  <Users className="h-5 w-5" />
                 </div>
-                <h2 className="mt-4 text-lg font-extrabold text-slate-900 dark:text-white">
-                  1v1 好友即時 PK
-                </h2>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-                  建立 6 碼專屬房間邀請同學即時對轟，越快答題、連對越多傷害越高！
-                </p>
-
-                <div className="mt-4 inline-flex w-full rounded-xl border border-slate-200 bg-slate-100/70 p-0.5 text-xs dark:border-slate-700 dark:bg-slate-800">
-                  <button
-                    type="button"
-                    onClick={() => setDuelRule('endless')}
-                    className={`flex-1 rounded-lg py-1.5 font-bold transition ${
-                      duelRule === 'endless'
-                        ? 'bg-white text-sky-700 shadow-xs dark:bg-slate-700 dark:text-sky-300'
-                        : 'text-slate-500 dark:text-slate-400'
-                    }`}
-                  >
-                    無限激鬥制
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setDuelRule('hp-ko')}
-                    className={`flex-1 rounded-lg py-1.5 font-bold transition ${
-                      duelRule === 'hp-ko'
-                        ? 'bg-white text-sky-700 shadow-xs dark:bg-slate-700 dark:text-sky-300'
-                        : 'text-slate-500 dark:text-slate-400'
-                    }`}
-                  >
-                    3000 HP 死鬥
-                  </button>
+                <div>
+                  <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
+                    多人無限大亂鬥（2–8 人）
+                  </h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    全班開房狂衝傷害總排行
+                  </p>
                 </div>
               </div>
-
-              <button
-                type="button"
-                disabled={busyAction === 'duel-1v1'}
-                onClick={() => void handleCreateRoom('duel-1v1')}
-                className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-sky-600 py-2.5 text-sm font-bold text-white transition hover:bg-sky-700 disabled:opacity-50"
-              >
-                <Play className="h-4 w-4 fill-current" />
-                {busyAction === 'duel-1v1' ? '建立中...' : '建立 1v1 房間'}
-              </button>
-            </div>
-
-            {/* Mode 2: Multiplayer Brawl (2-8 Players) */}
-            <div className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-[#111E33]">
-              <div>
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-cyan-100 text-cyan-700 dark:bg-cyan-950 dark:text-cyan-400">
-                  <Users className="h-6 w-6" />
-                </div>
-                <h2 className="mt-4 text-lg font-extrabold text-slate-900 dark:text-white">
-                  多人無限大亂鬥（2–8 人）
-                </h2>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-                  全班或社團同學一起進房同步開打！無上限狂衝總傷害與連擊數，即時顯示全場傷害排行與暴擊播報。
-                </p>
-
-                <div className="mt-4 flex flex-wrap gap-1.5 text-[11px] font-semibold text-cyan-700 dark:text-cyan-300">
-                  <span className="rounded-lg bg-cyan-50 px-2 py-1 dark:bg-cyan-950/60">
-                    最多 8 人同房
-                  </span>
-                  <span className="rounded-lg bg-cyan-50 px-2 py-1 dark:bg-cyan-950/60">
-                    無限題數對轟
-                  </span>
-                  <span className="rounded-lg bg-cyan-50 px-2 py-1 dark:bg-cyan-950/60">
-                    依名次給 RP
-                  </span>
-                </div>
-              </div>
-
               <button
                 type="button"
                 disabled={busyAction === 'multiplayer-brawl'}
                 onClick={() => void handleCreateRoom('multiplayer-brawl')}
-                className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-600 py-2.5 text-sm font-bold text-white transition hover:bg-cyan-700 disabled:opacity-50"
+                className="shrink-0 rounded-xl bg-cyan-600 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-cyan-700 disabled:opacity-50"
               >
-                <Users className="h-4 w-4" />
-                {busyAction === 'multiplayer-brawl' ? '建立中...' : '建立多人混戰房'}
+                開混戰房
               </button>
             </div>
 
-            {/* Mode 3: Solo Endless Ranked */}
-            <div className="flex flex-col justify-between rounded-2xl border border-teal-200/90 bg-gradient-to-b from-white to-teal-50/40 p-5 shadow-xs dark:border-teal-900/50 dark:from-[#111E33] dark:to-teal-950/20">
-              <div>
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-teal-100 text-teal-700 dark:bg-teal-950 dark:text-teal-400">
-                  <InfinityIcon className="h-6 w-6" />
+            <div className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-[#111E33]">
+              <div className="flex items-center gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-100 text-teal-700 dark:bg-teal-950 dark:text-teal-400">
+                  <InfinityIcon className="h-5 w-5" />
                 </div>
-                <h2 className="mt-4 text-lg font-extrabold text-slate-900 dark:text-white">
-                  無盡排位試煉（單人隨時衝榜）
-                </h2>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-                  不用等同學上線也能立刻開打！無限波次詞彙守衛，靠手速與超高連擊無限突破傷害紀錄並賺取排位積分。
-                </p>
-
-                <div className="mt-4 flex flex-wrap gap-1.5 text-[11px] font-semibold text-teal-700 dark:text-teal-300">
-                  <span className="rounded-lg bg-teal-50 px-2 py-1 dark:bg-teal-950/60">
-                    無限波次
-                  </span>
-                  <span className="rounded-lg bg-teal-50 px-2 py-1 dark:bg-teal-950/60">
-                    隨時結算領 RP
-                  </span>
+                <div>
+                  <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
+                    無盡波次排位試煉
+                  </h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    無限疊傷破紀錄，隨時結算領 RP
+                  </p>
                 </div>
               </div>
-
               <button
                 type="button"
                 onClick={() => setActiveSoloEndless(true)}
-                className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-600 to-teal-600 py-2.5 text-sm font-bold text-white shadow-xs transition hover:from-sky-700 hover:to-teal-700"
+                className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-teal-600 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-teal-700"
               >
-                <Zap className="h-4 w-4" />
-                立即開打無盡排位
+                <Zap className="h-3.5 w-3.5" />
+                開打
               </button>
-            </div>
-          </div>
-
-          {/* Concise Damage Formula Card */}
-          <div className="rounded-2xl border border-slate-200/80 bg-white/80 px-5 py-4 text-xs text-slate-600 dark:border-slate-800 dark:bg-[#111E33]/80 dark:text-slate-300">
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-              <span className="inline-flex items-center gap-1.5 font-bold text-slate-900 dark:text-white">
-                <Flame className="h-4 w-4 text-teal-500" />
-                傷害疊加規則：
-              </span>
-              <span>
-                ⚡ <strong>越快越痛</strong>：1.6 秒內 2.0× 極速暴擊
-              </span>
-              <span>
-                📈 <strong>對越多越痛</strong>：每累計答對 1 題永久 +12%
-              </span>
-              <span>
-                🔥 <strong>連對越痛</strong>：每連擊 1 題 +25%（最高 5.0×）
-              </span>
             </div>
           </div>
         </div>

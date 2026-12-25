@@ -40,7 +40,17 @@ export const EndlessRankedBattle: React.FC<EndlessRankedBattleProps> = ({
   direction,
   onExit,
 }) => {
-  const { data, user, recordBattleResult, pushToast } = useApp();
+  const { data, user, recordBattleResult, recordBattleMistakeByWord, setIsImmersiveMode, pushToast } = useApp();
+
+  useEffect(() => {
+    setIsImmersiveMode(true);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      setIsImmersiveMode(false);
+      document.body.style.overflow = prev;
+    };
+  }, [setIsImmersiveMode]);
 
   const [question, setQuestion] = useState<BattleQuestion>(() =>
     generateBattleQuestion(direction, [])
@@ -140,6 +150,7 @@ export const EndlessRankedBattle: React.FC<EndlessRankedBattleProps> = ({
       } else {
         setWrongCount((w) => w + 1);
         setCombo(0);
+        recordBattleMistakeByWord(question.target.word);
         setLastHit({
           id: Date.now(),
           isCorrect: false,
@@ -165,6 +176,7 @@ export const EndlessRankedBattle: React.FC<EndlessRankedBattleProps> = ({
       waveMaxHp,
       advanceNextQuestion,
       recentIds,
+      recordBattleMistakeByWord,
     ]
   );
 
@@ -224,8 +236,8 @@ export const EndlessRankedBattle: React.FC<EndlessRankedBattleProps> = ({
     const acc = totalQ > 0 ? Math.round((correctCount / totalQ) * 100) : 0;
 
     return (
-      <div className="mx-auto max-w-xl space-y-5">
-        <div className="rounded-3xl border border-slate-200/90 bg-white p-6 text-center shadow-sm dark:border-slate-800 dark:bg-[#111E33]">
+      <div className="mx-auto flex h-[100dvh] max-w-xl flex-col overflow-y-auto px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+        <div className="my-auto rounded-3xl border border-slate-200/90 bg-white p-6 text-center shadow-sm dark:border-slate-800 dark:bg-[#111E33]">
           <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-600 to-teal-500 text-white shadow-md">
             <Award className="h-7 w-7" />
           </div>
@@ -317,7 +329,7 @@ export const EndlessRankedBattle: React.FC<EndlessRankedBattleProps> = ({
   const currentComboMult = (1 + Math.min(combo * 0.25, 4.0)).toFixed(2);
 
   return (
-    <div className="mx-auto max-w-2xl space-y-4">
+    <div className="mx-auto flex h-[100dvh] w-full max-w-2xl flex-col gap-3 overflow-y-auto px-3.5 pt-[max(0.625rem,env(safe-area-inset-top))] pb-[max(0.875rem,env(safe-area-inset-bottom))] sm:px-6 sm:pt-4 sm:pb-5">
       {/* Top Bar */}
       <div className="flex items-center justify-between gap-2">
         <button

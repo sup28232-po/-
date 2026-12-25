@@ -102,7 +102,10 @@ export function parseJsonWords(rawInput: string): {
     }
 
     const rawLevel = Number(obj.level);
-    const level: VocabLevel | undefined = rawLevel === 5 ? 5 : rawLevel === 6 ? 6 : undefined;
+    const level: VocabLevel | undefined =
+      rawLevel >= 1 && rawLevel <= 6 && Number.isInteger(rawLevel)
+        ? (rawLevel as VocabLevel)
+        : undefined;
 
     words.push({
       word,
@@ -199,7 +202,7 @@ export function parseVocab7000ExtensionJson(
       skippedDuplicate += 1;
       return;
     }
-    if (item.level !== 5 && item.level !== 6) {
+    if (!item.level || item.level < 1 || item.level > 6) {
       skippedLowLevel += 1;
       return;
     }

@@ -395,11 +395,13 @@ export const RankLeaderboardTab: React.FC<RankLeaderboardTabProps> = ({ view }) 
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="font-bold text-slate-900 dark:text-white">
-                      {m.mode === 'duel-1v1'
-                        ? '1v1 好友 PK'
-                        : m.mode === 'multiplayer-brawl'
-                          ? '多人混戰'
-                          : '無盡排位試煉'}
+                      {m.mode === 'solo-hp'
+                        ? 'HP 單人實戰'
+                        : m.mode === 'duel-1v1'
+                          ? '1v1 好友 PK'
+                          : m.mode === 'multiplayer-brawl'
+                            ? '多人混戰'
+                            : '無盡排位試煉'}
                     </span>
                     {m.opponentName && (
                       <span className="text-slate-500 dark:text-slate-400">

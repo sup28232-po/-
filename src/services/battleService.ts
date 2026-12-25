@@ -28,6 +28,7 @@ export async function createOnlineBattleRoom(params: {
   mode: 'duel-1v1' | 'multiplayer-brawl';
   rule: BattleRuleType;
   direction: BattleDirection;
+  initialHp?: number;
   host: {
     uid: string;
     displayName: string;
@@ -42,7 +43,7 @@ export async function createOnlineBattleRoom(params: {
 
   const roomCode = generateRoomCode();
   const now = Date.now();
-  const initialHp = params.rule === 'hp-ko' ? 3000 : 0;
+  const initialHp = params.rule === 'hp-ko' ? params.initialHp ?? 100 : 0;
   const maxPlayers = params.mode === 'duel-1v1' ? 2 : 8;
 
   const hostPlayer: BattlePlayerState = {
@@ -195,15 +196,30 @@ export async function recordOnlineBattleHit(params: {
   attackerUid: string;
   attackerState: BattlePlayerState;
   damageDealt: number;
+  selfDamage?: number;
   event?: BattleRoomEvent;
 }): Promise<void> {
   if (!isFirebaseReady || !db) return;
-  const { room, attackerUid, attackerState, damageDealt, event } = params;
+  const { room, attackerUid, attackerState, damageDealt, selfDamage = 0, event } = params;
   const roomRef = doc(db, 'battleRooms', room.roomCode);
 
-  const updates: Record<string, unknown> = {
-    [`players.${attackerUid}`]: stripUndefined(attackerState),
-  };
+  const finalAttackerState = { ...attackerState };
+  const updates: Record<string, unknown> = {};
+
+  if (room.mode === 'duel-1v1' && room.rule === 'hp-ko' && selfDamage > 0) {
+    finalAttackerState.hp = Math.max(0, finalAttackerState.hp - selfDamage);
+    if (finalAttackerState.hp <= 0) {
+      finalAttackerState.isEliminated = true;
+      const opponent = Object.values(room.players).find((p) => p.uid !== attackerUid);
+      updates.status = 'finished';
+      updates.finishedAt = Date.now();
+      if (opponent) {
+        updates.winnerUid = opponent.uid;
+      }
+    }
+  }
+
+  updates[`players.${attackerUid}`] = stripUndefined(finalAttackerState);
 
   if (event) {
     updates.lastEvent = stripUndefined(event);

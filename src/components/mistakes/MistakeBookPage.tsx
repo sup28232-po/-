@@ -2,8 +2,11 @@ import React, { useMemo, useState } from 'react';
 import {
   AlertCircle,
   CheckCircle2,
+  FileText,
+  Headphones,
   Keyboard,
   Layers,
+  Link2,
   ListChecks,
   Scissors,
   Sparkles,
@@ -12,6 +15,7 @@ import { useApp } from '../../context/AppContext';
 import type { StudyMode, WordSource } from '../../types';
 import { formatRelativeTime } from '../../utils/date';
 import { EmptyState } from '../common/EmptyState';
+import { HighlightedExample } from '../common/HighlightedExample';
 import { MasteryBadge } from '../common/MasteryBadge';
 import { SpeakButton } from '../common/SpeakButton';
 
@@ -60,50 +64,74 @@ export const MistakeBookPage: React.FC = () => {
           ? '錯題斬詞本複習'
           : sourceFilter === 'custom'
             ? '錯題複習（自建筆記）'
-            : '錯題複習（7000 單 L5/L6）',
+            : '錯題複習（7000單）',
       isMistakeReview: true,
     });
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       {/* Header */}
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div className="space-y-3">
         <div>
           <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
             錯題本與斬詞複習
           </h1>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-            凡是在翻卡點擊「不認識」或在選擇題／打字測驗答錯的單字，皆會自動收錄於此。在複習中連續答對 2 次即可提示斬詞移出。
+            在翻卡按「忘記」、各模式測驗或對戰大廳答錯的單字皆會自動收錄於此；連續答對 2 次即可斬詞移出。
           </p>
         </div>
 
-        {/* One-click Review CTA */}
+        {/* One-click Review CTA Bar: 翻卡 / 選擇題 / 克漏字 / 搭配詞 / 打字 / 連播 */}
         {mistakeItems.length > 0 && (
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => handleLaunchMistakeReview('flashcard')}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-rose-600 px-3.5 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-rose-700"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-rose-600 px-3.5 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-rose-700"
             >
               <Layers className="h-3.5 w-3.5" />
-              一鍵錯題翻卡 ({mistakeItems.length})
+              錯題翻卡 ({mistakeItems.length})
             </button>
             <button
               type="button"
               onClick={() => handleLaunchMistakeReview('multiple-choice')}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
             >
               <ListChecks className="h-3.5 w-3.5 text-sky-500" />
-              錯題選擇題
+              選擇題
+            </button>
+            <button
+              type="button"
+              onClick={() => handleLaunchMistakeReview('sentence-cloze')}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+            >
+              <FileText className="h-3.5 w-3.5 text-cyan-500" />
+              例句克漏字
+            </button>
+            <button
+              type="button"
+              onClick={() => handleLaunchMistakeReview('collocation')}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+            >
+              <Link2 className="h-3.5 w-3.5 text-teal-500" />
+              搭配詞
             </button>
             <button
               type="button"
               onClick={() => handleLaunchMistakeReview('typing')}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
             >
-              <Keyboard className="h-3.5 w-3.5 text-teal-500" />
-              錯題打字填空
+              <Keyboard className="h-3.5 w-3.5 text-slate-500" />
+              打字填空
+            </button>
+            <button
+              type="button"
+              onClick={() => handleLaunchMistakeReview('audio-autoplay')}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-teal-200 bg-teal-50 px-3 py-2 text-xs font-bold text-teal-700 transition hover:bg-teal-100 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-300"
+            >
+              <Headphones className="h-3.5 w-3.5" />
+              錯題聽力連播
             </button>
           </div>
         )}
@@ -173,8 +201,8 @@ export const MistakeBookPage: React.FC = () => {
             {(
               [
                 { id: 'all', label: '全部來源' },
-                { id: 'custom', label: '自建筆記' },
-                { id: 'vocab7000', label: '7000 單' },
+                { id: 'custom', label: '我的筆記' },
+                { id: 'vocab7000', label: '7000單' },
               ] as const
             ).map((opt) => (
               <button
@@ -199,14 +227,14 @@ export const MistakeBookPage: React.FC = () => {
         <EmptyState
           icon={<CheckCircle2 className="h-6 w-6 text-emerald-500" />}
           title="目前沒有待複習的錯題！"
-          description="太棒了！當你在翻卡模式標記「不認識」或在測驗答錯時，系統會自動把該單字收進這裡集中加強。"
+          description="太棒了！當你在翻卡標記「忘記」或在測驗／對戰答錯時，系統會自動把該單字收進這裡集中加強。"
           action={
             <button
               type="button"
-              onClick={() => setActiveTab('study')}
+              onClick={() => setActiveTab('dashboard')}
               className="rounded-xl bg-sky-600 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-700"
             >
-              前往背誦與測驗
+              前往總覽快速開測
             </button>
           }
         />
@@ -216,8 +244,8 @@ export const MistakeBookPage: React.FC = () => {
             const canGraduate = entry.consecutiveCorrectInReview >= 2;
             const deckName =
               word.source === 'custom'
-                ? data.decks.find((d) => d.id === word.deckId)?.name ?? '自建筆記'
-                : `7000 單 Level ${word.level}`;
+                ? data.decks.find((d) => d.id === word.deckId)?.name ?? '我的筆記'
+                : `7000單 Level ${word.level}`;
 
             return (
               <div
@@ -255,8 +283,8 @@ export const MistakeBookPage: React.FC = () => {
                     </p>
 
                     {word.example && (
-                      <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-                        例句：{word.example}
+                      <p className="mt-2 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                        例句：<HighlightedExample word={word.word} example={word.example} />
                       </p>
                     )}
 
