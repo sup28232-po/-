@@ -39,12 +39,18 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
     data,
     user,
     authLoading,
+    signingIn,
+    loginStuck,
+    inAppBrowserName,
     isFirebaseReady,
     syncStatus,
     activeTab,
     setActiveTab,
     exitStudySession,
+    isImmersiveMode,
     loginWithGoogle,
+    loginWithGoogleRedirect,
+    cancelLoginState,
     logout,
     toggleTheme,
   } = useApp();
@@ -61,9 +67,43 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
   };
 
   return (
-    <div className="bg-cool-canvas min-h-screen text-slate-900 transition-colors dark:text-slate-100">
+    <div
+      className={`bg-cool-canvas text-slate-900 transition-colors dark:text-slate-100 ${
+        isImmersiveMode ? 'h-[100dvh] overflow-hidden' : 'min-h-screen'
+      }`}
+    >
+      {/* In-app browser warning (LINE / IG / FB block or freeze Google OAuth popups) */}
+      {!isImmersiveMode && inAppBrowserName && !user && isFirebaseReady && (
+        <div className="border-b border-amber-300/80 bg-amber-50 px-4 py-2 text-center text-xs text-amber-900 dark:border-amber-800/70 dark:bg-amber-950/60 dark:text-amber-200">
+          偵測到你正在 <strong>{inAppBrowserName} 內建瀏覽器</strong> 開啟：Google 登入容易在按下「繼續」後卡住，請點右上角選單改用 <strong>Chrome / Safari</strong> 開啟網址！
+        </div>
+      )}
+
+      {/* Stuck popup rescue bar */}
+      {!isImmersiveMode && loginStuck && !user && (
+        <div className="border-b border-sky-300/80 bg-sky-50 px-4 py-2 text-center text-xs text-sky-900 dark:border-sky-800/70 dark:bg-sky-950/80 dark:text-sky-100">
+          <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-center gap-2">
+            <span>Google 登入彈窗按下「繼續」後卡住了嗎？可改用免彈窗跳轉登入（或確認是否使用了受限的學校帳號）：</span>
+            <button
+              type="button"
+              onClick={() => void loginWithGoogleRedirect()}
+              className="rounded-lg bg-sky-600 px-3 py-1 font-bold text-white transition hover:bg-sky-700"
+            >
+              改用整頁跳轉登入
+            </button>
+            <button
+              type="button"
+              onClick={cancelLoginState}
+              className="rounded-lg border border-sky-300 bg-white px-2.5 py-1 font-semibold text-sky-700 dark:border-sky-700 dark:bg-slate-800 dark:text-sky-300"
+            >
+              取消
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Subtle Top Banner when running in Local Preview Mode (no Firebase keys) */}
-      {!isFirebaseReady && (
+      {!isImmersiveMode && !isFirebaseReady && (
         <div className="border-b border-sky-200/80 bg-sky-50/90 px-4 py-1.5 text-center text-xs text-sky-900 dark:border-sky-900/60 dark:bg-sky-950/50 dark:text-sky-200">
           <span className="font-medium">本機體驗模式：</span>
           尚未設定 Firebase 金鑰，所有資料會自動儲存在瀏覽器本機（localStorage），不影響功能測試；參考 <code className="rounded bg-sky-100 px-1 py-0.5 dark:bg-sky-900/60">SETUP_FIREBASE.md</code> 可啟用 Google 雲端同步。
@@ -71,6 +111,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
       )}
 
       {/* Top Sticky Header */}
+      {!isImmersiveMode && (
       <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur-md dark:border-slate-800/80 dark:bg-[#0F1C30]/85">
         <div className="mx-auto flex h-15 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
           {/* Brand */}
@@ -213,23 +254,38 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
               ) : (
                 <button
                   type="button"
+                  disabled={signingIn}
                   onClick={loginWithGoogle}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-sky-600 px-3 text-xs font-semibold text-white shadow-sm shadow-sky-600/20 transition hover:bg-sky-700 sm:text-sm"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-sky-600 px-3 text-xs font-semibold text-white shadow-sm shadow-sky-600/20 transition hover:bg-sky-700 disabled:opacity-70 sm:text-sm"
                 >
-                  <LogIn className="h-4 w-4" />
-                  <span className="hidden sm:inline">Google 登入</span>
-                  <span className="sm:hidden">登入</span>
+                  {signingIn ? (
+                    <RefreshCw className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <LogIn className="h-4 w-4" />
+                  )}
+                  <span className="hidden sm:inline">{signingIn ? '登入中...' : 'Google 登入'}</span>
+                  <span className="sm:hidden">{signingIn ? '登入中' : '登入'}</span>
                 </button>
               )
             )}
           </div>
         </div>
       </header>
+      )}
 
       {/* Main Content */}
-      <main className="mx-auto max-w-7xl px-4 pt-6 pb-24 sm:px-6 lg:pb-12">{children}</main>
+      <main
+        className={
+          isImmersiveMode
+            ? 'h-[100dvh] w-full overflow-hidden'
+            : 'mx-auto max-w-7xl px-4 pt-6 pb-24 sm:px-6 lg:pb-12'
+        }
+      >
+        {children}
+      </main>
 
       {/* Mobile / Tablet Bottom Navigation */}
+      {!isImmersiveMode && (
       <nav className="fixed right-0 bottom-0 left-0 z-30 border-t border-slate-200/80 bg-white/95 px-2 py-1.5 backdrop-blur-md dark:border-slate-800 dark:bg-[#0F1C30]/95 lg:hidden">
         <div className="mx-auto grid max-w-xl grid-cols-6 gap-1">
           {NAV_ITEMS.map((item) => {
@@ -260,6 +316,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
           })}
         </div>
       </nav>
+      )}
 
       <SettingsModal open={settingsOpen} onClose={() => setSettingsOpen(false)} />
       <ToastContainer />

@@ -1,8 +1,12 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import rawVocabL5L6 from '../data/vocabL5L6.json';
 import {
+  consumeRedirectLoginResult,
+  detectInAppBrowser,
+  formatFirebaseAuthError,
   isFirebaseReady,
   signInWithGoogle,
+  signInWithGoogleRedirect,
   signOutUser,
   subscribeAuthState,
   type FirebaseUser,
@@ -64,6 +68,9 @@ interface AppContextValue {
   data: AppData;
   user: FirebaseUser | null;
   authLoading: boolean;
+  signingIn: boolean;
+  loginStuck: boolean;
+  inAppBrowserName: string | null;
   isFirebaseReady: boolean;
   syncStatus: SyncStatus;
   syncError: string | null;
@@ -72,6 +79,8 @@ interface AppContextValue {
   activeStudySession: ActiveStudySession | null;
   startStudySession: (mode: StudyMode, scope: StudyScope) => void;
   exitStudySession: () => void;
+  isImmersiveMode: boolean;
+  setIsImmersiveMode: (active: boolean) => void;
   // Vocabulary pools
   builtinVocab7000: VocabWord[];
   vocab7000Words: VocabWord[];
@@ -80,6 +89,8 @@ interface AppContextValue {
   getWordsForScope: (scope: StudyScope) => VocabWord[];
   // Auth & Sync
   loginWithGoogle: () => Promise<void>;
+  loginWithGoogleRedirect: () => Promise<void>;
+  cancelLoginState: () => void;
   logout: () => Promise<void>;
   forceSyncNow: () => Promise<void>;
   // Decks & Custom Words
@@ -208,10 +219,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const [user, setUser] = useState<FirebaseUser | null>(null);
   const [authLoading, setAuthLoading] = useState<boolean>(isFirebaseReady);
+  const [signingIn, setSigningIn] = useState<boolean>(false);
+  const [loginStuck, setLoginStuck] = useState<boolean>(false);
+  const inAppBrowserName = useMemo(() => detectInAppBrowser(), []);
+  const stuckTimerRef = useRef<number | null>(null);
   const [syncStatus, setSyncStatus] = useState<SyncStatus>(isFirebaseReady ? 'local' : 'local');
   const [syncError, setSyncError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<AppTab>('dashboard');
   const [activeStudySession, setActiveStudySession] = useState<ActiveStudySession | null>(null);
+  const [isImmersiveMode, setIsImmersiveMode] = useState<boolean>(false);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
 
   const isHydratingCloudRef = useRef(false);
@@ -277,6 +293,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     };
   }, [data, user]);
 
+  // Handle redirect login return result on mount
+  useEffect(() => {
+    if (!isFirebaseReady) return;
+    void consumeRedirectLoginResult().catch((err) => {
+      const code = (err as { code?: string })?.code || '';
+      if (code && code !== 'auth/popup-closed-by-user') {
+        pushToast(`Google 登入失敗：${formatFirebaseAuthError(err)}`, 'error');
+      }
+    });
+  }, [pushToast]);
+
   // Subscribe to Firebase Auth changes
   useEffect(() => {
     if (!isFirebaseReady) {
@@ -288,6 +315,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const unsubscribe = subscribeAuthState(async (nextUser) => {
       setUser(nextUser);
       setAuthLoading(false);
+      if (nextUser) {
+        setSigningIn(false);
+        setLoginStuck(false);
+        if (stuckTimerRef.current) {
+          window.clearTimeout(stuckTimerRef.current);
+          stuckTimerRef.current = null;
+        }
+      }
 
       if (!nextUser) {
         setSyncStatus('local');
@@ -388,20 +423,62 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     [data.customWords, data.mistakes, currentWeek.wordIds, vocab7000Words, wordMap]
   );
 
+  const cancelLoginState = useCallback(() => {
+    setSigningIn(false);
+    setLoginStuck(false);
+    if (stuckTimerRef.current) {
+      window.clearTimeout(stuckTimerRef.current);
+      stuckTimerRef.current = null;
+    }
+  }, []);
+
+  const loginWithGoogleRedirect = useCallback(async () => {
+    if (!isFirebaseReady) {
+      pushToast('目前為本機體驗模式，尚未設定 Firebase 金鑰。', 'info');
+      return;
+    }
+    setSigningIn(true);
+    setLoginStuck(false);
+    try {
+      await signInWithGoogleRedirect();
+    } catch (err) {
+      cancelLoginState();
+      pushToast(`跳轉登入失敗：${formatFirebaseAuthError(err)}`, 'error');
+    }
+  }, [pushToast, cancelLoginState]);
+
   const loginWithGoogle = useCallback(async () => {
     if (!isFirebaseReady) {
       pushToast('目前為本機體驗模式，尚未設定 Firebase 金鑰。', 'info');
       return;
     }
+    if (inAppBrowserName) {
+      pushToast(
+        `偵測到 ${inAppBrowserName} 內建瀏覽器，Google 登入容易卡住，建議點右上角改用 Chrome / Safari 開啟！`,
+        'warning'
+      );
+    }
+
+    setSigningIn(true);
+    setLoginStuck(false);
+    if (stuckTimerRef.current) {
+      window.clearTimeout(stuckTimerRef.current);
+    }
+    stuckTimerRef.current = window.setTimeout(() => {
+      setLoginStuck(true);
+    }, 8000);
+
     try {
       await signInWithGoogle();
     } catch (err) {
-      const msg = err instanceof Error ? err.message : '登入取消或失敗';
-      if (!msg.includes('popup-closed-by-user')) {
-        pushToast(`Google 登入失敗：${msg}`, 'error');
+      const code = (err as { code?: string })?.code || '';
+      if (code !== 'auth/popup-closed-by-user') {
+        pushToast(`Google 登入失敗：${formatFirebaseAuthError(err)}`, 'error');
       }
+    } finally {
+      cancelLoginState();
     }
-  }, [pushToast]);
+  }, [pushToast, inAppBrowserName, cancelLoginState]);
 
   const logout = useCallback(async () => {
     try {
@@ -1028,6 +1105,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     data,
     user,
     authLoading,
+    signingIn,
+    loginStuck,
+    inAppBrowserName,
     isFirebaseReady,
     syncStatus,
     syncError,
@@ -1036,12 +1116,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     activeStudySession,
     startStudySession,
     exitStudySession,
+    isImmersiveMode,
+    setIsImmersiveMode,
     builtinVocab7000: BUILTIN_VOCAB_7000,
     vocab7000Words,
     allWords,
     wordMap,
     getWordsForScope,
     loginWithGoogle,
+    loginWithGoogleRedirect,
+    cancelLoginState,
     logout,
     forceSyncNow,
     createDeck,

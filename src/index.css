@@ -32,15 +32,21 @@
 /* 3D Flashcard Flip Utilities */
 .perspective-1000 {
   perspective: 1200px;
+  -webkit-perspective: 1200px;
 }
 
 .transform-style-3d {
   transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
 }
 
 .backface-hidden {
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-0 {
+  transform: rotateY(0deg);
 }
 
 .rotate-y-180 {

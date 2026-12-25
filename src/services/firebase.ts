@@ -3,6 +3,11 @@ import {
   getAuth,
   GoogleAuthProvider,
   signInWithPopup,
+  signInWithRedirect,
+  getRedirectResult,
+  browserLocalPersistence,
+  browserSessionPersistence,
+  setPersistence,
   signOut,
   onAuthStateChanged,
   type Auth,
@@ -53,12 +58,84 @@ export const isFirebaseReady = Boolean(app && auth && db);
 export { auth, db };
 export type FirebaseUser = User;
 
-export async function signInWithGoogle(): Promise<User> {
+export function detectInAppBrowser(): string | null {
+  if (typeof navigator === 'undefined') return null;
+  const ua = navigator.userAgent || '';
+  if (/Line\//i.test(ua)) return 'LINE';
+  if (/Instagram/i.test(ua)) return 'Instagram';
+  if (/FBAN|FBAV|FB_IAB/i.test(ua)) return 'Facebook / Messenger';
+  if (/MicroMessenger/i.test(ua)) return 'WeChat';
+  return null;
+}
+
+async function ensureAuthPersistence(): Promise<void> {
+  if (!auth) return;
+  try {
+    await setPersistence(auth, browserLocalPersistence);
+  } catch {
+    try {
+      await setPersistence(auth, browserSessionPersistence);
+    } catch {
+      // ignore if restricted storage environment
+    }
+  }
+}
+
+export async function consumeRedirectLoginResult(): Promise<User | null> {
+  if (!auth) return null;
+  const result = await getRedirectResult(auth);
+  return result?.user ?? null;
+}
+
+export async function signInWithGoogleRedirect(): Promise<void> {
   if (!auth || !googleProvider) {
     throw new Error('Firebase 尚未設定完成，目前為本機體驗模式。');
   }
-  const result = await signInWithPopup(auth, googleProvider);
-  return result.user;
+  await ensureAuthPersistence();
+  await signInWithRedirect(auth, googleProvider);
+}
+
+export async function signInWithGoogle(): Promise<User | null> {
+  if (!auth || !googleProvider) {
+    throw new Error('Firebase 尚未設定完成，目前為本機體驗模式。');
+  }
+  await ensureAuthPersistence();
+
+  try {
+    const result = await signInWithPopup(auth, googleProvider);
+    return result.user;
+  } catch (err) {
+    const code = (err as { code?: string })?.code || '';
+    // Automatically fall back to redirect when popups are blocked or unsupported
+    if (
+      code === 'auth/popup-blocked' ||
+      code === 'auth/operation-not-supported-in-this-environment'
+    ) {
+      await signInWithRedirect(auth, googleProvider);
+      return null;
+    }
+    throw err;
+  }
+}
+
+export function formatFirebaseAuthError(err: unknown): string {
+  const code = (err as { code?: string })?.code || '';
+  switch (code) {
+    case 'auth/unauthorized-domain':
+      return '目前網址尚未加入 Firebase 授權網域（Authorized domains）。';
+    case 'auth/popup-blocked':
+      return '瀏覽器封鎖了彈出視窗，正在切換為整頁跳轉登入...';
+    case 'auth/cancelled-popup-request':
+      return '已有進行中的登入視窗，請完成或關閉原本視窗。';
+    case 'auth/network-request-failed':
+      return '網路連線異常，請確認目前網路沒有阻擋 Google 登入服務。';
+    case 'auth/account-exists-with-different-credential':
+      return '此電子郵件已使用其他登入方式註冊。';
+    case 'auth/user-disabled':
+      return '此帳號目前已被停用。';
+    default:
+      return err instanceof Error ? err.message : '登入失敗，請稍後再試。';
+  }
 }
 
 export async function signOutUser(): Promise<void> {
